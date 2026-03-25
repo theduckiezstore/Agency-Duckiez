@@ -36,7 +36,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
         <a href="#" className="flex items-center gap-3">
           <img src="/logo.png" alt="Team Duckiez" className="h-9 w-9 object-contain" />
-          <span className="font-bold text-lg tracking-wider uppercase" style={{ color: "#F3D066", letterSpacing: "0.15em" }}>
+          <span className="tracking-wider uppercase text-[19px] font-extrabold pt-[0px] pb-[0px] pl-[0px] pr-[0px] ml-[0px] mr-[0px] mt-[0px] mb-[0px]" style={{ color: "#F3D066", letterSpacing: "0.15em" }}>
             Team Duckiez
           </span>
         </a>
