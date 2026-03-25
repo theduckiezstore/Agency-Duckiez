@@ -95,7 +95,7 @@ export default function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full h-screen flex items-center justify-center overflow-hidden"
+      className="relative w-full h-[calc(100vh-64px)] mt-16 flex items-center justify-center overflow-hidden"
       style={{ background: "#0A0F1E" }}
     >
       <VideoBackground />
