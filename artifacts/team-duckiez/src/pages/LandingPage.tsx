@@ -8,6 +8,7 @@ import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import ScrollProgress from "@/components/ScrollProgress";
+import LilDuckiez from "@/components/LilDuckiez";
 
 export default function LandingPage() {
   const mouse = useRef<[number, number]>([0, 0]);
@@ -37,6 +38,7 @@ export default function LandingPage() {
       <ServicesSection />
       <ContactSection />
       <Footer />
+      <LilDuckiez />
     </div>
   );
 }

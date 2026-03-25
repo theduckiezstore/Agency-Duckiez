@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Link } from "wouter";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -46,21 +47,11 @@ export default function ContactSection() {
       {/* Decorative rings */}
       <div
         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
-        style={{
-          width: "600px",
-          height: "600px",
-          border: "1px solid rgba(243,208,102,0.05)",
-          borderRadius: "50%",
-        }}
+        style={{ width: "600px", height: "600px", border: "1px solid rgba(243,208,102,0.05)", borderRadius: "50%" }}
       />
       <div
         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
-        style={{
-          width: "900px",
-          height: "900px",
-          border: "1px solid rgba(243,208,102,0.03)",
-          borderRadius: "50%",
-        }}
+        style={{ width: "900px", height: "900px", border: "1px solid rgba(243,208,102,0.03)", borderRadius: "50%" }}
       />
 
       <div className="max-w-3xl mx-auto relative z-10 text-center" ref={contentRef}>
@@ -82,14 +73,13 @@ export default function ContactSection() {
           className="max-w-xl mx-auto text-base leading-relaxed mb-12"
           style={{ color: "rgba(243,208,102,0.5)" }}
         >
-          Have a project in mind? Whether it's an animated short, a game, or a
-          full creative campaign — we'd love to hear from you and explore what we
-          can build together.
+          Have a project in mind? Whether it's a landing page, a local business suite, or a
+          cinematic 3D experience — we'd love to hear from you.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+        <div className="flex flex-col sm:flex-row gap-4 justify-center flex-wrap mb-6">
           <a
-            href="mailto:hello@teamduckiez.com"
+            href="mailto:theduckiezstore@gmail.com?subject=Project Inquiry: Team Duckiez Service"
             className="cta-btn px-10 py-4 text-sm"
           >
             Start a Project
@@ -102,17 +92,38 @@ export default function ContactSection() {
           >
             Visit Portfolio
           </a>
+          <Link href="/pricing" className="outline-btn px-10 py-4 text-sm">
+            View Pricing
+          </Link>
         </div>
 
-        <div className="gold-divider mb-10" />
+        <div className="gold-divider mt-10 mb-10" />
 
         <div className="flex flex-wrap justify-center gap-8">
           {[
-            { label: "Email", value: "hello@teamduckiez.com" },
-            { label: "Discord", value: "teamduckiez" },
-            { label: "Twitter", value: "@teamduckiez" },
+            {
+              label: "Email",
+              value: "theduckiezstore@gmail.com",
+              href: "mailto:theduckiezstore@gmail.com?subject=Project Inquiry: Team Duckiez Service",
+            },
+            {
+              label: "Instagram",
+              value: "@toniez.ng",
+              href: "https://www.instagram.com/toniez.ng",
+            },
+            {
+              label: "Phone",
+              value: "+1 (945) 334-9791",
+              href: "tel:+19453349791",
+            },
           ].map((contact) => (
-            <div key={contact.label} className="text-center">
+            <a
+              key={contact.label}
+              href={contact.href}
+              target={contact.href.startsWith("http") ? "_blank" : undefined}
+              rel={contact.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              className="text-center group"
+            >
               <div
                 className="text-xs tracking-widest uppercase mb-1"
                 style={{ color: "rgba(243,208,102,0.4)" }}
@@ -120,12 +131,14 @@ export default function ContactSection() {
                 {contact.label}
               </div>
               <div
-                className="text-sm font-medium"
+                className="text-sm font-medium transition-colors duration-200"
                 style={{ color: "#F3D066" }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.color = "#fff"; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.color = "#F3D066"; }}
               >
                 {contact.value}
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </div>
