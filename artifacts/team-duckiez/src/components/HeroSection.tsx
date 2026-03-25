@@ -113,23 +113,6 @@ export default function HeroSection() {
           ref={logoRef}
           className="float-animation mb-10 perspective-container"
         >
-          <div
-            className="glass rounded-2xl p-6"
-            style={{
-              background: "rgba(10, 15, 30, 0.45)",
-              backdropFilter: "blur(24px)",
-              WebkitBackdropFilter: "blur(24px)",
-              border: "1px solid rgba(243, 208, 102, 0.25)",
-              boxShadow:
-                "0 0 40px rgba(243,208,102,0.15), inset 0 1px 0 rgba(243,208,102,0.1)",
-            }}
-          >
-            <img
-              src="/logo.png"
-              alt="Team Duckiez Logo"
-              className="h-24 w-24 object-contain"
-            />
-          </div>
         </div>
 
         {/* Headline */}
