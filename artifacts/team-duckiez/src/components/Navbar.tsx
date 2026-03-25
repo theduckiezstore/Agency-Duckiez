@@ -33,7 +33,7 @@ export default function Navbar() {
 
   return (
     <nav ref={navRef} className="fixed top-0.5 left-0 right-0 z-40 nav-blur">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between pt-[0.1px] pb-[0.1px]">
+      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between pt-[8px] pb-[8px]">
         <a href="#" className="flex items-center gap-3">
           <img src="/logo.png" alt="Team Duckiez" className="h-9 w-9 object-contain" />
           <span className="tracking-wider uppercase text-[19px] font-extrabold pt-[0px] pb-[0px] pl-[0px] pr-[0px] ml-[0px] mr-[0px] mt-[0px] mb-[0px]" style={{ color: "#F3D066", letterSpacing: "0.15em" }}>
