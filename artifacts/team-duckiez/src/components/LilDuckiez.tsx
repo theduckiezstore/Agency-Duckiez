@@ -90,7 +90,6 @@ export default function LilDuckiez() {
         .chat-msgs { -ms-overflow-style: none; scrollbar-width: none; }
         .chat-btn:hover { background: rgba(255,255,255,0.1) !important; border-color: rgba(243,208,102,0.5) !important; }
       `}</style>
-
       {/* Floating bubble */}
       <button
         onClick={() => setOpen((o) => !o)}
@@ -118,9 +117,8 @@ export default function LilDuckiez() {
         onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.transform = "scale(1.08)"; }}
         onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.transform = "scale(1)"; }}
       >
-        <span className="duck-waddle">🐥</span>
+        <span className="duck-waddle">🦆</span>
       </button>
-
       {/* Chat window */}
       {open && (
         <div
