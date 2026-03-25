@@ -99,7 +99,6 @@ export default function HeroSection() {
       style={{ background: "#0A0F1E" }}
     >
       <VideoBackground />
-
       {/* Radial glow center */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -108,7 +107,6 @@ export default function HeroSection() {
             "radial-gradient(ellipse 60% 50% at 50% 60%, rgba(243,208,102,0.07) 0%, transparent 70%)",
         }}
       />
-
       <div className="relative z-10 flex flex-col items-center text-center px-6 max-w-5xl">
         {/* Logo with glassmorphism */}
         <div
@@ -159,12 +157,12 @@ export default function HeroSection() {
         {/* Subheadline */}
         <p
           ref={subRef}
-          className="max-w-xl mt-4 text-base leading-relaxed"
+          className="max-w-xl mt-4 text-[17px] text-center"
           style={{ color: "rgba(243, 208, 102, 0.6)", letterSpacing: "0.03em" }}
-        >
-          We craft cinematic experiences — games, animation, and interactive
-          worlds that push the boundaries of storytelling.
-        </p>
+        >We craft effects no one could pass, app everyone  can't wait to try 
+        &
+        Our main focus is crafting  beautiful websites and 
+        landing pages for businesses </p>
 
         {/* CTA Buttons */}
         <div
@@ -179,7 +177,6 @@ export default function HeroSection() {
           </a>
         </div>
       </div>
-
       {/* Scroll hint */}
       <div
         ref={scrollHintRef}
