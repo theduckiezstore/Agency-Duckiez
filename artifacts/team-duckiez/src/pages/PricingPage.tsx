@@ -223,7 +223,9 @@ export default function PricingPage() {
 
                 {/* CTA */}
                 <a
-                  href={`mailto:theduckiezstore@gmail.com?subject=Project Inquiry: ${tier.name} - Team Duckiez Service`}
+                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=theduckiezstore@gmail.com&su=Project+Inquiry:+${encodeURIComponent(tier.name)}+-+Team+Duckiez+Service`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={tier.highlight ? "cta-btn px-6 py-3 text-sm text-center block" : "outline-btn px-6 py-3 text-sm text-center block"}
                 >
                   {tier.cta}
@@ -244,7 +246,9 @@ export default function PricingPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="mailto:theduckiezstore@gmail.com?subject=Project Inquiry: Team Duckiez Service"
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=theduckiezstore@gmail.com&su=Project+Inquiry:+Team+Duckiez+Service"
+              target="_blank"
+              rel="noopener noreferrer"
               className="cta-btn px-8 py-3 text-sm"
             >
               Email Us
