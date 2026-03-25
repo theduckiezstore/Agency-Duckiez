@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Team Duckiez"
+version = "1.0.0"
+id = "artifacts/team-duckiez"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23497
+
+[services.development]
+run = "pnpm --filter @workspace/team-duckiez run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/team-duckiez", "run", "build" ]
+publicDir = "artifacts/team-duckiez/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23497"
+BASE_PATH = "/"
