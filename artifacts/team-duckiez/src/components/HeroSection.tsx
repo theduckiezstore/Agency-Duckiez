@@ -1,6 +1,7 @@
-import { useEffect, useRef, memo } from "react";
+import { useEffect, useRef, memo, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import ProjectInitializationPortal from "./ProjectInitializationPortal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,6 +29,7 @@ const VideoBackground = memo(() => (
 VideoBackground.displayName = "VideoBackground";
 
 export default function HeroSection() {
+  const [portalOpen, setPortalOpen] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
   const headlineRef = useRef<HTMLDivElement>(null);
@@ -93,11 +95,13 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative w-full h-[calc(100vh-64px)] mt-16 flex items-center justify-center overflow-hidden"
-      style={{ background: "#0A0F1E" }}
-    >
+    <>
+      <ProjectInitializationPortal isOpen={portalOpen} onClose={() => setPortalOpen(false)} />
+      <section
+        ref={sectionRef}
+        className="relative w-full h-[calc(100vh-64px)] mt-16 flex items-center justify-center overflow-hidden"
+        style={{ background: "#0A0F1E" }}
+      >
       <VideoBackground />
       {/* Radial glow center */}
       <div
@@ -152,9 +156,13 @@ export default function HeroSection() {
           ref={ctaRef}
           className="flex flex-col sm:flex-row gap-4 mt-10"
         >
-          <a href="#projects" className="cta-btn px-8 py-3 text-sm">
-            View Our Work
-          </a>
+          <button
+            onClick={() => setPortalOpen(true)}
+            className="cta-btn px-8 py-3 text-sm"
+            style={{ border: "none", cursor: "pointer" }}
+          >
+            Start a Project
+          </button>
           <a href="#contact" className="outline-btn px-8 py-3 text-sm">
             Get In Touch
           </a>
@@ -177,5 +185,6 @@ export default function HeroSection() {
         />
       </div>
     </section>
+    </>
   );
 }

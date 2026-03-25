@@ -75,6 +75,17 @@ export default function LilDuckiez() {
           0%, 100% { transform: translateY(0); opacity: 0.3; }
           50% { transform: translateY(-4px); opacity: 1; }
         }
+        @keyframes waddle {
+          0% { transform: translateX(0) rotateZ(-1deg); }
+          25% { transform: translateX(2px) rotateZ(2deg); }
+          50% { transform: translateX(0) rotateZ(-1deg); }
+          75% { transform: translateX(-2px) rotateZ(2deg); }
+          100% { transform: translateX(0) rotateZ(-1deg); }
+        }
+        .duck-waddle {
+          display: inline-block;
+          animation: waddle 0.8s ease-in-out infinite;
+        }
         .chat-msgs::-webkit-scrollbar { display: none; }
         .chat-msgs { -ms-overflow-style: none; scrollbar-width: none; }
         .chat-btn:hover { background: rgba(255,255,255,0.1) !important; border-color: rgba(243,208,102,0.5) !important; }
@@ -107,7 +118,7 @@ export default function LilDuckiez() {
         onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.transform = "scale(1.08)"; }}
         onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.transform = "scale(1)"; }}
       >
-        🐥
+        <span className="duck-waddle">🐥</span>
       </button>
 
       {/* Chat window */}
