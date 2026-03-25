@@ -21,7 +21,7 @@ export default function Navbar() {
 
   return (
     <nav ref={navRef} className="fixed top-0.5 left-0 right-0 z-40 nav-blur">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between pl-[24px] pr-[24px] pt-[0.5px] pb-[0.5px] opacity-[1] text-left font-normal text-[18px]">
         <a href="#" className="flex items-center gap-3">
           <img
             src="/logo.png"
