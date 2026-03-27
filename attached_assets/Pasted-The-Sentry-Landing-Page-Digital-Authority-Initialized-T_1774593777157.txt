@@ -1,0 +1,44 @@
+The Sentry (Landing Page)
+"Digital Authority, Initialized."
+The Headline: Stop losing leads to slow, generic templates. The Sentry is a precision-engineered, high-performance landing page designed to establish instant trust and capture attention in under 3 seconds.
+
+The "Worth" Factor: You’re not just buying a page; you’re buying a 24/7 digital representative that never sleeps and never misses a lead.
+
+The Fortress (Local Business Suite)
+"Unbreakable Local Dominance."
+The Headline: Your business isn't static, so your website shouldn't be either. The Fortress is a dynamic ecosystem that syncs your real-world inventory and location with the digital world.
+
+The "Worth" Factor: Most developers build and disappear. We stay. With unlimited inventory and location updates, your Fortress evolves as fast as your business grows.
+
+The Vanguard (Premium 3D Experience)
+"The Anti-Gravity Standard."
+The Headline: For the brands that refuse to blend in. The Vanguard utilizes cinematic 3D orchestration and fluid motion to create an immersive world that commands a premium price for your services.
+
+The "Worth" Factor: This is your competitive edge. When your customers experience a Vanguard site, they aren't just visiting a URL—they are entering your territory.
+
+A Final Checklist for Your Replit AI
+To ensure the landing page is "Best in Class," ask the AI to run this final check:
+
+Mobile Polish: "Ensure all gold text shadows are optimized for mobile and don't cause lag on iOS/Android browsers."
+
+Asset Compression: "Lazy-load the 4K Duck-Knight video so the 'TEAM DUCKIEZ' text appears instantly before the video finishes buffering."
+
+Interaction Depth: "Add a subtle 'magnetic' effect to the 'Start a Project' button so it pulls toward the user's mouse when they get close."The "Mission Confirmed" Success Message Prompt
+Objective: Create a high-end, cinematic success state for the Project Portal.
+
+The Visual Transition:
+Upon clicking "Send Email" or "Call Now," the modal should transition into a "Confirmed" state with a smooth gold pulse animation.
+
+Display the Team Duckiez Logo in the center, spinning slowly in 3D.
+
+The Success Text:
+Header: "INITIALIZATION SUCCESSFUL"
+
+Body: > "Your project data has been securely transmitted to our lead architect. We are currently reviewing your vision to ensure it aligns with the Anti-Gravity standard. Expect a high-priority follow-up within 24 hours."
+
+The Reassurance Badge:
+Below the text, add a small, elegant badge that says: "Priority Queue: Active".
+
+The Auto-Close Logic:
+The modal should stay on screen for 5 seconds to let the message sink in, then automatically fade out, returning the user to the hero section with a subtle "Thank You" toast notification in the corner.
+

@@ -216,6 +216,36 @@
   background-clip: text;
 }
 
+/* Duck waddle animation */
+@keyframes waddle {
+  0%, 100% { transform: translateX(0) rotateZ(0deg); }
+  25% { transform: translateX(-3px) rotateZ(-8deg); }
+  75% { transform: translateX(3px) rotateZ(8deg); }
+}
+.duck-waddle {
+  display: inline-block;
+  animation: waddle 0.6s ease-in-out infinite;
+}
+
+/* Mobile: remove heavy text-shadows to prevent iOS/Android repaint lag */
+@media (max-width: 768px) {
+  .glow-gold {
+    text-shadow: 0 0 12px rgba(243, 208, 102, 0.35);
+  }
+  .gold-text {
+    filter: none;
+  }
+  .float-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+  .cta-btn {
+    box-shadow: 0 2px 12px rgba(243, 208, 102, 0.2);
+  }
+  .cta-btn:hover {
+    box-shadow: 0 4px 20px rgba(243, 208, 102, 0.3);
+  }
+}
+
 /* Noise texture overlay */
 .noise::after {
   content: '';

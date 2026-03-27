@@ -9,11 +9,14 @@ gsap.registerPlugin(ScrollTrigger);
 const tiers = [
   {
     name: "The Sentry",
-    subtitle: "Basic Landing Page",
+    subtitle: "Digital Authority, Initialized.",
     upfront: "$199.99",
     monthly: "$29.99/mo",
     tag: "Perfect Start",
     tagColor: "rgba(243,208,102,0.15)",
+    headline: "Stop losing leads to slow, generic templates.",
+    description: "The Sentry is a precision-engineered, high-performance landing page designed to establish instant trust and capture attention in under 3 seconds.",
+    worth: "You're not just buying a page — you're buying a 24/7 digital representative that never sleeps and never misses a lead.",
     features: [
       "Single-page React/Next.js high-performance landing page",
       "Unlimited Updates: price changes, new text, image swaps",
@@ -21,16 +24,19 @@ const tiers = [
       "Vercel deployment & custom domain mapping",
       "Contact button integration",
     ],
-    cta: "Get The Sentry",
+    cta: "Initialize My Sentry",
     highlight: false,
   },
   {
     name: "The Fortress",
-    subtitle: "Local Business Suite",
+    subtitle: "Unbreakable Local Dominance.",
     upfront: "$499.99",
     monthly: "$49.99/mo",
     tag: "Most Popular",
     tagColor: "rgba(243,208,102,0.25)",
+    headline: "Your business isn't static, so your website shouldn't be either.",
+    description: "The Fortress is a dynamic ecosystem that syncs your real-world inventory and location with the digital world in real time.",
+    worth: "Most developers build and disappear. We stay. With unlimited inventory and location updates, your Fortress evolves as fast as your business grows.",
     features: [
       "Everything in The Sentry",
       "Multi-page architecture (Home, Services, Contact, About)",
@@ -39,16 +45,19 @@ const tiers = [
       "Contact Form automation (leads sent to your email/phone)",
       "Monthly performance report & speed optimization",
     ],
-    cta: "Get The Fortress",
+    cta: "Build My Fortress",
     highlight: true,
   },
   {
     name: "The Vanguard",
-    subtitle: "Premium 3D Visuals",
+    subtitle: "The Anti-Gravity Standard.",
     upfront: "$799.99",
     monthly: "$79.99/mo",
     tag: "Elite Tier",
     tagColor: "rgba(243,208,102,0.15)",
+    headline: "For the brands that refuse to blend in.",
+    description: "The Vanguard utilizes cinematic 3D orchestration and fluid motion to create an immersive world that commands a premium price for your services.",
+    worth: "This is your competitive edge. When your customers experience a Vanguard site, they aren't just visiting a URL — they are entering your territory.",
     features: [
       "Everything in The Sentry & The Fortress",
       "Cinematic Motion: full GSAP/ScrollTrigger orchestration",
@@ -57,7 +66,7 @@ const tiers = [
       "Premium Hosting: high-bandwidth CDN for heavy visual assets",
       "Priority Support: 24-hour turnaround on any updates",
     ],
-    cta: "Get The Vanguard",
+    cta: "Enter The Vanguard",
     highlight: false,
   },
 ];
@@ -193,9 +202,26 @@ export default function PricingPage() {
                 <div className="mb-2 text-xs tracking-widest uppercase" style={{ color: "rgba(243,208,102,0.5)" }}>
                   {tier.subtitle}
                 </div>
-                <h2 className="text-2xl font-black mb-6" style={{ color: "#F3D066" }}>
+                <h2 className="text-2xl font-black mb-2" style={{ color: "#F3D066" }}>
                   {tier.name}
                 </h2>
+                <p className="text-sm font-semibold mb-2 leading-snug" style={{ color: "rgba(255,255,255,0.75)", fontStyle: "italic" }}>
+                  "{tier.headline}"
+                </p>
+                <p className="text-xs leading-relaxed mb-4" style={{ color: "rgba(243,208,102,0.5)" }}>
+                  {tier.description}
+                </p>
+                <div
+                  className="rounded-lg p-3 mb-6 text-xs leading-relaxed"
+                  style={{
+                    background: "rgba(243,208,102,0.06)",
+                    border: "1px solid rgba(243,208,102,0.12)",
+                    color: "rgba(243,208,102,0.7)",
+                  }}
+                >
+                  <span style={{ color: "#F3D066", fontWeight: 700 }}>The Worth: </span>
+                  {tier.worth}
+                </div>
 
                 {/* Price */}
                 <div className="mb-8 pb-8" style={{ borderBottom: "1px solid rgba(243,208,102,0.1)" }}>
