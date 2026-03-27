@@ -12,32 +12,35 @@ export interface Particle {
 
 export class MagneticPhysics {
   particles: Particle[] = [];
-  gravity = 0.2;
-  friction = 0.98;
-  bounce = 0.6;
-  magneticForce = 0.08;
-  cohesion = 0.15;
+  gravity = 0.05;
+  friction = 0.92;
+  bounce = 0.4;
+  magneticForce = 0.04;
+  cohesion = 0.08;
   width: number;
   height: number;
-  mouseX: number = 0;
-  mouseY: number = 0;
-  mouseRadius = 150;
+  mouseX: number;
+  mouseY: number;
+  mouseRadius = 300;
   mouseRepel = false;
+  cursorFollow = 1.2;
 
-  constructor(width: number, height: number, count: number = 80) {
+  constructor(width: number, height: number, count: number = 250) {
     this.width = width;
     this.height = height;
+    this.mouseX = width / 2;
+    this.mouseY = height / 2;
 
     for (let i = 0; i < count; i++) {
-      const hue = 45 + Math.random() * 20; // Gold-orange range
+      const hue = 45 + Math.random() * 25;
       this.particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height * 0.5,
-        vx: (Math.random() - 0.5) * 3,
-        vy: (Math.random() - 0.5) * 2,
+        x: width / 2 + (Math.random() - 0.5) * 200,
+        y: height / 2 + (Math.random() - 0.5) * 200,
+        vx: (Math.random() - 0.5) * 1,
+        vy: (Math.random() - 0.5) * 1,
         ax: 0,
         ay: 0,
-        radius: 3 + Math.random() * 5,
+        radius: 6 + Math.random() * 12,
         mass: 1,
         hue,
       });
@@ -115,25 +118,23 @@ export class MagneticPhysics {
       }
     }
 
-    // Mouse interaction
+    // Mouse interaction — strong cursor following
     for (const p of this.particles) {
       const dx = this.mouseX - p.x;
       const dy = this.mouseY - p.y;
       const distSq = dx * dx + dy * dy;
+      const maxDistSq = this.mouseRadius * this.mouseRadius;
 
-      if (distSq < this.mouseRadius * this.mouseRadius && distSq > 1) {
+      if (distSq > 1) {
         const dist = Math.sqrt(distSq);
-        const nx = dx / dist;
-        const ny = dy / dist;
-
-        if (this.mouseRepel) {
-          // Repel from mouse
-          const force = Math.max(0, 1 - dist / this.mouseRadius) * 0.5;
-          p.ax -= nx * force;
-          p.ay -= ny * force;
-        } else {
-          // Attract to mouse
-          const force = Math.max(0, 1 - dist / this.mouseRadius) * 0.15;
+        
+        if (dist < this.mouseRadius) {
+          const nx = dx / dist;
+          const ny = dy / dist;
+          
+          // Strong attraction to cursor
+          const proximity = 1 - dist / this.mouseRadius;
+          const force = proximity * this.cursorFollow;
           p.ax += nx * force;
           p.ay += ny * force;
         }
@@ -175,46 +176,31 @@ export class MagneticPhysics {
   }
 
   draw(ctx: CanvasRenderingContext2D) {
-    // Draw connecting lines
-    ctx.strokeStyle = "rgba(243, 208, 102, 0.15)";
-    ctx.lineWidth = 0.5;
-
-    for (let i = 0; i < this.particles.length; i++) {
-      const p1 = this.particles[i];
-      for (let j = i + 1; j < Math.min(i + 8, this.particles.length); j++) {
-        const p2 = this.particles[j];
-        const dx = p2.x - p1.x;
-        const dy = p2.y - p1.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-
-        if (dist < 120) {
-          const alpha = (1 - dist / 120) * 0.25;
-          ctx.strokeStyle = `rgba(243, 208, 102, ${alpha})`;
-          ctx.beginPath();
-          ctx.moveTo(p1.x, p1.y);
-          ctx.lineTo(p2.x, p2.y);
-          ctx.stroke();
-        }
-      }
-    }
-
-    // Draw particles
-    for (const p of this.particles) {
+    // Draw particles (back to front for depth)
+    for (let i = this.particles.length - 1; i >= 0; i--) {
+      const p = this.particles[i];
       const speed = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
-      const brightness = Math.min(100, 55 + speed * 10);
 
-      ctx.fillStyle = `hsl(${p.hue}, 100%, ${brightness}%)`;
-      ctx.shadowColor = `rgba(243, 208, 102, 0.8)`;
-      ctx.shadowBlur = p.radius * 2.5;
+      // Larger, softer glow
+      ctx.fillStyle = `hsla(${p.hue}, 85%, 60%, 0.35)`;
+      ctx.shadowColor = `rgba(243, 208, 102, 0.5)`;
+      ctx.shadowBlur = p.radius * 3;
 
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
       ctx.fill();
 
-      // Inner glow
-      ctx.fillStyle = `hsla(${p.hue}, 100%, 80%, 0.5)`;
+      // Slightly brighter core
+      ctx.fillStyle = `hsla(${p.hue}, 100%, 70%, 0.6)`;
+      ctx.shadowColor = "transparent";
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.radius * 0.5, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, p.radius * 0.7, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bright center
+      ctx.fillStyle = `hsla(${p.hue}, 100%, 85%, 0.8)`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius * 0.3, 0, Math.PI * 2);
       ctx.fill();
     }
 
