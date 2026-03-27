@@ -1,4 +1,11 @@
 export default function Footer() {
+  const navLinks = [
+    { label: "Work", href: "/", external: false },
+    { label: "About", href: "/", external: false },
+    { label: "Services", href: "https://teamduckiez.vercel.app/", external: true },
+    { label: "Contact", href: "#contact", external: false },
+  ];
+
   return (
     <footer
       className="relative py-10 px-6"
@@ -8,15 +15,23 @@ export default function Footer() {
       }}
     >
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <img src="/logo.png" alt="Team Duckiez" className="h-7 w-7 object-contain opacity-80" />
+        <button
+          onClick={() => window.location.href = "/"}
+          style={{ background: "none", border: "none", padding: 0, cursor: "pointer" }}
+          className="flex items-center gap-3"
+        >
+          <img
+            src="/logo.png"
+            alt="Team Duckiez"
+            className="h-7 w-7 object-contain opacity-80"
+          />
           <span
             className="text-sm font-bold tracking-widest uppercase"
             style={{ color: "rgba(243,208,102,0.5)" }}
           >
             Team Duckiez
           </span>
-        </div>
+        </button>
 
         <div
           className="text-xs"
@@ -26,23 +41,49 @@ export default function Footer() {
         </div>
 
         <div className="flex gap-6">
-          {["Work", "About", "Services", "Contact"].map((item) => (
-            <a
-              key={item}
-              href={`#${item.toLowerCase()}`}
-              className="text-xs tracking-widest uppercase transition-colors duration-200"
-              style={{ color: "rgba(243,208,102,0.4)" }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.color = "#F3D066";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.color =
-                  "rgba(243,208,102,0.4)";
-              }}
-            >
-              {item}
-            </a>
-          ))}
+          {navLinks.map((item) =>
+            item.external ? (
+              <a
+                key={item.label}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs tracking-widest uppercase transition-colors duration-200 cursor-pointer"
+                style={{ color: "rgba(243,208,102,0.4)" }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLAnchorElement).style.color = "#F3D066";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLAnchorElement).style.color =
+                    "rgba(243,208,102,0.4)";
+                }}
+              >
+                {item.label}
+              </a>
+            ) : (
+              <button
+                key={item.label}
+                onClick={() => {
+                  if (item.href.startsWith("#")) {
+                    document.querySelector(item.href)?.scrollIntoView({ behavior: "smooth" });
+                  } else {
+                    window.location.href = item.href;
+                  }
+                }}
+                className="text-xs tracking-widest uppercase transition-colors duration-200 cursor-pointer"
+                style={{ color: "rgba(243,208,102,0.4)", background: "none", border: "none", padding: 0 }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLButtonElement).style.color = "#F3D066";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLButtonElement).style.color =
+                    "rgba(243,208,102,0.4)";
+                }}
+              >
+                {item.label}
+              </button>
+            )
+          )}
         </div>
       </div>
     </footer>
