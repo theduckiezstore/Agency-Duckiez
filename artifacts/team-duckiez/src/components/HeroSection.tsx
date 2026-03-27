@@ -1,7 +1,8 @@
-import { useEffect, useRef, memo, useState, useCallback } from "react";
+import { useEffect, useRef, memo, useState, useCallback, Suspense } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ProjectInitializationPortal from "./ProjectInitializationPortal";
+import BallPhysicsCanvas from "./BallPhysicsCanvas";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -154,6 +155,9 @@ export default function HeroSection() {
         className="relative w-full h-[calc(100vh-64px)] mt-16 flex items-center justify-center overflow-hidden"
         style={{ background: "#0A0F1E" }}
       >
+        <Suspense fallback={null}>
+          <BallPhysicsCanvas />
+        </Suspense>
         <VideoBackground />
         <div
           className="absolute inset-0 pointer-events-none"
