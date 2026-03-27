@@ -123,7 +123,6 @@ export default function ProjectsSection() {
             "radial-gradient(ellipse 80% 60% at 20% 40%, rgba(243,208,102,0.03) 0%, transparent 60%)",
         }}
       />
-
       <div className="max-w-7xl mx-auto relative z-10">
         <div ref={headingRef} className="text-center mb-20">
           <div
@@ -142,10 +141,7 @@ export default function ProjectsSection() {
           <p
             className="max-w-lg mx-auto text-base"
             style={{ color: "rgba(243,208,102,0.5)" }}
-          >
-            From cinematic short films to interactive games — every project is a
-            new universe waiting to be explored.
-          </p>
+          >From cinematic short films to interactive websites — every project is a new universe waiting to be explored.</p>
         </div>
 
         <div
