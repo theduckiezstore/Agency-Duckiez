@@ -97,7 +97,6 @@ export default function ProjectInitializationPortal({
           to   { opacity: 1; transform: scale(1) translateY(0); }
         }
       `}</style>
-
       {/* Toast Notification */}
       {showToast && (
         <div
@@ -129,7 +128,6 @@ export default function ProjectInitializationPortal({
           </div>
         </div>
       )}
-
       {/* Modal Backdrop */}
       {isOpen && (
         <div
@@ -170,7 +168,7 @@ export default function ProjectInitializationPortal({
           >
             {confirmed ? (
               /* ─── SUCCESS STATE ─── */
-              <div style={{ animation: "successEntry 0.5s cubic-bezier(0.34,1.4,0.64,1)" }}>
+              (<div style={{ animation: "successEntry 0.5s cubic-bezier(0.34,1.4,0.64,1)" }}>
                 {/* Spinning Logo */}
                 <div
                   style={{
@@ -192,7 +190,6 @@ export default function ProjectInitializationPortal({
                     }}
                   />
                 </div>
-
                 {/* Success Header */}
                 <div
                   style={{
@@ -221,7 +218,6 @@ export default function ProjectInitializationPortal({
                 >
                   Initialization<br />Successful
                 </h2>
-
                 {/* Body */}
                 <p
                   style={{
@@ -234,7 +230,6 @@ export default function ProjectInitializationPortal({
                 >
                   "Your project data has been securely transmitted to our lead architect. We are currently reviewing your vision to ensure it aligns with the Anti-Gravity standard. Expect a high-priority follow-up within 24 hours."
                 </p>
-
                 {/* Priority Badge */}
                 <div
                   style={{
@@ -271,15 +266,14 @@ export default function ProjectInitializationPortal({
                     Priority Queue: Active
                   </span>
                 </div>
-
                 {/* Countdown */}
                 <div style={{ color: "rgba(243,208,102,0.35)", fontSize: "11px", letterSpacing: "0.1em" }}>
                   Closing in {countdown}s...
                 </div>
-              </div>
+              </div>)
             ) : (
               /* ─── CONTACT STATE ─── */
-              <>
+              (<>
                 {/* Logo */}
                 <img
                   src="/duckiez-d-logo.png"
@@ -291,7 +285,6 @@ export default function ProjectInitializationPortal({
                     display: "block",
                   }}
                 />
-
                 {/* Title */}
                 <h2
                   style={{
@@ -306,20 +299,18 @@ export default function ProjectInitializationPortal({
                 >
                   Project<br />Initialization<br />Portal
                 </h2>
-
                 {/* Contact Info */}
                 <div style={{ marginBottom: "28px", lineHeight: 1.8 }}>
                   <div style={{ color: "rgba(255,255,255,0.5)", fontSize: "12px", marginBottom: "12px" }}>
                     REACH OUT
                   </div>
-                  <div style={{ color: "#F3D066", fontWeight: 600, fontSize: "13px" }}>
-                    📞 +1 (945) 334-9791
-                  </div>
+                  <div style={{ color: "#F3D066", fontWeight: 600, fontSize: "13px" }}>📞 +1 (945) 334-9791
+                  4:00PM-9:00PM Weekdays
+                  24/7 Weekends and Holidays</div>
                   <div style={{ color: "#F3D066", fontWeight: 600, fontSize: "13px", marginTop: "8px" }}>
                     📧 theduckiezstore@gmail.com
                   </div>
                 </div>
-
                 {/* Action Buttons */}
                 <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginBottom: "20px" }}>
                   <a
@@ -382,7 +373,6 @@ export default function ProjectInitializationPortal({
                     Send Email
                   </a>
                 </div>
-
                 {/* Cancel */}
                 <button
                   onClick={onClose}
@@ -403,7 +393,7 @@ export default function ProjectInitializationPortal({
                 >
                   Cancel
                 </button>
-              </>
+              </>)
             )}
           </div>
         </div>
