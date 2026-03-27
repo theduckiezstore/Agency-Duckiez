@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import DOMPurify from "dompurify";
 
 interface Message {
   from: "bot" | "user";
@@ -117,7 +118,7 @@ export default function LilDuckiez() {
         onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.transform = "scale(1.08)"; }}
         onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.transform = "scale(1)"; }}
       >
-        <span className="duck-waddle">🦆</span>
+        <span className="duck-waddle text-[19px] font-normal text-center">🦆</span>
       </button>
       {/* Chat window */}
       {open && (
@@ -214,7 +215,7 @@ export default function LilDuckiez() {
                     border: msg.from === "bot" ? "1px solid rgba(255,255,255,0.08)" : "none",
                     fontWeight: msg.from === "user" ? 600 : 400,
                   }}
-                  dangerouslySetInnerHTML={msg.isHtml ? { __html: msg.text } : undefined}
+                  dangerouslySetInnerHTML={msg.isHtml ? { __html: DOMPurify.sanitize(msg.text) } : undefined}
                 >
                   {!msg.isHtml ? msg.text : undefined}
                 </div>

@@ -1,0 +1,27 @@
+The "Security Hardening" Master Prompt
+Role: Act as a Senior Cybersecurity Engineer. I need you to harden the security architecture of my website to ensure it is resilient against modern attacks.
+
+Apply the following security protocols:
+
+Environment Security: Ensure all sensitive keys, database credentials, and API secrets are strictly pulled from process.env (Replit Secrets). Never hardcode them.
+
+Request Protection (Helmet.js): Integrate the Helmet middleware to automatically set secure HTTP headers (HSTS, CSP, X-Frame-Options) to prevent Clickjacking and Cross-Site Scripting (XSS).
+
+Rate Limiting: Implement a global rate-limiter using express-rate-limit. Restrict users to a maximum of 100 requests per 15 minutes to prevent DDoS and Brute Force attacks on my contact forms.
+
+Data Sanitization: Use express-mongo-sanitize or a similar library to sanitize all user inputs from the "Project Initialization Portal" to prevent NoSQL/SQL Injection.
+
+CORS Policy: Configure a strict CORS (Cross-Origin Resource Sharing) policy. Only allow requests from my authorized domains (e.g., teamduckiez.vercel.app and my Replit deployment URL).
+
+Input Validation: Use a schema validation library like Zod or Joi to validate the email and phone number formats before they are processed by the backend.
+
+Error Masking: Disable detailed error messages in the production environment so attackers cannot see my file structure or stack traces if a crash occurs.
+
+Verify & Audit: Once implemented, perform a "Dry Run" security audit of the code and report any remaining vulnerabilities.
+
+Why this makes your site "Unhackable":
+The "Secret" Vault: By moving your keys to Replit Secrets, someone looking at your public code on GitHub can't steal your email or database passwords.
+
+DDoS Defense: Rate limiting ensures that a bot can't spam your "Call Now" or "Send Email" buttons and crash your server.
+
+Header Armor: Helmet.js acts like a digital shield, telling the browser not to let other sites "frame" yours or steal your users' data.
