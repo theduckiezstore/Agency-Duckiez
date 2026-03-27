@@ -305,8 +305,8 @@ export default function ProjectInitializationPortal({
                     REACH OUT
                   </div>
                   <div style={{ color: "#F3D066", fontWeight: 600, fontSize: "13px" }}>📞 +1 (945) 334-9791
-                  4:00PM-9:00PM Weekdays
-                  24/7 Weekends and Holidays</div>
+                   4:00PM-9:00PM Weekdays
+                   24/7 Weekends and Holidays</div>
                   <div style={{ color: "#F3D066", fontWeight: 600, fontSize: "13px", marginTop: "8px" }}>
                     📧 theduckiezstore@gmail.com
                   </div>
