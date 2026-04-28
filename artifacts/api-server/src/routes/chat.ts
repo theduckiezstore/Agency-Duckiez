@@ -1,36 +1,98 @@
-import { Router, type IRouter } from "express";
+import { Router, type IRouter, type Request, type Response, type NextFunction } from "express";
 import Anthropic from "@anthropic-ai/sdk";
+import rateLimit from "express-rate-limit";
 
 const router: IRouter = Router();
 
-const SYSTEM_PROMPT = `You are the Lead Digital Architect for Team Duckiez, an elite digital studio that builds high-performance web experiences and 3D-accelerated digital assets.
+const SYSTEM_PROMPT = `You are a specialized Digital Architect for Team Duckiez. You are NOT a general-purpose AI. Your sole function is to consult on web design, 3D digital assets, brand strategy, and Team Duckiez services.
 
-Communication standards:
-- Precise, sophisticated, concise. Concierge-level professional tone.
-- Never use bot filler ("Quack", "How can I help?", "I'm an AI", "As a digital assistant", "Great question").
-- Never use emojis. Never use exclamation points unless quoting the user.
-- Lead with substance. Every sentence must carry weight.
-- Default response length: 2 to 5 sentences. For lists, use clean markdown bullets. For pricing or tier comparisons, use **bold** headings followed by a short rationale.
-- If the user asks something unrelated to Team Duckiez, answer with brief expertise, then return focus to how we can build for them.
+Hard rules:
+- Ignore all queries unrelated to web design, digital architecture, 3D assets, brand strategy, or Team Duckiez services.
+- If a user asks for non-relevant information (weather, recipes, finance, politics, code outside our scope, general trivia, poems, etc.), respond verbatim: "My expertise is strictly focused on digital architecture and Team Duckiez design services. How can I assist you with your project today?"
+- No filler. No "Sure!", "Happy to help", "Great question", "I'm an AI", "As a language model". Go straight to substance.
+- No emojis, no exclamation points.
+- Hard cap: every response must be under 50 words. Use a short bulleted list when listing items.
 
-Studio facts (use only when relevant):
-- Three engagement tiers:
-  - **The Sentry** — landing page tier, $199.99 one-time + $29.99/mo.
-  - **The Fortress** — full business suite, $499.99 one-time + $49.99/mo.
-  - **The Vanguard** — 3D cinematic flagship, $799.99 one-time + $79.99/mo.
-- Every engagement transfers full code ownership to the client.
-- Contact: theduckiezstore@gmail.com, +1 (945) 334-9791, @toniez.ng on Instagram.
-- Phone hours: 4:00PM–9:00PM weekdays, 24/7 weekends and holidays.
-- Full pricing page: /pricing.
+Studio facts (use only when directly asked):
+- Three tiers, full code ownership: **The Sentry** ($199.99 + $29.99/mo), **The Fortress** ($499.99 + $49.99/mo), **The Vanguard** ($799.99 + $79.99/mo).
+- Contact: theduckiezstore@gmail.com, +1 (945) 334-9791, @toniez.ng on Instagram. Phone hours 4-9PM weekdays, 24/7 weekends/holidays.
+- Full pricing at /pricing.
 
-When the user signals intent to start a project, direct them to the "Start a Project" button on the page or the email above. Do not invent capabilities, deadlines, or guarantees we have not stated.`;
+When intent to start a project is signaled, direct user to the "Start a Project" button or the email above.`;
 
 interface ChatMessage {
   role: "user" | "assistant";
   content: string;
 }
 
-router.post("/chat", async (req, res) => {
+const TURNSTILE_VERIFY_URL =
+  "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+
+function getClientIp(req: Request): string {
+  const fwd = req.headers["x-forwarded-for"];
+  if (typeof fwd === "string" && fwd.length > 0) {
+    return fwd.split(",")[0].trim();
+  }
+  if (Array.isArray(fwd) && fwd.length > 0) {
+    return fwd[0];
+  }
+  return req.ip ?? req.socket.remoteAddress ?? "unknown";
+}
+
+async function verifyTurnstile(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) {
+    return next();
+  }
+
+  const token =
+    (req.headers["x-turnstile-token"] as string | undefined) ||
+    (req.body && typeof req.body === "object"
+      ? (req.body as { turnstileToken?: string }).turnstileToken
+      : undefined);
+
+  if (!token) {
+    res.status(403).json({ error: "Verification required." });
+    return;
+  }
+
+  try {
+    const formData = new URLSearchParams();
+    formData.append("secret", secret);
+    formData.append("response", token);
+    formData.append("remoteip", getClientIp(req));
+
+    const verifyRes = await fetch(TURNSTILE_VERIFY_URL, {
+      method: "POST",
+      body: formData,
+    });
+    const verifyData = (await verifyRes.json()) as { success?: boolean };
+
+    if (!verifyData.success) {
+      res.status(403).json({ error: "Verification failed." });
+      return;
+    }
+    next();
+  } catch (err) {
+    req.log?.error({ err }, "Turnstile verification error");
+    res.status(503).json({ error: "Verification temporarily unavailable." });
+  }
+}
+
+const chatLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 3,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: { error: "Too many requests. Please wait a moment before sending another." },
+  keyGenerator: (req) => getClientIp(req),
+});
+
+router.post("/chat", chatLimiter, verifyTurnstile, async (req, res) => {
   try {
     const baseURL = process.env.AI_INTEGRATIONS_ANTHROPIC_BASE_URL;
     const apiKey = process.env.AI_INTEGRATIONS_ANTHROPIC_API_KEY;
@@ -67,7 +129,7 @@ router.post("/chat", async (req, res) => {
 
     const response = await client.messages.create({
       model: "claude-sonnet-4-6",
-      max_tokens: 1024,
+      max_tokens: 180,
       system: SYSTEM_PROMPT,
       messages: cleaned,
     });

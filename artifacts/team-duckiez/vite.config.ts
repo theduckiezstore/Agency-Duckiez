@@ -28,6 +28,11 @@ if (!basePath) {
 
 export default defineConfig({
   base: basePath,
+  define: {
+    "import.meta.env.VITE_TURNSTILE_SITE_KEY": JSON.stringify(
+      process.env.TURNSTILE_SITE_KEY ?? "",
+    ),
+  },
   plugins: [
     react(),
     tailwindcss(),
