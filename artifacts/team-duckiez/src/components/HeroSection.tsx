@@ -171,7 +171,7 @@ export default function HeroSection() {
       <ProjectInitializationPortal isOpen={portalOpen} onClose={() => setPortalOpen(false)} />
       <section
         ref={sectionRef}
-        className="relative w-full h-[calc(100vh-64px)] mt-16 flex items-center justify-center overflow-hidden"
+        className="relative w-full min-h-[calc(100vh-64px)] mt-16 flex items-center justify-center overflow-hidden py-20 pb-36"
         style={{ background: "#121212" }}
       >
         {/* 3D Spline scene as background */}
@@ -241,7 +241,7 @@ export default function HeroSection() {
 
           <div
             ref={ctaRef}
-            className="flex flex-col sm:flex-row gap-4 mt-10 pointer-events-auto"
+            className="flex flex-col sm:flex-row gap-4 mt-10 mb-4 pointer-events-auto"
             onMouseMove={handleMagnetMove}
             onMouseLeave={handleMagnetLeave}
           >
@@ -261,7 +261,7 @@ export default function HeroSection() {
 
         <div
           ref={scrollHintRef}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none"
+          className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none"
           style={{ color: "rgba(243,208,102,0.4)" }}
         >
           <span className="text-xs tracking-[0.3em] uppercase">Scroll</span>
