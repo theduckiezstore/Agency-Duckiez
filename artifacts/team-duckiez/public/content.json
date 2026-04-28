@@ -1,0 +1,28 @@
+{
+  "quickReplies": [
+    {
+      "id": "studio",
+      "label": "Our Studio",
+      "title": "Our Studio",
+      "content": "**Team Duckiez** is a high-end Digital Architecture firm. We blend 3D cinematic motion with high-performance web engineering to turn visitors into long-term partners.\n\nWe don't build sites — we build digital landmarks."
+    },
+    {
+      "id": "services",
+      "label": "Services",
+      "title": "Services",
+      "content": "We specialize in three pillars:\n\n- **Cinematic Motion** — GSAP, ScrollTrigger, and 3D scene orchestration.\n- **Enterprise Web Infrastructure** — React, Next.js, edge-deployed.\n- **Automated Lead Orchestration** — forms, CRM sync, and conversion telemetry.\n\nSee Pricing for tier-based packages."
+    },
+    {
+      "id": "pricing",
+      "label": "Pricing",
+      "title": "Pricing",
+      "content": "Three tiers, each with full code ownership:\n\n- **The Sentry** — landing page tier, $199.99 + $29.99/mo.\n- **The Fortress** — full business suite, $499.99 + $49.99/mo.\n- **The Vanguard** — 3D cinematic flagship, $799.99 + $79.99/mo.\n\nVisit /pricing for the full breakdown."
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "title": "Contact",
+      "content": "Ready to architect your digital presence?\n\n- **Email** — theduckiezstore@gmail.com\n- **Phone** — +1 (945) 334-9791\n- **Instagram** — @toniez.ng\n\nOr use the **Start a Project** button on the homepage. Our lead architect reviews every request personally."
+    }
+  ]
+}
