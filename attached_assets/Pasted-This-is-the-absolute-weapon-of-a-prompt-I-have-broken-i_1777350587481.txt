@@ -1,0 +1,61 @@
+This is the absolute weapon of a prompt. I have broken it down using the psychology of consumer desire and high-conversion sales copy, renaming the tiers to maximize perceived value and exclusivity.
+
+Copy and paste this entirety into your Replit chat. Do not edit it.
+
+***
+
+### Master Prompt for Replit Agent: Hacking Desire
+
+"I am performing a high-stakes overhaul of my service tier structure to align with elite-luxury digital standards. Replit, you are my strategic execution tool. I need you to completely rebuild my `Pricing.html` or `Services.js` component using the psychology of **irresistible value proposition**. The text below has been surgically engineered for high-end client acquisition. Copy it verbatim into the relevant pricing components.
+
+#### **Technical Constraints for Replit (Copy into Styles.css/Pricing Module):**
+1. **Typography:** Set all tier names (e.g., 'THE VANGUARD') to **Bodoni Moda** (high-contrast serif), uppercase, `letter-spacing: 0.1em`, in a muted gold (`#C5A059`).
+2. **Typography:** Set all feature lists to **Inter** (sans-serif), high legibility, Off-White (`#F4F4F4`), with `line-height: 1.8` to create extensive whitespace.
+3. **Layout:** The middle tier ('THE BASTION') must be **15% larger** and feature a subtle, soft glow behind it to signal it is the 'Strategic Recommendation.'
+4. **Visuals:** Eliminate all icons. The hierarchy must be dictated by pure, powerful typography and whitespace. Use bullet points *only* for scannability, set in the muted gold.
+
+#### **Surgical Sales Copy (To be rendered in the HTML/JSX):**
+
+---
+
+### TIER 1: THE VANGUARD
+*Sub-headline: Speed, Security, Authority.*
+(For the enterprise that demands an immediate, professional digital footprint.)
+
+**Features:**
+* **The Blueprint:** Single-page Next.js architecture, engineered for elite page speed and conversion.
+* **The SLA:** Guaranteed **99.9% Uptime Agreement**, ensuring your brand is always operational.
+* **Agile Iteration:** Unlimited micro-updates (copy changes, image swaps, price adjustments).
+* **Mobile Optimus:** Responsive design baseline, perfect on any device.
+* **Vercel-Grade Secure Deployment & Mapping.**
+* **Direct Inquiry System:** Integrated professional lead capture.
+
+---
+
+### TIER 2: THE BASTION (The Strategic Choice)
+*Sub-headline: Automation, Scalability, Dominance.*
+(For the business ready to scale operations and automate lead acquisition.)
+
+**Features:**
+* **EVERYTHING IN THE VANGUARD.**
+* **The Architecture:** Sophisticated Multi-page Ecosystem (Home, Services, Contact, About).
+* **Intelligent Inventory:** Automated dynamic product/service handling.
+* **Lead Orchestration:** Leads flow directly to your preferred email, CRM, or phone via automated form processing.
+* **Real-time Intelligence:** GMB & Google Maps integration for live review syncing.
+* **Bi-Weekly Operations Sync:** Performance reporting & direct technical consultation.
+* **Automatic Snapshots:** Secure, daily cloud backups.
+
+---
+
+### TIER 3: THE CITADEL (White-Glove Elite)
+*Sub-headline: Exclusivity, Immersion, The Legacy Tier.*
+(For brands that do not tolerate 'standard.' This is the high-performance, white-glove consulting service.)
+
+**Features:**
+* **EVERYTHING IN THE BASTION.**
+* **Cinematic Choreography:** Complete GSAP/ScrollTrigger orchestration. Your site is art.
+* **Immersive 3D Assets:** Custom Spline or R3F interactive 3D elements, fully responsive and touch-optimized.
+* **The Concierge Support:** Dedicated, 24-hour turnaround on priority support.
+* **Enterprise Infrastructure:** Optimized 4K background video handling and ultra-premium CDN hosting.
+* **Dedicated Account Partner:** Direct access to our Lead Digital Architect for all strategic vision changes.
+* **Quarterly Brand Audit & Iteration:** A strategic review once a quarter to refine your digital authority."

@@ -96,7 +96,7 @@ export default function PricingPage() {
   return (
     <div
       className="min-h-screen relative"
-      style={{ background: "#060A14", color: "#F3D066" }}
+      style={{ background: "#121212", color: "#F4F4F4" }}
     >
       {/* Background */}
       <div
@@ -205,18 +205,19 @@ export default function PricingPage() {
                 <h2 className="text-2xl font-black mb-2" style={{ color: "#F3D066" }}>
                   {tier.name}
                 </h2>
-                <p className="text-sm font-semibold mb-2 leading-snug" style={{ color: "rgba(255,255,255,0.75)", fontStyle: "italic" }}>
+                <p className="text-sm font-semibold mb-2 leading-snug" style={{ color: "#F4F4F4", fontStyle: "italic", lineHeight: 1.6 }}>
                   "{tier.headline}"
                 </p>
-                <p className="text-xs leading-relaxed mb-4" style={{ color: "rgba(243,208,102,0.5)" }}>
+                <p className="text-xs mb-4" style={{ color: "#F4F4F4", lineHeight: 1.7 }}>
                   {tier.description}
                 </p>
                 <div
-                  className="rounded-lg p-3 mb-6 text-xs leading-relaxed"
+                  className="rounded-lg p-3 mb-6 text-xs"
                   style={{
                     background: "rgba(243,208,102,0.06)",
                     border: "1px solid rgba(243,208,102,0.12)",
-                    color: "rgba(243,208,102,0.7)",
+                    color: "#F4F4F4",
+                    lineHeight: 1.7,
                   }}
                 >
                   <span style={{ color: "#F3D066", fontWeight: 700 }}>The Worth: </span>
@@ -240,7 +241,7 @@ export default function PricingPage() {
                 {/* Features */}
                 <ul className="flex-1 space-y-3 mb-8">
                   {tier.features.map((f) => (
-                    <li key={f} className="flex items-start gap-3 text-sm" style={{ color: "rgba(243,208,102,0.65)" }}>
+                    <li key={f} className="flex items-start gap-3 text-sm" style={{ color: "#F4F4F4", lineHeight: 1.65 }}>
                       <span className="mt-0.5 shrink-0" style={{ color: "#F3D066" }}>✦</span>
                       {f}
                     </li>

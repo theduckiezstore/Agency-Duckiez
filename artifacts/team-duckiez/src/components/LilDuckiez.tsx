@@ -224,7 +224,7 @@ export default function LilDuckiez() {
           {/* Header */}
           <div
             style={{
-              padding: "14px 18px",
+              padding: "20px 26px",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
@@ -274,10 +274,10 @@ export default function LilDuckiez() {
             style={{
               flex: 1,
               overflowY: "auto",
-              padding: "20px 18px 8px",
+              padding: "24px 26px 12px",
               display: "flex",
               flexDirection: "column",
-              gap: "14px",
+              gap: "20px",
             }}
           >
             {messages.map((msg, i) => (
@@ -351,7 +351,7 @@ export default function LilDuckiez() {
           {/* Input */}
           <div
             style={{
-              padding: "12px 14px 14px",
+              padding: "18px 22px 22px",
               borderTop: "1px solid rgba(255,255,255,0.06)",
               flexShrink: 0,
             }}

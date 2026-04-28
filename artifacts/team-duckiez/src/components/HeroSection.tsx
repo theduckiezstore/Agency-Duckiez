@@ -18,6 +18,68 @@ export default function HeroSection() {
   const scrollHintRef = useRef<HTMLDivElement>(null);
   const magnetBtnRef = useRef<HTMLButtonElement>(null);
   const magnetRafRef = useRef<number | null>(null);
+  const splineWrapRef = useRef<HTMLDivElement>(null);
+  const splineRafRef = useRef<number | null>(null);
+
+  // Cursor-driven parallax on the Spline scene
+  useEffect(() => {
+    const section = sectionRef.current;
+    const wrap = splineWrapRef.current;
+    if (!section || !wrap) return;
+
+    const target = { x: 0, y: 0 };
+    const current = { x: 0, y: 0 };
+    let active = false;
+
+    const animate = () => {
+      current.x += (target.x - current.x) * 0.08;
+      current.y += (target.y - current.y) * 0.08;
+      wrap.style.transform = `translate3d(${current.x}px, ${current.y}px, 0) scale(1.04)`;
+      if (Math.abs(target.x - current.x) < 0.05 && Math.abs(target.y - current.y) < 0.05) {
+        active = false;
+        splineRafRef.current = null;
+        return;
+      }
+      splineRafRef.current = requestAnimationFrame(animate);
+    };
+
+    const onMove = (e: MouseEvent) => {
+      const rect = section.getBoundingClientRect();
+      if (
+        e.clientX < rect.left ||
+        e.clientX > rect.right ||
+        e.clientY < rect.top ||
+        e.clientY > rect.bottom
+      )
+        return;
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      target.x = -nx * 28;
+      target.y = -ny * 22;
+      if (!active) {
+        active = true;
+        splineRafRef.current = requestAnimationFrame(animate);
+      }
+    };
+
+    const onLeave = () => {
+      target.x = 0;
+      target.y = 0;
+      if (!active) {
+        active = true;
+        splineRafRef.current = requestAnimationFrame(animate);
+      }
+    };
+
+    window.addEventListener("mousemove", onMove, { passive: true });
+    section.addEventListener("mouseleave", onLeave);
+
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      section.removeEventListener("mouseleave", onLeave);
+      if (splineRafRef.current) cancelAnimationFrame(splineRafRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     const tl = gsap.timeline({ delay: 0.3 });
@@ -110,12 +172,20 @@ export default function HeroSection() {
       <section
         ref={sectionRef}
         className="relative w-full h-[calc(100vh-64px)] mt-16 flex items-center justify-center overflow-hidden"
-        style={{ background: "#0A0F1E" }}
+        style={{ background: "#121212" }}
       >
         {/* 3D Spline scene as background */}
-        <div className="absolute inset-0 w-full h-full">
+        <div
+          ref={splineWrapRef}
+          className="absolute inset-0 w-full h-full"
+          style={{
+            transform: "scale(1.04)",
+            transition: "transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)",
+            willChange: "transform",
+          }}
+        >
           <SplineErrorBoundary>
-            <Suspense fallback={<div className="w-full h-full" style={{ background: "#0A0F1E" }} />}>
+            <Suspense fallback={<div className="w-full h-full" style={{ background: "#121212" }} />}>
               <Spline
                 scene="https://prod.spline.design/znmXDY51P9Wbp6Hu/scene.splinecode"
                 style={{ width: "100%", height: "100%" }}
