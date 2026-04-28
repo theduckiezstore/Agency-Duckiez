@@ -1,54 +1,12 @@
-import { useEffect, useRef, memo, useState, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback, Suspense, lazy } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ProjectInitializationPortal from "./ProjectInitializationPortal";
+import SplineErrorBoundary from "./SplineErrorBoundary";
+
+const Spline = lazy(() => import("@splinetool/react-spline"));
 
 gsap.registerPlugin(ScrollTrigger);
-
-const VideoBackground = memo(() => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          video.src = "/hero.mp4";
-          video.load();
-          video.play().catch(() => {});
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.01 }
-    );
-    observer.observe(video);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div className="absolute inset-0 w-full h-full video-mask">
-      <video
-        ref={videoRef}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="none"
-        className="w-full h-full object-cover"
-        style={{ opacity: 0.55 }}
-      />
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(135deg, rgba(10,15,30,0.75) 0%, rgba(10,15,30,0.4) 50%, rgba(10,15,30,0.65) 100%)",
-        }}
-      />
-    </div>
-  );
-});
-VideoBackground.displayName = "VideoBackground";
 
 export default function HeroSection() {
   const [portalOpen, setPortalOpen] = useState(false);
@@ -117,7 +75,7 @@ export default function HeroSection() {
     });
   }, []);
 
-  const handleMagnetMove = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
+  const handleMagnetMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     const btn = magnetBtnRef.current;
     if (!btn) return;
     if (magnetRafRef.current) cancelAnimationFrame(magnetRafRef.current);
@@ -154,7 +112,19 @@ export default function HeroSection() {
         className="relative w-full h-[calc(100vh-64px)] mt-16 flex items-center justify-center overflow-hidden"
         style={{ background: "#0A0F1E" }}
       >
-        <VideoBackground />
+        {/* 3D Spline scene as background */}
+        <div className="absolute inset-0 w-full h-full">
+          <SplineErrorBoundary>
+            <Suspense fallback={<div className="w-full h-full" style={{ background: "#0A0F1E" }} />}>
+              <Spline
+                scene="https://prod.spline.design/znmXDY51P9Wbp6Hu/scene.splinecode"
+                style={{ width: "100%", height: "100%" }}
+              />
+            </Suspense>
+          </SplineErrorBoundary>
+        </div>
+
+        {/* Soft gold radial glow on top of scene */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
@@ -162,7 +132,9 @@ export default function HeroSection() {
               "radial-gradient(ellipse 60% 50% at 50% 60%, rgba(243,208,102,0.07) 0%, transparent 70%)",
           }}
         />
-        <div className="relative z-10 flex flex-col items-center text-center px-6 max-w-5xl">
+
+        {/* UI content overlay */}
+        <div className="relative z-10 flex flex-col items-center text-center px-6 max-w-5xl pointer-events-none">
           <div
             ref={logoRef}
             className="float-animation mb-10 perspective-container"
@@ -199,7 +171,7 @@ export default function HeroSection() {
 
           <div
             ref={ctaRef}
-            className="flex flex-col sm:flex-row gap-4 mt-10"
+            className="flex flex-col sm:flex-row gap-4 mt-10 pointer-events-auto"
             onMouseMove={handleMagnetMove}
             onMouseLeave={handleMagnetLeave}
           >
@@ -219,7 +191,7 @@ export default function HeroSection() {
 
         <div
           ref={scrollHintRef}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none"
           style={{ color: "rgba(243,208,102,0.4)" }}
         >
           <span className="text-xs tracking-[0.3em] uppercase">Scroll</span>

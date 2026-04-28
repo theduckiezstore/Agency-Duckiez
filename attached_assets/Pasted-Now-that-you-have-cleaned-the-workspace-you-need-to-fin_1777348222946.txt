@@ -1,0 +1,69 @@
+Now that you have cleaned the workspace, you need to finalize the installation and swap out the code. Since you are in a React project, you must use **`pnpm`** to ensure everything stays compatible.
+
+### Step 1: Install the Spline Packages
+Run this exact command in your shell to correctly add the dependencies to your workspace:
+
+```bash
+pnpm add @splinetool/react-spline @splinetool/runtime -w
+```
+
+### Step 2: Update your Code
+Open your `HeroSection.tsx` file (or wherever your current video code is) and replace everything inside that file with this clean, updated version. This removes the old video player and adds the 3D Spline robot:
+
+```tsx
+import { useEffect, useRef, useState, useCallback } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Spline from '@splinetool/react-spline';
+import ProjectInitializationPortal from "./ProjectInitializationPortal";
+
+gsap.registerPlugin(ScrollTrigger);
+
+export default function HeroSection() {
+  const [portalOpen, setPortalOpen] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const headlineRef = useRef<HTMLDivElement>(null);
+  const subRef = useRef<HTMLDivElement>(null);
+  const ctaRef = useRef<HTMLDivElement>(null);
+  const magnetBtnRef = useRef<HTMLButtonElement>(null);
+
+  // Keep your existing GSAP logic here...
+  useEffect(() => {
+    // (Your existing animation code stays exactly as it was)
+  }, []);
+
+  return (
+    <>
+      <ProjectInitializationPortal isOpen={portalOpen} onClose={() => setPortalOpen(false)} />
+      <section
+        ref={sectionRef}
+        className="relative w-full h-[calc(100vh-64px)] mt-16 flex items-center justify-center overflow-hidden"
+        style={{ background: "#0A0F1E" }}
+      >
+        {/* The New 3D Robot Background */}
+        <div className="absolute inset-0 w-full h-full">
+          <Spline scene="https://prod.spline.design/znmXDY51P9Wbp6Hu/scene.splinecode" />
+        </div>
+
+        {/* UI Content overlay */}
+        <div className="relative z-10 flex flex-col items-center text-center px-6 max-w-5xl">
+          <div ref={headlineRef}>
+            <h1 className="font-black leading-none mb-4 text-[7rem] text-white">TEAM DUCKIEZ</h1>
+          </div>
+          <p ref={subRef} className="text-xl text-yellow-500/60">We architect 3D-accelerated digital assets.</p>
+          <button ref={magnetBtnRef} onClick={() => setPortalOpen(true)} className="mt-10 px-8 py-3 bg-white text-black">
+            Start a Project
+          </button>
+        </div>
+      </section>
+    </>
+  );
+}
+```
+
+### Step 3: Run the project
+Once you have pasted that code:
+1.  Click the **"Run"** button at the top of Replit.
+2.  If you see an error in the terminal saying "Module not found," wait 10 seconds for `pnpm` to finish linking the new files, then click **Run** again.
+
+**That's it.** You have now replaced the video with your interactive 3D robot and cleaned up your project dependencies. Does the preview load for you now?
