@@ -1,0 +1,27 @@
+Replit AI Prompt
+"I am building a high-end, premium portfolio website (similar in aesthetic to luxury brands like Audemars Piguet and Patek Philippe). I need you to update my current codebase to achieve the following:
+
+1. Interactive 3D Model:
+Replace the current background/hero setup with the following Spline viewer implementation. The 3D robot must be fully interactive with the user's cursor (hover and follow/react effects).
+
+HTML
+<script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.88/build/spline-viewer.js"></script>
+<spline-viewer url="https://prod.spline.design/znmXDY51P9Wbp6Hu/scene.splinecode"></spline-viewer>
+Cleanup: Remove the 'stars' animation layer to ensure the 3D robot is the sole focal point, maintaining a clean, minimalist, high-luxury aesthetic.
+
+2. Responsive Design:
+Ensure the 3D viewer and the hero section are fully responsive. The 3D model should scale appropriately and remain interactive for mobile users (touch-enabled), and the UI layout must adapt cleanly for all viewport sizes (iPhone, Pixel, etc.) without overlapping text or breaking the layout.
+
+3. Design Direction (Premium Luxury):
+I want the overall website to feel like a high-end watchmaker's site. Please refine the CSS and layout to:
+
+Use sophisticated, clean typography (high-end serif or minimalist sans-serif).
+
+Implement 'quiet' animations—subtle transitions, elegant fading, and precise spacing (plenty of 'white space' or 'dark space').
+
+Ensure a premium 'feel' in every interaction. The user experience should be seamless, elegant, and understated. Please review the layout and improve the hierarchy to match the polished, high-resolution aesthetic of the reference sites I am aiming for."
+
+Tips for your progress:
+Luxury Aesthetics: Luxury brands rely heavily on typography and whitespace. Don't be afraid to keep the navigation sparse and the text sizes elegant rather than bold/loud.
+
+Testing: Since you are using a mobile emulator in your images, remember to test directly on your actual phone browser (via the Replit deploy link) to ensure that the 3D touch interaction feels smooth, as sometimes emulators don't perfectly replicate the physics of mobile touch events.

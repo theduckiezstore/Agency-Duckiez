@@ -1,0 +1,41 @@
+The Master Prompt for Replit Agent
+"I am performing a total overhaul of my website to align with a luxury, high-end digital aesthetic (similar to Patek Philippe or Audemars Piguet). Please apply the following technical and design specifications:
+
+1. 3D & Hero Section (The 'Art' Layer):
+
+Spline Integration: Replace the current hero background with the following Spline viewer:
+<script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.88/build/spline-viewer.js"></script>
+<spline-viewer url="https://prod.spline.design/znmXDY51P9Wbp6Hu/scene.splinecode"></spline-viewer>
+
+Interaction: Configure the model to respond to user cursor movement (interactive hover/follow effect).
+
+Cleanup: Remove all 'star' animations and clutter. The robot should be the singular, cinematic focal point.
+
+Performance: Ensure high-fidelity rendering with optimized frame rates for both desktop and mobile touch devices.
+
+2. Conversational AI Interface (The 'Concierge' Layer):
+
+Layout: Switch from a blocky, static interface to a fluid, scrolling 'Message-Stream' UI.
+
+Design: Implement a semi-transparent 'Frosted Glass' container (backdrop-filter: blur(10px)) for the chat area.
+
+Typography: Use a sophisticated, minimalist font (e.g., Inter or a high-end Serif). Ensure generous line-height and letter-spacing for a clean, editorial look.
+
+Interactions: Use smooth cubic-bezier CSS transitions for message bubbles appearing. The input field should be a minimalist, full-width bar at the bottom with a subtle send icon.
+
+Tone: Configure the backend/system prompt to the 'Digital Architect' persona: concise, professional, zero-gimmick, and concierge-level helpfulness. Eliminate all 'bot' filler phrases like 'Quack' or 'Digital Assistant'.
+
+3. UX & 'Luxury' Principles:
+
+Whitespace: Implement 'Strategic Whitespace'—ensure elements have breathing room to avoid cognitive overload.  
+
+Mobile Responsiveness: Ensure the chat interface is fully responsive, with touch-enabled 3D interactions that are intuitive.
+
+Performance: Maintain top-tier loading speeds. Remove any unnecessary heavy scripts that delay initial rendering."
+
+Key Principles for your "Premium" Pivot
+Restraint: Luxury is defined by what you remove. If an element doesn't serve a specific purpose, hide it.  
+
+Consistency: Ensure the same "brand voice" you use in your AI responses is mirrored in the design (e.g., using charcoal/muted gold instead of bright, neon colors).
+
+Feedback Loops: Instead of "loading" bars, use subtle animations (like a fading cursor pulse or a soft color shift) to communicate that the AI is processing.
