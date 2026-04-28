@@ -13,6 +13,7 @@ export default function HeroSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
   const headlineRef = useRef<HTMLDivElement>(null);
+  const subRef = useRef<HTMLDivElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
   const scrollHintRef = useRef<HTMLDivElement>(null);
   const magnetBtnRef = useRef<HTMLButtonElement>(null);
@@ -95,6 +96,12 @@ export default function HeroSection() {
         "-=0.6"
       )
       .fromTo(
+        subRef.current,
+        { y: 40, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.8, ease: "power2.out" },
+        "-=0.5"
+      )
+      .fromTo(
         ctaRef.current,
         { y: 30, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.8, ease: "power2.out" },
@@ -164,20 +171,46 @@ export default function HeroSection() {
       <ProjectInitializationPortal isOpen={portalOpen} onClose={() => setPortalOpen(false)} />
       <section
         ref={sectionRef}
-        className="relative w-full h-[calc(100vh-64px)] mt-16 overflow-hidden isolate"
+        className="relative w-full h-[calc(100vh-64px)] mt-16 flex items-center justify-center overflow-hidden"
         style={{ background: "#121212" }}
       >
-        {/* Layer 1: Headline BEHIND the 3D scene — robot occludes the "TEAM" text for true depth */}
+        {/* 3D Spline scene as background */}
         <div
-          className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 pointer-events-none"
-          style={{ zIndex: 1 }}
+          ref={splineWrapRef}
+          className="absolute inset-0 w-full h-full"
+          style={{
+            transform: "scale(1.04)",
+            transition: "transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)",
+            willChange: "transform",
+          }}
         >
+          <SplineErrorBoundary>
+            <Suspense fallback={<div className="w-full h-full" style={{ background: "#121212" }} />}>
+              <Spline
+                scene="https://prod.spline.design/znmXDY51P9Wbp6Hu/scene.splinecode"
+                style={{ width: "100%", height: "100%" }}
+              />
+            </Suspense>
+          </SplineErrorBoundary>
+        </div>
+
+        {/* Soft gold radial glow on top of scene */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse 60% 50% at 50% 60%, rgba(243,208,102,0.07) 0%, transparent 70%)",
+          }}
+        />
+
+        {/* UI content overlay */}
+        <div className="relative z-10 flex flex-col items-center text-center px-6 max-w-5xl pointer-events-none">
           <div
             ref={logoRef}
             className="float-animation mb-10 perspective-container"
           />
 
-          <div ref={headlineRef} className="perspective-container max-w-5xl">
+          <div ref={headlineRef} className="perspective-container">
             <div
               className="text-xs font-bold tracking-[0.4em] uppercase mb-4"
               style={{ color: "#F3D066", opacity: 0.7 }}
@@ -197,48 +230,18 @@ export default function HeroSection() {
               </span>
             </h1>
           </div>
-        </div>
 
-        {/* Layer 2: 3D Spline scene — sits IN FRONT of headline so the robot covers "TEAM" */}
-        <div
-          ref={splineWrapRef}
-          className="absolute inset-0 w-full h-full"
-          style={{
-            zIndex: 2,
-            transform: "scale(1.04)",
-            transition: "transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)",
-            willChange: "transform",
-            pointerEvents: "none",
-          }}
-        >
-          <SplineErrorBoundary>
-            <Suspense fallback={<div className="w-full h-full" style={{ background: "transparent" }} />}>
-              <Spline
-                scene="https://prod.spline.design/znmXDY51P9Wbp6Hu/scene.splinecode"
-                style={{ width: "100%", height: "100%" }}
-              />
-            </Suspense>
-          </SplineErrorBoundary>
-        </div>
+          <p
+            ref={subRef}
+            className="max-w-xl mt-4 text-[17px] text-center"
+            style={{ color: "rgba(243, 208, 102, 0.6)", letterSpacing: "0.03em" }}
+          >
+            We architect 3D-accelerated digital assets that turn visitors into partners.
+          </p>
 
-        {/* Soft gold radial glow on top of scene */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            zIndex: 3,
-            background:
-              "radial-gradient(ellipse 60% 50% at 50% 60%, rgba(243,208,102,0.06) 0%, transparent 70%)",
-          }}
-        />
-
-        {/* Layer 3: CTAs IN FRONT of everything — anchored below the headline */}
-        <div
-          className="absolute inset-x-0 flex justify-center px-6 pointer-events-none"
-          style={{ zIndex: 10, bottom: "18%" }}
-        >
           <div
             ref={ctaRef}
-            className="flex flex-col sm:flex-row gap-4 pointer-events-auto"
+            className="flex flex-col sm:flex-row gap-4 mt-10 pointer-events-auto"
             onMouseMove={handleMagnetMove}
             onMouseLeave={handleMagnetLeave}
           >
@@ -256,12 +259,12 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Pulsing scroll line (label removed) */}
         <div
           ref={scrollHintRef}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 pointer-events-none"
-          style={{ zIndex: 10 }}
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none"
+          style={{ color: "rgba(243,208,102,0.4)" }}
         >
+          <span className="text-xs tracking-[0.3em] uppercase">Scroll</span>
           <div
             className="w-px h-12 mx-auto"
             style={{
