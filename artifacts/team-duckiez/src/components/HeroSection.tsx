@@ -169,6 +169,40 @@ export default function HeroSection() {
           }}
         />
 
+        {/* Social-proof pill — direct child of section so absolute pos works correctly */}
+        <div
+          style={{
+            position: "absolute",
+            top: "2rem",
+            right: "clamp(1.5rem, 5vw, 4.5rem)",
+            zIndex: 20,
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "0.45rem",
+            background: "rgba(255,255,255,0.6)",
+            backdropFilter: "blur(12px)",
+            WebkitBackdropFilter: "blur(12px)",
+            border: "1px solid rgba(255,255,255,0.7)",
+            borderRadius: "999px",
+            padding: "0.38rem 1.1rem",
+            boxShadow: "0 2px 16px rgba(0,0,0,0.06)",
+            pointerEvents: "none",
+          }}
+        >
+          <span style={{ fontSize: "0.7rem", color: "#D4AF37" }}>✦</span>
+          <span
+            style={{
+              fontFamily: "var(--app-font-sans)",
+              fontSize: "0.72rem",
+              fontWeight: 500,
+              color: "#374151",
+              letterSpacing: "0.04em",
+            }}
+          >
+            Luxury Digital Studio — We Build Digital Assets
+          </span>
+        </div>
+
         {/* ── Content — centered, Finsyc-style ── */}
         <div
           className="relative z-10 pointer-events-none"
@@ -184,38 +218,6 @@ export default function HeroSection() {
         >
           {/* Invisible float target for GSAP */}
           <div ref={logoRef} />
-
-          {/* Social-proof pill — shifted right to clear the Spline robot face */}
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "0.45rem",
-              background: "rgba(255,255,255,0.6)",
-              backdropFilter: "blur(12px)",
-              WebkitBackdropFilter: "blur(12px)",
-              border: "1px solid rgba(255,255,255,0.7)",
-              borderRadius: "999px",
-              padding: "0.38rem 1.1rem",
-              marginBottom: "clamp(1.75rem, 3.5vw, 2.75rem)",
-              boxShadow: "0 2px 16px rgba(0,0,0,0.06)",
-              alignSelf: "flex-end",
-              marginRight: "clamp(0rem, 4vw, 3rem)",
-            }}
-          >
-            <span style={{ fontSize: "0.7rem", color: "#D4AF37" }}>✦</span>
-            <span
-              style={{
-                fontFamily: "var(--app-font-sans)",
-                fontSize: "0.72rem",
-                fontWeight: 500,
-                color: "#374151",
-                letterSpacing: "0.04em",
-              }}
-            >
-              Luxury Digital Studio — We Build Digital Assets
-            </span>
-          </div>
 
           {/* Headline */}
           <div ref={headlineRef} style={{ marginBottom: "clamp(1.25rem, 2.5vw, 2rem)" }}>
