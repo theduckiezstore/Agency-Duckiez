@@ -185,7 +185,7 @@ export default function HeroSection() {
           {/* Invisible float target for GSAP */}
           <div ref={logoRef} />
 
-          {/* Social-proof pill — Finsyc-style badge */}
+          {/* Social-proof pill — shifted right to clear the Spline robot face */}
           <div
             style={{
               display: "inline-flex",
@@ -199,6 +199,8 @@ export default function HeroSection() {
               padding: "0.38rem 1.1rem",
               marginBottom: "clamp(1.75rem, 3.5vw, 2.75rem)",
               boxShadow: "0 2px 16px rgba(0,0,0,0.06)",
+              alignSelf: "flex-end",
+              marginRight: "clamp(0rem, 4vw, 3rem)",
             }}
           >
             <span style={{ fontSize: "0.7rem", color: "#D4AF37" }}>✦</span>
