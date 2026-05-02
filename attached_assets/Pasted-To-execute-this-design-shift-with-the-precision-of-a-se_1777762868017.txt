@@ -1,0 +1,35 @@
+To execute this design shift with the precision of a seasoned expert, we must move away from "stacking" text and toward a **Spatial Narrative**.
+
+From a cognitive psychology and design-mastery perspective, your current centered layout creates *cognitive clutter*—the robot (the visual hook) and the text (the value proposition) are fighting for the user's foveal vision (the center of their gaze). By moving the text to the periphery, you are using the robot as a "Central Anchor," creating a balanced, high-end editorial look that tells the eye exactly where to look.
+
+Here is the exact prompt to give to Replit. It uses CSS Grid to ensure the text perfectly frames the 3D asset regardless of screen size.
+
+***
+
+### Copy and Paste this into Replit AI:
+
+> "Act as a Lead Creative Technologist. I need to refactor the hero section to adopt a 'Framed Editorial' layout to maximize user retention and professional impact.
+>
+> **1. The Grid Strategy:**
+> - Architect a 3-column CSS Grid layout for the hero section.
+> - **Column 1 (Left):** Place 'WEBSITES THAT' here. Align the text to the right side of this column, so it is physically close to the central robot.
+> - **Column 2 (Center):** This contains the 3D robot container.
+> - **Column 3 (Right):** Place 'DEFY GRAVITY' here. Align the text to the left side of this column, so it is also close to the central robot.
+>
+> **2. The 'Attention Anchor' Logic:**
+> - Because the text is now flanking the central 3D element, use large, high-contrast, serif typography (Editorial style).
+> - The text should feel like it is 'holding' the robot in the center. Use `z-index` to ensure the text sits behind or subtly around the robot, not on top of it.
+>
+> **3. Technical Requirements:**
+> - **Responsive Stacking:** On tablet and mobile (below 1024px), the layout must switch to a single column. The order must be: 'WEBSITES THAT' -> 'DEFY GRAVITY' -> 'Robot'. Do not crowd the mobile screen.
+> - **Animation:** Use Framer Motion to animate the text in from the sides (Left text slides in from left; Right text slides in from right) to coincide with the robot's initial 'Safety Launch' zoom animation.
+> - **Visual Weight:** Ensure the font sizes are balanced so that the left and right sides feel weighted equally."
+
+***
+
+### Why this will capture your customer's eye:
+* **The "V" Effect:** By flanking the robot, you create a subtle "V" shape with your typography. Human eyes are naturally drawn to the center of a "V" or "U" shape—which is exactly where your robot is. This forces the user to look at the product (the robot) while reading the value proposition.
+* **White Space = Luxury:** High-end studios like *Team Duckiez* should not look "crowded." By pushing the text to the edges, you are effectively using whitespace to suggest "We are so confident in our product, we don't need to scream in the middle of the page."
+* **Reading Flow:** Humans read in an F-pattern. This layout forces them to scan the left, look at the center, then scan the right. You are controlling their eye movement, which is the definition of professional UI/UX.
+
+**One final piece of advice:** Ensure your font size for the "Left" and "Right" text is identical so the layout remains symmetrical. Asymmetry here would create visual tension, which—while interesting for art—is detrimental to conversion-focused landing pages.
