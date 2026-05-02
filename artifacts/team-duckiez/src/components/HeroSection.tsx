@@ -203,45 +203,66 @@ export default function HeroSection() {
           }}
         />
 
-        {/* UI content overlay */}
-        <div className="relative z-10 flex flex-col items-center text-center px-6 max-w-5xl pointer-events-none">
-          <div
-            ref={logoRef}
-            className="float-animation mb-10 perspective-container"
-          />
+        {/* UI content overlay — pieterkoopt-inspired: max negative space, type as hero */}
+        <div
+          className="relative z-10 pointer-events-none"
+          style={{
+            width: "100%",
+            padding: "0 clamp(1.5rem, 6vw, 6rem)",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-start",
+          }}
+        >
+          <div ref={logoRef} className="float-animation mb-16 perspective-container" />
 
-          <div ref={headlineRef} className="perspective-container">
+          <div ref={headlineRef} className="perspective-container w-full">
             <div
-              className="text-xs font-bold tracking-[0.4em] uppercase mb-4"
-              style={{ color: "#F3D066", opacity: 0.7 }}
+              style={{
+                fontFamily: "var(--app-font-sans)",
+                fontSize: "0.65rem",
+                letterSpacing: "0.42em",
+                textTransform: "uppercase",
+                color: "rgba(212,175,55,0.5)",
+                marginBottom: "clamp(1.5rem, 3vw, 2.5rem)",
+              }}
             >
               ✦ Creative Studio
             </div>
             <h1
-              className="font-black leading-none mb-4"
-              style={{ fontSize: "clamp(2.8rem, 8vw, 7rem)" }}
+              style={{
+                fontFamily: "var(--app-font-serif)",
+                fontSize: "clamp(4.5rem, 12vw, 11rem)",
+                fontWeight: 900,
+                lineHeight: 0.92,
+                letterSpacing: "-0.02em",
+                textTransform: "uppercase",
+                marginBottom: "clamp(2rem, 4vw, 3.5rem)",
+              }}
             >
-              <span className="gold-text glow-gold block">TEAM</span>
-              <span
-                className="block"
-                style={{ color: "#fff", letterSpacing: "-0.01em" }}
-              >
-                DUCKIEZ
-              </span>
+              <span className="gold-text block">TEAM</span>
+              <span style={{ color: "#FDFDFD" }} className="block">DUCKIEZ</span>
             </h1>
           </div>
 
           <p
             ref={subRef}
-            className="max-w-xl mt-4 text-[17px] text-center"
-            style={{ color: "rgba(243, 208, 102, 0.6)", letterSpacing: "0.03em" }}
+            style={{
+              fontFamily: "var(--app-font-sans)",
+              fontSize: "clamp(0.85rem, 1.2vw, 1rem)",
+              letterSpacing: "0.04em",
+              color: "rgba(212,175,55,0.5)",
+              maxWidth: "38ch",
+              lineHeight: 1.8,
+              marginBottom: "clamp(2.5rem, 5vw, 4rem)",
+            }}
           >
             We architect 3D-accelerated digital assets that turn visitors into partners.
           </p>
 
           <div
             ref={ctaRef}
-            className="flex flex-col sm:flex-row gap-4 mt-10 mb-4 pointer-events-auto"
+            className="flex flex-col sm:flex-row gap-4 pointer-events-auto"
             onMouseMove={handleMagnetMove}
             onMouseLeave={handleMagnetLeave}
           >
