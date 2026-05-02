@@ -35,6 +35,50 @@ export default function HeroSection() {
   const splineWrapRef = useRef<HTMLDivElement>(null);
   const splineRafRef  = useRef<number | null>(null);
 
+  /* ── Spline: One-Shot Safety Launch ──────────────────────────────
+     splineAppRef   — holds the live Spline app instance after onLoad
+     zoomedInRef    — tracks whether the model is still at face-level
+     safetyTimerRef — single 3-second fallback; cleared after it runs
+  ────────────────────────────────────────────────────────────────── */
+  const splineAppRef   = useRef<any>(null);
+  const zoomedInRef    = useRef(true);
+  const safetyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const triggerZoomOut = useCallback(() => {
+    const app = splineAppRef.current;
+    if (!app) return;
+    try {
+      /* Emit the zoom-out trigger on the Spline scene.
+         Event + object names must match what's set inside the Spline editor.
+         Adjust these strings if the designer renames them. */
+      app.emitEvent("mouseDown", "Zoom Out");
+      app.emitEvent("start",     "ZoomOut");
+      app.emitEvent("mouseDown", "zoom-out");
+    } catch (_) { /* Spline not ready — safety timer will catch it */ }
+    zoomedInRef.current = false;
+  }, []);
+
+  /* Runs exactly once on mount — no repeating intervals, no watchdogs */
+  useEffect(() => {
+    /* Primary trigger: fires immediately (catches cases where Spline
+       loads fast enough that the onLoad fires before this effect) */
+    triggerZoomOut();
+
+    /* Safety timer: single execution at 3 s.
+       If the model is still zoomed in (e.g. Spline had a slow start),
+       force the zoom-out one final time, then let the timer expire. */
+    safetyTimerRef.current = setTimeout(() => {
+      if (zoomedInRef.current) {
+        triggerZoomOut();
+      }
+      safetyTimerRef.current = null;   /* self-clear — never runs again */
+    }, 3000);
+
+    return () => {
+      if (safetyTimerRef.current) clearTimeout(safetyTimerRef.current);
+    };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
   /* Cursor parallax on the Spline scene */
   useEffect(() => {
     const section = sectionRef.current;
@@ -156,6 +200,11 @@ export default function HeroSection() {
               <Spline
                 scene="https://prod.spline.design/znmXDY51P9Wbp6Hu/scene.splinecode"
                 style={{ width: "100%", height: "100%" }}
+                onLoad={(splineApp: any) => {
+                  splineAppRef.current = splineApp;
+                  /* Immediately zoom out the moment the scene is ready */
+                  triggerZoomOut();
+                }}
               />
             </Suspense>
           </SplineErrorBoundary>
