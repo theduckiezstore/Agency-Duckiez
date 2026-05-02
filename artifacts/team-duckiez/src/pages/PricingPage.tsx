@@ -208,9 +208,6 @@ export default function PricingPage() {
                 <p className="text-sm font-semibold mb-2 leading-snug" style={{ color: "#F4F4F4", fontStyle: "italic", lineHeight: 1.6 }}>
                   "{tier.headline}"
                 </p>
-                <p className="text-xs mb-4" style={{ color: "#F4F4F4", lineHeight: 1.7 }}>
-                  {tier.description}
-                </p>
                 <div
                   className="rounded-lg p-3 mb-6 text-xs"
                   style={{
