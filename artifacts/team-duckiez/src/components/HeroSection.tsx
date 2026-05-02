@@ -1,149 +1,116 @@
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback, Suspense, lazy } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ProjectInitializationPortal from "./ProjectInitializationPortal";
-import RobotThinking from "./RobotThinking";
+import SplineErrorBoundary from "./SplineErrorBoundary";
+
+const Spline = lazy(() => import("@splinetool/react-spline"));
 
 gsap.registerPlugin(ScrollTrigger);
 
-/* Hero section background — light, airy, nature-inspired gradient */
-const HERO_BG = `linear-gradient(160deg, #c8e8f8 0%, #d6f0ea 30%, #e4f5df 62%, #eef9e8 100%)`;
-
-/* ─────────────────────────────────────────────────────────────────
-   SVG TEXT-MASK HEADLINE
-   "DEFY GRAVITY" acts as the clipping mask — an animated gradient
-   is visible ONLY through the negative space of the letterforms.
-   A shimmer sweep (SMIL animateTransform) adds motion depth.
-───────────────────────────────────────────────────────────────── */
-function DefyGravitySVG() {
-  return (
-    <svg
-      width="100%"
-      viewBox="0 0 1200 230"
-      preserveAspectRatio="xMidYMid meet"
-      aria-label="Defy Gravity"
-      style={{ display: "block", overflow: "visible" }}
-    >
-      <defs>
-        {/* Rich, shifting nature-palette gradient */}
-        <linearGradient
-          id="dg-base"
-          gradientUnits="userSpaceOnUse"
-          x1="0" y1="0" x2="1200" y2="230"
-        >
-          <stop offset="0%"   stopColor="#5ba3c9" />
-          <stop offset="28%"  stopColor="#3a9b78" />
-          <stop offset="58%"  stopColor="#6bbb8a" />
-          <stop offset="82%"  stopColor="#a8d8a8" />
-          <stop offset="100%" stopColor="#5ba3c9" />
-          {/* Slowly drift the colors */}
-          <animate
-            attributeName="x1"
-            values="0;-200;0"
-            dur="8s"
-            repeatCount="indefinite"
-          />
-          <animate
-            attributeName="x2"
-            values="1200;1400;1200"
-            dur="8s"
-            repeatCount="indefinite"
-          />
-        </linearGradient>
-
-        {/* Shimmer overlay gradient */}
-        <linearGradient id="dg-shimmer" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="480" y2="0">
-          <stop offset="0%"   stopColor="rgba(255,255,255,0)"   />
-          <stop offset="45%"  stopColor="rgba(255,255,255,0.28)" />
-          <stop offset="100%" stopColor="rgba(255,255,255,0)"   />
-        </linearGradient>
-
-        {/* The mask: black hides, white reveals → text becomes the "window" */}
-        <mask id="dg-mask">
-          <rect width="1200" height="230" fill="black" />
-          <text
-            x="600"
-            y="195"
-            textAnchor="middle"
-            fontFamily="'Playfair Display', Georgia, serif"
-            fontSize="188"
-            fontWeight="900"
-            fontStyle="italic"
-            textLength="1168"
-            lengthAdjust="spacingAndGlyphs"
-            fill="white"
-          >
-            DEFY GRAVITY
-          </text>
-        </mask>
-      </defs>
-
-      {/* Base gradient — fills the letter shapes */}
-      <rect width="1200" height="230" fill="url(#dg-base)" mask="url(#dg-mask)" />
-
-      {/* Sweeping shimmer — travels L→R continuously */}
-      <rect x="-480" width="480" height="230" fill="url(#dg-shimmer)" mask="url(#dg-mask)">
-        <animateTransform
-          attributeName="transform"
-          type="translate"
-          from="0 0"
-          to="1680 0"
-          dur="3.2s"
-          repeatCount="indefinite"
-          calcMode="linear"
-        />
-      </rect>
-    </svg>
-  );
-}
+/* ─── Hero background — light, airy, nature-inspired gradient ─────
+   Sky blue → soft mint → pale sage. Mimics the Finsyc aerial scene.
+   When Spline loads (post-deploy) it overlays this; in the sandbox
+   the gradient alone is the backdrop.                              */
+const HERO_BG = `
+  linear-gradient(
+    160deg,
+    #c8e8f8 0%,
+    #d6f0ea 30%,
+    #e4f5df 62%,
+    #eef9e8 100%
+  )
+`;
 
 export default function HeroSection() {
-  const [portalOpen, setPortalOpen] = useState(false);
+  const [portalOpen, setPortalOpen]   = useState(false);
   const sectionRef    = useRef<HTMLDivElement>(null);
-  const badgeRef      = useRef<HTMLDivElement>(null);
-  const toplineRef    = useRef<HTMLDivElement>(null);
-  const maskRef       = useRef<HTMLDivElement>(null);
-  const subRef        = useRef<HTMLParagraphElement>(null);
+  const logoRef       = useRef<HTMLDivElement>(null);
+  const headlineRef   = useRef<HTMLDivElement>(null);
+  const subRef        = useRef<HTMLDivElement>(null);
   const ctaRef        = useRef<HTMLDivElement>(null);
   const scrollHintRef = useRef<HTMLDivElement>(null);
   const magnetBtnRef  = useRef<HTMLAnchorElement>(null);
   const magnetRafRef  = useRef<number | null>(null);
+  const splineWrapRef = useRef<HTMLDivElement>(null);
+  const splineRafRef  = useRef<number | null>(null);
 
-  /* GSAP entrance + scroll parallax on the mask headline */
+  /* Cursor parallax on the Spline scene */
   useEffect(() => {
-    const tl = gsap.timeline({ delay: 0.3 });
-    tl.fromTo(badgeRef.current,   { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power2.out" })
-      .fromTo(toplineRef.current, { y: 32, opacity: 0 },  { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, "-=0.35")
-      .fromTo(maskRef.current,    { y: 50, opacity: 0 },  { y: 0, opacity: 1, duration: 1.0, ease: "power3.out" }, "-=0.5")
-      .fromTo(subRef.current,     { y: 28, opacity: 0 },  { y: 0, opacity: 1, duration: 0.75, ease: "power2.out" }, "-=0.45")
-      .fromTo(ctaRef.current,     { y: 20, opacity: 0 },  { y: 0, opacity: 1, duration: 0.7, ease: "power2.out" }, "-=0.38")
-      .fromTo(scrollHintRef.current, { opacity: 0 },      { opacity: 1, duration: 1 }, "-=0.2");
+    const section = sectionRef.current;
+    const wrap    = splineWrapRef.current;
+    if (!section || !wrap) return;
 
-    /* Subtle upward scroll parallax on the SVG headline */
-    gsap.to(maskRef.current, {
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top top",
-        end: "bottom top",
-        scrub: true,
-      },
-      yPercent: -14,
-      ease: "none",
+    const target  = { x: 0, y: 0 };
+    const current = { x: 0, y: 0 };
+    let active    = false;
+
+    const animate = () => {
+      current.x += (target.x - current.x) * 0.06;
+      current.y += (target.y - current.y) * 0.06;
+      wrap.style.transform = `translate3d(${current.x}px, ${current.y}px, 0) scale(1.04)`;
+      if (Math.abs(target.x - current.x) < 0.05 && Math.abs(target.y - current.y) < 0.05) {
+        active = false;
+        splineRafRef.current = null;
+        return;
+      }
+      splineRafRef.current = requestAnimationFrame(animate);
+    };
+
+    const onMove = (e: MouseEvent) => {
+      const rect = section.getBoundingClientRect();
+      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) return;
+      const nx = (e.clientX - rect.left)  / rect.width  - 0.5;
+      const ny = (e.clientY - rect.top)   / rect.height - 0.5;
+      target.x = -nx * 24;
+      target.y = -ny * 18;
+      if (!active) { active = true; splineRafRef.current = requestAnimationFrame(animate); }
+    };
+    const onLeave = () => {
+      target.x = 0; target.y = 0;
+      if (!active) { active = true; splineRafRef.current = requestAnimationFrame(animate); }
+    };
+
+    window.addEventListener("mousemove", onMove, { passive: true });
+    section.addEventListener("mouseleave", onLeave);
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      section.removeEventListener("mouseleave", onLeave);
+      if (splineRafRef.current) cancelAnimationFrame(splineRafRef.current);
+    };
+  }, []);
+
+  /* GSAP entrance + scroll parallax */
+  useEffect(() => {
+    const tl = gsap.timeline({ delay: 0.35 });
+    tl.fromTo(logoRef.current,    { scale: 0.7, opacity: 0, y: -20 }, { scale: 1, opacity: 1, y: 0, duration: 1.1, ease: "back.out(1.7)" })
+      .fromTo(headlineRef.current,{ y: 60, opacity: 0 },               { y: 0, opacity: 1, duration: 0.95, ease: "power3.out" }, "-=0.55")
+      .fromTo(subRef.current,     { y: 35, opacity: 0 },               { y: 0, opacity: 1, duration: 0.8,  ease: "power2.out" }, "-=0.5")
+      .fromTo(ctaRef.current,     { y: 25, opacity: 0 },               { y: 0, opacity: 1, duration: 0.75, ease: "power2.out" }, "-=0.4")
+      .fromTo(scrollHintRef.current, { opacity: 0 },                   { opacity: 1, duration: 1 }, "-=0.2");
+
+    gsap.to(headlineRef.current, {
+      scrollTrigger: { trigger: sectionRef.current, start: "top top", end: "bottom top", scrub: true },
+      yPercent: -18, ease: "none",
+    });
+    gsap.to(logoRef.current, {
+      scrollTrigger: { trigger: sectionRef.current, start: "top top", end: "bottom top", scrub: true },
+      yPercent: -30, ease: "none",
     });
   }, []);
 
-  /* Magnetic pull on the Inquiries CTA */
+  /* Magnetic CTA */
   const handleMagnetMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     const btn = magnetBtnRef.current;
     if (!btn) return;
     if (magnetRafRef.current) cancelAnimationFrame(magnetRafRef.current);
     magnetRafRef.current = requestAnimationFrame(() => {
-      const rect   = btn.getBoundingClientRect();
-      const cx     = rect.left + rect.width  / 2;
-      const cy     = rect.top  + rect.height / 2;
-      const dx     = e.clientX - cx;
-      const dy     = e.clientY - cy;
-      const dist   = Math.sqrt(dx * dx + dy * dy);
+      const rect  = btn.getBoundingClientRect();
+      const cx    = rect.left + rect.width  / 2;
+      const cy    = rect.top  + rect.height / 2;
+      const dx    = e.clientX - cx;
+      const dy    = e.clientY - cy;
+      const dist  = Math.sqrt(dx * dx + dy * dy);
       const radius = 80;
       if (dist < radius) {
         const pull = 1 - dist / radius;
@@ -172,54 +139,66 @@ export default function HeroSection() {
           marginTop: "64px",
           background: HERO_BG,
           display: "flex",
-          flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          paddingTop: "clamp(3.5rem, 8vw, 6rem)",
-          paddingBottom: "clamp(5rem, 10vw, 8rem)",
-          paddingLeft: "clamp(1.5rem, 5vw, 4rem)",
-          paddingRight: "clamp(1.5rem, 5vw, 4rem)",
+          paddingTop: "clamp(4rem, 10vw, 7rem)",
+          paddingBottom: "clamp(5rem, 12vw, 9rem)",
         }}
       >
-        {/* Soft centre vignette — adds depth without darkening */}
+        {/* Spline 3D — transparent over gradient; only visible post-deploy */}
+        <div
+          ref={splineWrapRef}
+          className="absolute inset-0 w-full h-full"
+          style={{ transform: "scale(1.04)", willChange: "transform" }}
+        >
+          <SplineErrorBoundary>
+            <Suspense fallback={<div style={{ width: "100%", height: "100%" }} />}>
+              <Spline
+                scene="https://prod.spline.design/znmXDY51P9Wbp6Hu/scene.splinecode"
+                style={{ width: "100%", height: "100%" }}
+              />
+            </Suspense>
+          </SplineErrorBoundary>
+        </div>
+
+        {/* Soft light vignette — keeps text legible over any Spline content */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
-            background:
-              "radial-gradient(ellipse 75% 55% at 50% 48%, rgba(255,255,255,0.22) 0%, transparent 72%)",
+            background: "radial-gradient(ellipse 80% 60% at 50% 50%, rgba(255,255,255,0.18) 0%, transparent 75%)",
           }}
         />
 
-        {/* ── Floating robot in the bottom-right corner ── */}
-        <RobotThinking />
-
-        {/* ── Main content column ── */}
+        {/* ── Content — centered, Finsyc-style ── */}
         <div
           className="relative z-10 pointer-events-none"
           style={{
             width: "100%",
-            maxWidth: "960px",
+            maxWidth: "860px",
+            padding: "0 clamp(1.5rem, 6vw, 4rem)",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
             textAlign: "center",
           }}
         >
-          {/* Glass badge */}
+          {/* Invisible float target for GSAP */}
+          <div ref={logoRef} />
+
+          {/* Social-proof pill — Finsyc-style badge */}
           <div
-            ref={badgeRef}
             style={{
               display: "inline-flex",
               alignItems: "center",
               gap: "0.45rem",
-              background: "rgba(255,255,255,0.62)",
-              backdropFilter: "blur(14px)",
-              WebkitBackdropFilter: "blur(14px)",
-              border: "1px solid rgba(255,255,255,0.72)",
+              background: "rgba(255,255,255,0.6)",
+              backdropFilter: "blur(12px)",
+              WebkitBackdropFilter: "blur(12px)",
+              border: "1px solid rgba(255,255,255,0.7)",
               borderRadius: "999px",
-              padding: "0.4rem 1.15rem",
-              marginBottom: "clamp(1.5rem, 3vw, 2.25rem)",
-              boxShadow: "0 2px 18px rgba(0,0,0,0.06)",
+              padding: "0.38rem 1.1rem",
+              marginBottom: "clamp(1.75rem, 3.5vw, 2.75rem)",
+              boxShadow: "0 2px 16px rgba(0,0,0,0.06)",
             }}
           >
             <span style={{ fontSize: "0.7rem", color: "#D4AF37" }}>✦</span>
@@ -236,35 +215,31 @@ export default function HeroSection() {
             </span>
           </div>
 
-          {/* "Websites That" — conventional text line above the mask */}
-          <div
-            ref={toplineRef}
-            style={{ marginBottom: "clamp(0.25rem, 1vw, 0.5rem)", width: "100%" }}
-          >
-            <span
+          {/* Headline */}
+          <div ref={headlineRef} style={{ marginBottom: "clamp(1.25rem, 2.5vw, 2rem)" }}>
+            <h1
               style={{
                 fontFamily: "var(--app-font-serif)",
-                fontSize: "clamp(2rem, 5.5vw, 4.5rem)",
-                fontWeight: 800,
-                lineHeight: 1.08,
+                fontSize: "clamp(3rem, 8vw, 7rem)",
+                fontWeight: 900,
+                lineHeight: 1.0,
+                letterSpacing: "-0.025em",
                 color: "#111827",
-                letterSpacing: "-0.02em",
+                margin: 0,
               }}
             >
-              Websites That
-            </span>
-          </div>
-
-          {/* ── SVG text-mask "DEFY GRAVITY" headline ── */}
-          <div
-            ref={maskRef}
-            style={{
-              width: "100%",
-              maxWidth: "100%",
-              marginBottom: "clamp(1.75rem, 3.5vw, 2.75rem)",
-            }}
-          >
-            <DefyGravitySVG />
+              <span style={{ display: "block" }}>Websites That</span>
+              <span
+                style={{
+                  display: "block",
+                  fontStyle: "italic",
+                  color: "#2D6A4F",               /* deep nature green — echoes the gradient */
+                  fontWeight: 700,
+                }}
+              >
+                Defy Gravity.
+              </span>
+            </h1>
           </div>
 
           {/* Subheadline */}
@@ -272,11 +247,11 @@ export default function HeroSection() {
             ref={subRef}
             style={{
               fontFamily: "var(--app-font-sans)",
-              fontSize: "clamp(0.92rem, 1.4vw, 1.06rem)",
+              fontSize: "clamp(0.95rem, 1.5vw, 1.1rem)",
               fontWeight: 400,
-              lineHeight: 1.82,
+              lineHeight: 1.8,
               color: "#4b5563",
-              maxWidth: "50ch",
+              maxWidth: "52ch",
               marginBottom: "clamp(2.5rem, 5vw, 3.5rem)",
             }}
           >
@@ -298,7 +273,7 @@ export default function HeroSection() {
             onMouseMove={handleMagnetMove}
             onMouseLeave={handleMagnetLeave}
           >
-            {/* Primary — solid dark "Inquiries" */}
+            {/* Primary — solid dark "Inquiries" with arrow */}
             <a
               ref={magnetBtnRef}
               href="mailto:theduckiezstore@gmail.com"
@@ -315,17 +290,17 @@ export default function HeroSection() {
                 borderRadius: "999px",
                 padding: "0.85rem 2rem",
                 textDecoration: "none",
-                boxShadow: "0 4px 22px rgba(17,24,39,0.22)",
+                boxShadow: "0 4px 20px rgba(17,24,39,0.22)",
                 transition: "background 0.18s, box-shadow 0.18s",
                 willChange: "transform",
               }}
               onMouseEnter={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.background  = "#1f2937";
-                (e.currentTarget as HTMLAnchorElement).style.boxShadow   = "0 8px 32px rgba(17,24,39,0.32)";
+                (e.currentTarget as HTMLAnchorElement).style.background   = "#1f2937";
+                (e.currentTarget as HTMLAnchorElement).style.boxShadow    = "0 8px 32px rgba(17,24,39,0.32)";
               }}
               onMouseLeave={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.background  = "#111827";
-                (e.currentTarget as HTMLAnchorElement).style.boxShadow   = "0 4px 22px rgba(17,24,39,0.22)";
+                (e.currentTarget as HTMLAnchorElement).style.background   = "#111827";
+                (e.currentTarget as HTMLAnchorElement).style.boxShadow    = "0 4px 20px rgba(17,24,39,0.22)";
               }}
             >
               Inquiries
@@ -336,7 +311,7 @@ export default function HeroSection() {
                   justifyContent: "center",
                   width: "1.4rem",
                   height: "1.4rem",
-                  background: "rgba(255,255,255,0.14)",
+                  background: "rgba(255,255,255,0.15)",
                   borderRadius: "50%",
                   fontSize: "0.75rem",
                 }}
@@ -356,10 +331,10 @@ export default function HeroSection() {
                 fontSize: "0.85rem",
                 fontWeight: 500,
                 color: "#111827",
-                background: "rgba(255,255,255,0.48)",
+                background: "rgba(255,255,255,0.45)",
                 backdropFilter: "blur(12px)",
                 WebkitBackdropFilter: "blur(12px)",
-                border: "1px solid rgba(255,255,255,0.72)",
+                border: "1px solid rgba(255,255,255,0.7)",
                 borderRadius: "999px",
                 padding: "0.85rem 2rem",
                 cursor: "pointer",
@@ -367,18 +342,18 @@ export default function HeroSection() {
                 transition: "background 0.18s, box-shadow 0.18s",
               }}
               onMouseEnter={(e) => {
-                (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.74)";
-                (e.currentTarget as HTMLButtonElement).style.boxShadow  = "0 6px 24px rgba(0,0,0,0.12)";
+                (e.currentTarget as HTMLButtonElement).style.background  = "rgba(255,255,255,0.72)";
+                (e.currentTarget as HTMLButtonElement).style.boxShadow   = "0 6px 24px rgba(0,0,0,0.12)";
               }}
               onMouseLeave={(e) => {
-                (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.48)";
-                (e.currentTarget as HTMLButtonElement).style.boxShadow  = "0 4px 16px rgba(0,0,0,0.08)";
+                (e.currentTarget as HTMLButtonElement).style.background  = "rgba(255,255,255,0.45)";
+                (e.currentTarget as HTMLButtonElement).style.boxShadow   = "0 4px 16px rgba(0,0,0,0.08)";
               }}
             >
               Start a Project
             </button>
 
-            {/* Tertiary — ghost link */}
+            {/* Tertiary — ghost "See Our Work" */}
             <a
               href="#projects"
               style={{
@@ -403,24 +378,17 @@ export default function HeroSection() {
         {/* Scroll hint */}
         <div
           ref={scrollHintRef}
-          className="absolute bottom-5 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none"
-          style={{ color: "rgba(55,65,81,0.32)" }}
+          className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none"
+          style={{ color: "rgba(55,65,81,0.35)" }}
         >
-          <span
-            style={{
-              fontFamily: "var(--app-font-sans)",
-              fontSize: "0.58rem",
-              letterSpacing: "0.32em",
-              textTransform: "uppercase",
-            }}
-          >
+          <span style={{ fontFamily: "var(--app-font-sans)", fontSize: "0.6rem", letterSpacing: "0.3em", textTransform: "uppercase" }}>
             Scroll
           </span>
           <div
             style={{
               width: "1px",
-              height: "2.75rem",
-              background: "linear-gradient(to bottom, rgba(55,65,81,0.38), transparent)",
+              height: "3rem",
+              background: "linear-gradient(to bottom, rgba(55,65,81,0.4), transparent)",
               animation: "pulse 2s ease-in-out infinite",
             }}
           />
