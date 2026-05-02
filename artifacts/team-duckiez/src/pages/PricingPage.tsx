@@ -2,11 +2,19 @@ import { useRef } from "react";
 import { Link } from "wouter";
 import { motion, useInView } from "framer-motion";
 
+/* ─── Colour tokens ──────────────────────────────────────── */
+const GOLD       = "rgba(212,175,55,";
+const GREEN      = "#2D5A27";          // deep forest — sophisticated, not neon
+const OLD_PRICE  = "#737373";         // muted mid-gray for strikethrough
+
+/* ─── Tier data ──────────────────────────────────────────── */
 const tiers = [
   {
     num: "01",
     name: "Foundation",
-    price: "499",
+    oldPrice: "$799",
+    oldCents: ".99",
+    price: "599",
     cents: ".97",
     cadence: "/ mo",
     tag: "Start here",
@@ -21,11 +29,15 @@ const tiers = [
       "Vercel deployment + custom domain mapping",
       "Contact button integration",
     ],
+    badges: null,
+    ctaText: "Inquire",
   },
   {
     num: "02",
     name: "Growth",
-    price: "599",
+    oldPrice: "$1,099",
+    oldCents: ".97",
+    price: "799",
     cents: ".97",
     cadence: "/ mo",
     tag: "Most requested",
@@ -39,12 +51,16 @@ const tiers = [
       "Lead-capture form → email / SMS routing",
       "Content management — unlimited copy & image updates",
     ],
+    badges: null,
+    ctaText: "Inquire",
   },
   {
     num: "03",
     name: "Scale",
-    price: "799",
-    cents: ".97",
+    oldPrice: "$1,399",
+    oldCents: ".97",
+    price: "999",
+    cents: ".99",
     cadence: "/ mo",
     tag: "Growth accelerator",
     headline: "Architecture built for volume.",
@@ -57,17 +73,21 @@ const tiers = [
       "Embedded financial calculator or product configurator",
       "48-hour turnaround guarantee on any update",
     ],
+    badges: null,
+    ctaText: "Inquire",
   },
   {
     num: "04",
     name: "Legacy",
-    price: "999",
+    oldPrice: null,
+    oldCents: null,
+    price: "1,199",
     cents: ".97",
     cadence: "/ mo",
     tag: "Flagship tier",
     headline: "When the site is the brand.",
     description:
-      "Cinematic 3D orchestration, fluid motion, and edge-deployed infrastructure. A Vanguard site isn't visited — it's experienced.",
+      "Cinematic 3D orchestration, fluid motion, and edge-deployed infrastructure. A Legacy site isn't visited — it's experienced.",
     includes: "Everything in Scale, plus:",
     features: [
       "Custom Spline or React Three Fiber 3D scene",
@@ -75,36 +95,92 @@ const tiers = [
       "Priority support — 24-hour response, always",
       "Full GSAP / framer-motion motion design system",
     ],
+    badges: null,
+    ctaText: "Inquire",
+  },
+  {
+    num: "05",
+    name: "The Architect",
+    oldPrice: null,
+    oldCents: null,
+    price: "1,499",
+    cents: ".97",
+    cadence: "/ mo",
+    tag: "Strategic advisory",
+    headline: "Growth is a system, not an accident.",
+    description:
+      "Beyond execution — a monthly strategic partnership that reviews your conversion metrics, automates your operations, and builds bespoke financial intelligence into your platform.",
+    includes: "Everything in Legacy, plus:",
+    features: [
+      "Monthly 1-on-1 strategy audit & conversion review",
+      "Advanced automation — client onboarding, lead scoring",
+      "Bespoke content strategy & editorial planning",
+      "Custom business financial calculator integration",
+      "Interactive data dashboards & analytics buildout",
+    ],
+    badges: [
+      "Proprietary Finance Calculator Integration",
+      "Advanced Data Analytics",
+    ],
+    ctaText: "Apply for Partnership",
+  },
+  {
+    num: "06",
+    name: "The Sovereign",
+    oldPrice: null,
+    oldCents: null,
+    price: "2,499",
+    cents: ".97",
+    cadence: "/ mo",
+    tag: "Private office",
+    headline: "No constraints. Total ownership.",
+    description:
+      "Direct, unlimited access to the agency founders. Proprietary IP, custom-built internal tooling, enterprise-grade security, and zero cap on development hours or asset requests.",
+    includes: "Everything in The Architect, plus:",
+    features: [
+      "Dedicated private office — board-level decision access",
+      "Custom internal tools & proprietary database architecture",
+      "Enterprise security + private CDN + domain-email strategy",
+      "White-label delivery — your brand, our infrastructure",
+      "Unlimited development hours & asset requests",
+    ],
+    badges: [
+      "Proprietary Finance Calculator Integration",
+      "Advanced Data Analytics",
+    ],
+    ctaText: "Apply for Partnership",
   },
 ];
 
 const spring = { type: "spring" as const, stiffness: 100, damping: 20 };
+const totalTiers = tiers.length;
 
+/* ─── Tier column ────────────────────────────────────────── */
 function Tier({ tier, index }: { tier: (typeof tiers)[0]; index: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-  const isLast = index === tiers.length - 1;
+  const ref     = useRef<HTMLDivElement>(null);
+  const inView  = useInView(ref, { once: true, margin: "-60px" });
+  const isLast  = index === totalTiers - 1;
+  const isPremium = tier.badges !== null;
 
   return (
     <motion.div
       ref={ref}
       initial={{ opacity: 0, y: 20 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ ...spring, delay: index * 0.09 }}
+      transition={{ ...spring, delay: index * 0.08 }}
       style={{
         flex: "0 0 auto",
         width: "clamp(300px, 33vw, 420px)",
         scrollSnapAlign: "start",
         willChange: "transform",
         paddingRight: isLast ? 0 : "4rem",
-        borderRight: isLast ? "none" : "1px solid rgba(212,175,55,0.15)",
+        borderRight: isLast ? "none" : `1px solid ${GOLD}0.15)`,
         paddingLeft: index === 0 ? 0 : "4rem",
         display: "flex",
         flexDirection: "column",
-        gap: "0",
       }}
     >
-      {/* Number + tag row */}
+      {/* ── Number + tag ── */}
       <div
         style={{
           display: "flex",
@@ -119,7 +195,7 @@ function Tier({ tier, index }: { tier: (typeof tiers)[0]; index: number }) {
             fontSize: "0.6rem",
             letterSpacing: "0.28em",
             textTransform: "uppercase",
-            color: "rgba(212,175,55,0.28)",
+            color: `${GOLD}0.28)`,
           }}
         >
           {tier.num}
@@ -130,8 +206,8 @@ function Tier({ tier, index }: { tier: (typeof tiers)[0]; index: number }) {
             fontSize: "0.55rem",
             letterSpacing: "0.22em",
             textTransform: "uppercase",
-            color: "rgba(212,175,55,0.42)",
-            border: "1px solid rgba(212,175,55,0.18)",
+            color: isPremium ? `${GOLD}0.65)` : `${GOLD}0.42)`,
+            border: `1px solid ${GOLD}${isPremium ? "0.35" : "0.18"})`,
             padding: "0.28rem 0.75rem",
           }}
         >
@@ -139,7 +215,7 @@ function Tier({ tier, index }: { tier: (typeof tiers)[0]; index: number }) {
         </span>
       </div>
 
-      {/* Tier name */}
+      {/* ── Tier name ── */}
       <h2
         style={{
           fontFamily: "var(--app-font-serif)",
@@ -149,79 +225,162 @@ function Tier({ tier, index }: { tier: (typeof tiers)[0]; index: number }) {
           letterSpacing: "-0.01em",
           textTransform: "uppercase",
           color: "#FDFDFD",
-          marginBottom: "2rem",
+          marginBottom: "1.75rem",
         }}
       >
         {tier.name}
       </h2>
 
-      {/* Price */}
-      <div
-        style={{
-          display: "flex",
-          alignItems: "baseline",
-          gap: "0.15rem",
-          marginBottom: "0.5rem",
-        }}
-      >
-        <span
+      {/* ── Price block ── */}
+      <div style={{ marginBottom: "0.5rem" }}>
+
+        {/* Strikethrough old price — only when discounted */}
+        {tier.oldPrice && (
+          <div
+            style={{
+              display: "flex",
+              alignItems: "baseline",
+              gap: "0.1rem",
+              marginBottom: "0.55rem",
+            }}
+          >
+            <span
+              style={{
+                fontFamily: "var(--app-font-sans)",
+                fontSize: "0.72rem",
+                fontWeight: 300,
+                color: OLD_PRICE,
+                textDecoration: "line-through",
+                textDecorationThickness: "1px",
+                textDecorationColor: `${OLD_PRICE}99`,
+              }}
+            >
+              {tier.oldPrice}
+            </span>
+            <span
+              style={{
+                fontFamily: "var(--app-font-sans)",
+                fontSize: "0.68rem",
+                fontWeight: 300,
+                color: OLD_PRICE,
+                textDecoration: "line-through",
+                textDecorationThickness: "1px",
+                textDecorationColor: `${OLD_PRICE}99`,
+              }}
+            >
+              {tier.oldCents}
+            </span>
+          </div>
+        )}
+
+        {/* Current / new price */}
+        <div
           style={{
-            fontFamily: "var(--app-font-sans)",
-            fontSize: "0.85rem",
-            fontWeight: 300,
-            color: "rgba(212,175,55,0.45)",
-            alignSelf: "flex-start",
-            marginTop: "0.55rem",
+            display: "flex",
+            alignItems: "baseline",
+            gap: "0.12rem",
           }}
         >
-          $
-        </span>
-        <span
-          style={{
-            fontFamily: "var(--app-font-serif)",
-            fontSize: "clamp(2.8rem, 4.5vw, 4rem)",
-            fontWeight: 900,
-            lineHeight: 1,
-            color: "#D4AF37",
-            letterSpacing: "-0.02em",
-          }}
-        >
-          {tier.price}
-        </span>
-        <span
-          style={{
-            fontFamily: "var(--app-font-sans)",
-            fontSize: "1rem",
-            fontWeight: 300,
-            color: "rgba(212,175,55,0.38)",
-          }}
-        >
-          {tier.cents}
-        </span>
-        <span
-          style={{
-            fontFamily: "var(--app-font-sans)",
-            fontSize: "0.7rem",
-            fontWeight: 300,
-            letterSpacing: "0.1em",
-            color: "rgba(212,175,55,0.28)",
-            marginLeft: "0.3rem",
-          }}
-        >
-          {tier.cadence}
-        </span>
+          {/* Small muted $ */}
+          <span
+            style={{
+              fontFamily: "var(--app-font-sans)",
+              fontSize: "0.82rem",
+              fontWeight: 300,
+              color: tier.oldPrice
+                ? `${GREEN}bb`         // slightly muted when discounted
+                : `${GOLD}0.45)`,
+              alignSelf: "flex-start",
+              marginTop: "0.5rem",
+            }}
+          >
+            $
+          </span>
+
+          {/* Main price numeral */}
+          <span
+            style={{
+              fontFamily: "var(--app-font-sans)",
+              fontSize: tier.oldPrice
+                ? "clamp(2.6rem, 4.2vw, 3.6rem)"   // slightly larger to dominate
+                : "clamp(2.4rem, 3.8vw, 3.2rem)",
+              fontWeight: tier.oldPrice ? 600 : 500,
+              lineHeight: 1,
+              letterSpacing: "-0.02em",
+              color: tier.oldPrice ? GREEN : "#D4AF37",
+            }}
+          >
+            {tier.price}
+          </span>
+
+          {/* Cents */}
+          <span
+            style={{
+              fontFamily: "var(--app-font-sans)",
+              fontSize: "0.95rem",
+              fontWeight: 300,
+              color: tier.oldPrice ? `${GREEN}99` : `${GOLD}0.38)`,
+            }}
+          >
+            {tier.cents}
+          </span>
+
+          {/* / mo */}
+          <span
+            style={{
+              fontFamily: "var(--app-font-sans)",
+              fontSize: "0.68rem",
+              fontWeight: 300,
+              letterSpacing: "0.1em",
+              color: tier.oldPrice ? `${GREEN}66` : `${GOLD}0.28)`,
+              marginLeft: "0.3rem",
+            }}
+          >
+            {tier.cadence}
+          </span>
+        </div>
       </div>
 
-      {/* Hairline */}
+      {/* ── Hairline ── */}
       <div
         style={{
           height: "1px",
-          background: "rgba(212,175,55,0.1)",
+          background: `${GOLD}0.1)`,
           margin: "1.75rem 0",
         }}
       />
 
-      {/* Headline */}
+      {/* ── Premium badges ── */}
+      {tier.badges && (
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "0.5rem",
+            marginBottom: "1.5rem",
+          }}
+        >
+          {tier.badges.map((b) => (
+            <span
+              key={b}
+              style={{
+                fontFamily: "var(--app-font-sans)",
+                fontSize: "0.52rem",
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                color: GREEN,
+                border: `1px solid ${GREEN}55`,
+                padding: "0.25rem 0.65rem",
+                whiteSpace: "nowrap",
+              }}
+            >
+              ✦ {b}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {/* ── Italic headline ── */}
       <p
         style={{
           fontFamily: "var(--app-font-serif)",
@@ -235,7 +394,7 @@ function Tier({ tier, index }: { tier: (typeof tiers)[0]; index: number }) {
         "{tier.headline}"
       </p>
 
-      {/* Description */}
+      {/* ── Description ── */}
       <p
         style={{
           fontFamily: "var(--app-font-sans)",
@@ -249,7 +408,7 @@ function Tier({ tier, index }: { tier: (typeof tiers)[0]; index: number }) {
         {tier.description}
       </p>
 
-      {/* Includes label */}
+      {/* ── Includes label ── */}
       {tier.includes && (
         <p
           style={{
@@ -257,7 +416,7 @@ function Tier({ tier, index }: { tier: (typeof tiers)[0]; index: number }) {
             fontSize: "0.6rem",
             letterSpacing: "0.2em",
             textTransform: "uppercase",
-            color: "rgba(212,175,55,0.35)",
+            color: `${GOLD}0.35)`,
             marginBottom: "1rem",
           }}
         >
@@ -265,7 +424,7 @@ function Tier({ tier, index }: { tier: (typeof tiers)[0]; index: number }) {
         </p>
       )}
 
-      {/* Feature list */}
+      {/* ── Feature list ── */}
       <ul
         style={{
           listStyle: "none",
@@ -292,7 +451,13 @@ function Tier({ tier, index }: { tier: (typeof tiers)[0]; index: number }) {
               alignItems: "flex-start",
             }}
           >
-            <span style={{ color: "rgba(212,175,55,0.4)", flexShrink: 0, marginTop: "0.15rem" }}>
+            <span
+              style={{
+                color: `${GOLD}0.4)`,
+                flexShrink: 0,
+                marginTop: "0.15rem",
+              }}
+            >
               —
             </span>
             {f}
@@ -300,20 +465,20 @@ function Tier({ tier, index }: { tier: (typeof tiers)[0]; index: number }) {
         ))}
       </ul>
 
-      {/* Ghost CTA */}
+      {/* ── Ghost CTA ── */}
       <a
-        href={`https://mail.google.com/mail/?view=cm&fs=1&to=theduckiezstore@gmail.com&su=Inquiry:+${encodeURIComponent(tier.name)}+Plan+-+Team+Duckiez`}
+        href={`https://mail.google.com/mail/?view=cm&fs=1&to=theduckiezstore@gmail.com&su=${encodeURIComponent(tier.ctaText === "Apply for Partnership" ? `Partnership Application: ${tier.name} — Team Duckiez` : `Inquiry: ${tier.name} Plan — Team Duckiez`)}`}
         target="_blank"
         rel="noopener noreferrer"
         style={{
           display: "inline-block",
           fontFamily: "var(--app-font-sans)",
-          fontSize: "0.72rem",
+          fontSize: "0.68rem",
           fontWeight: 400,
           letterSpacing: "0.22em",
           textTransform: "uppercase",
-          color: "rgba(212,175,55,0.65)",
-          border: "1px solid rgba(212,175,55,0.22)",
+          color: `${GOLD}0.65)`,
+          border: `1px solid ${GOLD}0.22)`,
           padding: "0.9rem 2rem",
           textDecoration: "none",
           textAlign: "center",
@@ -321,24 +486,27 @@ function Tier({ tier, index }: { tier: (typeof tiers)[0]; index: number }) {
           background: "transparent",
         }}
         onMouseEnter={(e) => {
-          (e.currentTarget as HTMLAnchorElement).style.color = "#D4AF37";
-          (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(212,175,55,0.6)";
-          (e.currentTarget as HTMLAnchorElement).style.textDecoration = "underline";
+          const el = e.currentTarget as HTMLAnchorElement;
+          el.style.color = "#D4AF37";
+          el.style.borderColor = `${GOLD}0.6)`;
+          el.style.textDecoration = "underline";
         }}
         onMouseLeave={(e) => {
-          (e.currentTarget as HTMLAnchorElement).style.color = "rgba(212,175,55,0.65)";
-          (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(212,175,55,0.22)";
-          (e.currentTarget as HTMLAnchorElement).style.textDecoration = "none";
+          const el = e.currentTarget as HTMLAnchorElement;
+          el.style.color = `${GOLD}0.65)`;
+          el.style.borderColor = `${GOLD}0.22)`;
+          el.style.textDecoration = "none";
         }}
       >
-        Inquire
+        {tier.ctaText}
       </a>
     </motion.div>
   );
 }
 
+/* ─── Page ───────────────────────────────────────────────── */
 export default function PricingPage() {
-  const headerRef = useRef<HTMLDivElement>(null);
+  const headerRef    = useRef<HTMLDivElement>(null);
   const headerInView = useInView(headerRef, { once: true });
 
   return (
@@ -361,7 +529,7 @@ export default function PricingPage() {
         }}
       />
 
-      {/* Nav */}
+      {/* ── Nav ── */}
       <nav
         className="nav-blur"
         style={{
@@ -371,11 +539,18 @@ export default function PricingPage() {
           alignItems: "center",
           justifyContent: "space-between",
           padding: "1.25rem clamp(1.5rem, 6vw, 5rem)",
-          borderBottom: "1px solid rgba(212,175,55,0.08)",
+          borderBottom: `1px solid ${GOLD}0.08)`,
         }}
       >
-        <Link href="/" style={{ display: "flex", alignItems: "center", gap: "0.75rem", textDecoration: "none" }}>
-          <img src="/logo.png" alt="Team Duckiez" style={{ height: "2rem", width: "2rem", objectFit: "contain" }} />
+        <Link
+          href="/"
+          style={{ display: "flex", alignItems: "center", gap: "0.75rem", textDecoration: "none" }}
+        >
+          <img
+            src="/logo.png"
+            alt="Team Duckiez"
+            style={{ height: "2rem", width: "2rem", objectFit: "contain" }}
+          />
           <span
             style={{
               fontFamily: "var(--app-font-sans)",
@@ -396,30 +571,33 @@ export default function PricingPage() {
             fontSize: "0.65rem",
             letterSpacing: "0.2em",
             textTransform: "uppercase",
-            color: "rgba(212,175,55,0.5)",
+            color: `${GOLD}0.5)`,
             textDecoration: "none",
-            border: "1px solid rgba(212,175,55,0.18)",
+            border: `1px solid ${GOLD}0.18)`,
             padding: "0.55rem 1.25rem",
             transition: "color 0.2s, border-color 0.2s",
           }}
           onMouseEnter={(e) => {
-            (e.currentTarget as HTMLAnchorElement).style.color = "#D4AF37";
-            (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(212,175,55,0.5)";
+            const el = e.currentTarget as HTMLAnchorElement;
+            el.style.color = "#D4AF37";
+            el.style.borderColor = `${GOLD}0.5)`;
           }}
           onMouseLeave={(e) => {
-            (e.currentTarget as HTMLAnchorElement).style.color = "rgba(212,175,55,0.5)";
-            (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(212,175,55,0.18)";
+            const el = e.currentTarget as HTMLAnchorElement;
+            el.style.color = `${GOLD}0.5)`;
+            el.style.borderColor = `${GOLD}0.18)`;
           }}
         >
           ← Home
         </Link>
       </nav>
 
-      {/* Page header */}
+      {/* ── Page header ── */}
       <div
         ref={headerRef}
         style={{
-          padding: "clamp(4rem, 10vw, 8rem) clamp(1.5rem, 6vw, 5rem) clamp(3rem, 6vw, 5rem)",
+          padding:
+            "clamp(4rem, 10vw, 8rem) clamp(1.5rem, 6vw, 5rem) clamp(3rem, 6vw, 5rem)",
           maxWidth: "720px",
         }}
       >
@@ -432,7 +610,7 @@ export default function PricingPage() {
             fontSize: "0.62rem",
             letterSpacing: "0.4em",
             textTransform: "uppercase",
-            color: "rgba(212,175,55,0.4)",
+            color: `${GOLD}0.4)`,
             marginBottom: "1.75rem",
           }}
         >
@@ -474,13 +652,13 @@ export default function PricingPage() {
         </motion.p>
       </div>
 
-      {/* Scroll hint */}
+      {/* ── Scroll hint ── */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={headerInView ? { opacity: 1 } : {}}
         transition={{ duration: 1, delay: 0.5 }}
         style={{
-          padding: "0 clamp(1.5rem, 6vw, 5rem)",
+          padding: `0 clamp(1.5rem, 6vw, 5rem)`,
           marginBottom: "1.5rem",
           display: "flex",
           alignItems: "center",
@@ -493,34 +671,28 @@ export default function PricingPage() {
             fontSize: "0.58rem",
             letterSpacing: "0.25em",
             textTransform: "uppercase",
-            color: "rgba(212,175,55,0.25)",
+            color: `${GOLD}0.25)`,
           }}
         >
           Scroll to compare
         </span>
-        <div
-          style={{
-            height: "1px",
-            width: "3rem",
-            background: "rgba(212,175,55,0.15)",
-          }}
-        />
-        <span style={{ color: "rgba(212,175,55,0.25)", fontSize: "0.7rem" }}>→</span>
+        <div style={{ height: "1px", width: "3rem", background: `${GOLD}0.15)` }} />
+        <span style={{ color: `${GOLD}0.25)`, fontSize: "0.7rem" }}>→</span>
       </motion.div>
 
       {/* ── Horizontal scroll track ── */}
       <div
+        className="hide-scrollbar"
         style={{
           overflowX: "auto",
           scrollSnapType: "x mandatory",
           scrollbarWidth: "none",
           WebkitOverflowScrolling: "touch",
-          padding: "0 clamp(1.5rem, 6vw, 5rem) clamp(5rem, 10vw, 8rem)",
+          padding: `0 clamp(1.5rem, 6vw, 5rem) clamp(5rem, 10vw, 8rem)`,
           display: "flex",
           gap: 0,
           alignItems: "flex-start",
         }}
-        className="hide-scrollbar"
       >
         <style>{`
           .hide-scrollbar::-webkit-scrollbar { display: none; }
@@ -534,11 +706,11 @@ export default function PricingPage() {
         ))}
       </div>
 
-      {/* Bottom editorial note */}
+      {/* ── Footer editorial ── */}
       <div
         style={{
           padding: "0 clamp(1.5rem, 6vw, 5rem) clamp(4rem, 8vw, 6rem)",
-          borderTop: "1px solid rgba(212,175,55,0.07)",
+          borderTop: `1px solid ${GOLD}0.07)`,
           paddingTop: "clamp(3rem, 6vw, 5rem)",
           display: "flex",
           flexWrap: "wrap",
@@ -547,7 +719,7 @@ export default function PricingPage() {
           justifyContent: "space-between",
         }}
       >
-        {/* Left: not sure block */}
+        {/* Left */}
         <div style={{ maxWidth: "420px" }}>
           <p
             style={{
@@ -580,10 +752,7 @@ export default function PricingPage() {
                 label: "Email Us",
                 href: "https://mail.google.com/mail/?view=cm&fs=1&to=theduckiezstore@gmail.com&su=Project+Inquiry:+Team+Duckiez",
               },
-              {
-                label: "Instagram",
-                href: "https://www.instagram.com/toniez.ng",
-              },
+              { label: "Instagram", href: "https://www.instagram.com/toniez.ng" },
               { label: "Call Us", href: "tel:+19453349791" },
             ].map((link) => (
               <a
@@ -596,22 +765,24 @@ export default function PricingPage() {
                   fontSize: "0.65rem",
                   letterSpacing: "0.2em",
                   textTransform: "uppercase",
-                  color: "rgba(212,175,55,0.55)",
-                  border: "1px solid rgba(212,175,55,0.18)",
+                  color: `${GOLD}0.55)`,
+                  border: `1px solid ${GOLD}0.18)`,
                   padding: "0.75rem 1.5rem",
                   textDecoration: "none",
                   background: "transparent",
                   transition: "color 0.2s, border-color 0.2s, text-decoration 0.2s",
                 }}
                 onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.color = "#D4AF37";
-                  (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(212,175,55,0.5)";
-                  (e.currentTarget as HTMLAnchorElement).style.textDecoration = "underline";
+                  const el = e.currentTarget as HTMLAnchorElement;
+                  el.style.color = "#D4AF37";
+                  el.style.borderColor = `${GOLD}0.5)`;
+                  el.style.textDecoration = "underline";
                 }}
                 onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.color = "rgba(212,175,55,0.55)";
-                  (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(212,175,55,0.18)";
-                  (e.currentTarget as HTMLAnchorElement).style.textDecoration = "none";
+                  const el = e.currentTarget as HTMLAnchorElement;
+                  el.style.color = `${GOLD}0.55)`;
+                  el.style.borderColor = `${GOLD}0.18)`;
+                  el.style.textDecoration = "none";
                 }}
               >
                 {link.label}
@@ -620,12 +791,12 @@ export default function PricingPage() {
           </div>
         </div>
 
-        {/* Right: additive logic note */}
+        {/* Right */}
         <div
           style={{
             maxWidth: "300px",
             paddingLeft: "clamp(0px, 4vw, 2rem)",
-            borderLeft: "1px solid rgba(212,175,55,0.1)",
+            borderLeft: `1px solid ${GOLD}0.1)`,
           }}
         >
           <p
@@ -634,7 +805,7 @@ export default function PricingPage() {
               fontSize: "0.6rem",
               letterSpacing: "0.22em",
               textTransform: "uppercase",
-              color: "rgba(212,175,55,0.28)",
+              color: `${GOLD}0.28)`,
               marginBottom: "1rem",
             }}
           >

@@ -1,0 +1,33 @@
+To elevate your "Quiet Luxury" agency from a standard provider to an elite partner, you need tiers that move from "Execution" to "Advisory." These tiers justify the higher price point by focusing on **partnership** rather than **tasks.**
+
+Here are two high-tier plan ideas designed to fit your current pricing strategy:
+
+### **Tier 5: "The Architect" ($1,499.97)**
+*Focus: Strategic Growth & Financial Intelligence*
+* **Includes everything in Legacy, plus:**
+    * **Strategic Finance Integration:** Full setup of custom business financial calculators and interactive data dashboards.
+    * **Growth Advisory:** Monthly 1-on-1 strategy audit to review conversion metrics and operational bottlenecks.
+    * **Prioritized Content Strategy:** Direct line for content creation, including bespoke Finance Newspaper integration and market-specific editorial pieces.
+    * **Advanced Automation:** Implementation of custom logic flows (e.g., automated client onboarding, complex lead scoring).
+
+### **Tier 6: "The Sovereign" ($2,499.97)**
+*Focus: Private Office & Proprietary IP*
+* **Includes everything in The Architect, plus:**
+    * **Total Sovereign Ownership:** Exclusive access to proprietary tech stacks, custom-built internal tools, and database architecture built specifically for your business model.
+    * **Dedicated Private Office:** Direct, unlimited access to the agency founders for board-level decision-making.
+    * **White-Label Security:** Implementation of enterprise-grade security, private CDN hosting, and custom domain-email strategies for total digital independence.
+    * **Unlimited Scale:** No cap on development hours or asset requests. This tier removes all project constraints.
+
+---
+
+### **Implementation Prompt**
+If you are ready to add these to your site, copy and paste this into your Replit AI Agent:
+
+> "Refactor the Pricing section to include two additional high-tier columns ('The Architect' and 'The Sovereign') in the existing horizontal scroll-snap layout.
+>
+> **Requirements:**
+> 1. **Data:** Add the two new tiers above with the pricing/feature details provided. 
+> 2. **Visual Hierarchy:** Keep the existing 'strikethrough/green discount' logic for consistency.
+> 3. **The 'Finance' Feature:** For 'The Architect' and 'The Sovereign' tiers, include a visual badge or highlight element specifically mentioning 'Proprietary Finance Calculator Integration' and 'Advanced Data Analytics' as these are premium selling points.
+> 4. **Aesthetic:** Ensure the horizontal scroll remains fluid and responsive. Use the same 1px vertical divider lines.
+> 5. **Button Text:** Change button text for these two tiers to 'Apply for Partnership' to maintain the exclusive tone."
