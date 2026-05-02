@@ -48,11 +48,47 @@ export default function BusinessImpact() {
     <section
       ref={sectionRef}
       style={{
-        background: "#f5f7f2",
+        position: "relative",
+        overflow: "hidden",
         padding: "clamp(5rem, 10vw, 8rem) clamp(1.5rem, 6vw, 5rem)",
       }}
     >
-      <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
+      {/* ── Flipped, blurred flower background ── */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          zIndex: 0,
+          overflow: "hidden",
+        }}
+      >
+        {/* scale(1.08) hides the soft edges produced by blur */}
+        <img
+          src="/flowers-bg.png"
+          alt=""
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: "center",
+            transform: "scaleX(-1) scale(1.08)",
+            filter: "blur(10px)",
+            willChange: "transform",
+          }}
+        />
+        {/* Semi-transparent white wash — keeps cards legible */}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: "rgba(255,255,255,0.72)",
+          }}
+        />
+      </div>
+
+      {/* All content sits above the background */}
+      <div style={{ position: "relative", zIndex: 1, maxWidth: "1200px", margin: "0 auto" }}>
 
         {/* ── Header row ── */}
         <div
