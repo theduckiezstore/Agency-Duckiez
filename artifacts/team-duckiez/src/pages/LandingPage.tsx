@@ -1,4 +1,5 @@
 import HeroSection from "@/components/HeroSection";
+import BusinessImpact from "@/components/BusinessImpact";
 import ProjectsSection from "@/components/ProjectsSection";
 import AboutSection from "@/components/AboutSection";
 import CardStack from "@/components/CardStack";
@@ -18,6 +19,7 @@ export default function LandingPage() {
       <ScrollProgress />
       <Navbar />
       <HeroSection />
+      <BusinessImpact />
       <ProjectsSection />
       <AboutSection />
       <CardStack />
