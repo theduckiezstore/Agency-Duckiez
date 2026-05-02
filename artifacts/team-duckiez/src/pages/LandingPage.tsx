@@ -14,7 +14,7 @@ export default function LandingPage() {
   return (
     <div
       className="relative min-h-screen"
-      style={{ background: "#0A0A0A", color: "#FDFDFD" }}
+      style={{ background: "#F7F9FC", color: "#111827" }}
     >
       <ScrollProgress />
       <Navbar />

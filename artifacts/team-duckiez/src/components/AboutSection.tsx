@@ -73,7 +73,7 @@ export default function AboutSection() {
     <section
       id="about"
       className="relative"
-      style={{ background: "#0A0A0A", padding: "clamp(5rem, 12vw, 10rem) clamp(1.5rem, 6vw, 6rem)" }}
+      style={{ background: "#FFFFFF", padding: "clamp(5rem, 12vw, 10rem) clamp(1.5rem, 6vw, 6rem)" }}
     >
       <style>{`
         @keyframes floatUp {
@@ -83,246 +83,254 @@ export default function AboutSection() {
         }
       `}</style>
 
-      {/* Section label */}
-      <Reveal>
-        <div
-          style={{
-            fontFamily: "var(--app-font-sans)",
-            fontSize: "0.68rem",
-            letterSpacing: "0.38em",
-            textTransform: "uppercase",
-            color: "rgba(212,175,55,0.55)",
-            marginBottom: "clamp(2rem, 5vw, 4rem)",
-          }}
-        >
-          ✦ Our Story
-        </div>
-      </Reveal>
+      <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
 
-      {/* Asymmetric grid: headline left, manifesto right */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          columnGap: "clamp(3rem, 7vw, 8rem)",
-          alignItems: "start",
-          marginBottom: "clamp(4rem, 10vw, 8rem)",
-        }}
-        className="editorial-about-grid"
-      >
-        <style>{`
-          @media (max-width: 768px) {
-            .editorial-about-grid { grid-template-columns: 1fr !important; }
-          }
-        `}</style>
-
-        {/* Left — massive heading */}
+        {/* Section label */}
         <Reveal>
-          <h2
-            style={{
-              fontFamily: "var(--app-font-serif)",
-              fontSize: "clamp(3rem, 6vw, 6rem)",
-              fontWeight: 900,
-              lineHeight: 1.0,
-              textTransform: "uppercase",
-              letterSpacing: "-0.01em",
-              color: "#FDFDFD",
-              marginBottom: "2.5rem",
-            }}
-          >
-            <span style={{ color: "#D4AF37" }}>Built</span>
-            <br />to Defy
-            <br />Gravity.
-          </h2>
-
-          {/* Pillars — open list, no boxes */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
-            {[
-              { icon: "🔐", title: "Total Sovereignty", desc: "You own your code, your domain, and your data. We are your architects — this is your fortress." },
-              { icon: "⚡", title: "Zero-Friction Promise", desc: "Price changes, new products, location shifts — handled instantly. Your site will never be outdated." },
-              { icon: "🏆", title: "Elite Engineering", desc: "From cinematic 3D visuals to lightning-fast edge deployment, senior-level rigor on every pixel." },
-            ].map((item, i) => (
-              <Reveal key={item.title} delay={i * 0.1}>
-                <div style={{ display: "flex", gap: "1.25rem", alignItems: "flex-start" }}>
-                  <div
-                    style={{
-                      width: "1px",
-                      background: "rgba(212,175,55,0.3)",
-                      alignSelf: "stretch",
-                      flexShrink: 0,
-                    }}
-                  />
-                  <div>
-                    <div
-                      style={{
-                        fontFamily: "var(--app-font-sans)",
-                        fontWeight: 700,
-                        fontSize: "0.8rem",
-                        letterSpacing: "0.12em",
-                        textTransform: "uppercase",
-                        color: "#D4AF37",
-                        marginBottom: "0.4rem",
-                      }}
-                    >
-                      {item.title}
-                    </div>
-                    <div
-                      style={{
-                        fontFamily: "var(--app-font-sans)",
-                        fontSize: "0.9rem",
-                        lineHeight: 1.75,
-                        color: "rgba(253,253,253,0.5)",
-                      }}
-                    >
-                      {item.desc}
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </Reveal>
-
-        {/* Right — founder letter */}
-        <Reveal delay={0.15}>
-          <p
-            style={{
-              fontFamily: "var(--app-font-serif)",
-              fontSize: "clamp(1.05rem, 1.5vw, 1.25rem)",
-              lineHeight: 2,
-              color: "rgba(212,175,55,0.7)",
-              fontStyle: "italic",
-              marginBottom: "3rem",
-            }}
-          >
-            {`"I founded this agency because I believe that in a world of static, cookie-cutter websites, every business deserves a digital home that breathes, moves, and defies gravity."`}
-          </p>
-          <p
-            style={{
-              fontFamily: "var(--app-font-sans)",
-              fontSize: "0.9rem",
-              lineHeight: 1.9,
-              color: "rgba(253,253,253,0.45)",
-              marginBottom: "3rem",
-            }}
-          >
-            You aren't just buying a website — you are investing in a Digital Asset. A high-performance tool designed to work for you 24/7 while you focus on what you do best.
-          </p>
-
-          {/* Attribution */}
           <div
             style={{
               fontFamily: "var(--app-font-sans)",
-              fontSize: "0.75rem",
-              letterSpacing: "0.14em",
+              fontSize: "0.68rem",
+              fontWeight: 600,
+              letterSpacing: "0.3em",
               textTransform: "uppercase",
-              color: "rgba(212,175,55,0.4)",
-              paddingTop: "1.5rem",
-              borderTop: "1px solid rgba(212,175,55,0.1)",
+              color: "#D4AF37",
+              marginBottom: "clamp(2rem, 5vw, 4rem)",
             }}
           >
-            — Tony N., Lead Architect &nbsp;·&nbsp;{" "}
-            <span style={{ color: "#D4AF37" }}>theduckiezstore@gmail.com</span>
+            ✦ Our Story
           </div>
+        </Reveal>
 
-          {/* Team — editorial rows, no boxes */}
-          <div style={{ marginTop: "3.5rem" }}>
+        {/* Asymmetric grid: headline left, manifesto right */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            columnGap: "clamp(3rem, 7vw, 8rem)",
+            alignItems: "start",
+            marginBottom: "clamp(4rem, 10vw, 8rem)",
+          }}
+          className="editorial-about-grid"
+        >
+          <style>{`
+            @media (max-width: 768px) {
+              .editorial-about-grid { grid-template-columns: 1fr !important; }
+            }
+          `}</style>
+
+          {/* Left — massive heading */}
+          <Reveal>
+            <h2
+              style={{
+                fontFamily: "var(--app-font-serif)",
+                fontSize: "clamp(3rem, 6vw, 5.5rem)",
+                fontWeight: 900,
+                lineHeight: 1.05,
+                letterSpacing: "-0.025em",
+                color: "#111827",
+                marginBottom: "2.5rem",
+              }}
+            >
+              <span style={{ color: "#D4AF37" }}>Built</span>
+              <br />to Defy
+              <br />Gravity.
+            </h2>
+
+            {/* Pillars */}
+            <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
+              {[
+                { icon: "🔐", title: "Total Sovereignty", desc: "You own your code, your domain, and your data. We are your architects — this is your fortress." },
+                { icon: "⚡", title: "Zero-Friction Promise", desc: "Price changes, new products, location shifts — handled instantly. Your site will never be outdated." },
+                { icon: "🏆", title: "Elite Engineering", desc: "From cinematic visuals to lightning-fast edge deployment, senior-level rigor on every pixel." },
+              ].map((item, i) => (
+                <Reveal key={item.title} delay={i * 0.1}>
+                  <div style={{ display: "flex", gap: "1.25rem", alignItems: "flex-start" }}>
+                    <div
+                      style={{
+                        width: "1px",
+                        background: "rgba(212,175,55,0.35)",
+                        alignSelf: "stretch",
+                        flexShrink: 0,
+                      }}
+                    />
+                    <div>
+                      <div
+                        style={{
+                          fontFamily: "var(--app-font-sans)",
+                          fontWeight: 700,
+                          fontSize: "0.8rem",
+                          letterSpacing: "0.12em",
+                          textTransform: "uppercase",
+                          color: "#111827",
+                          marginBottom: "0.4rem",
+                        }}
+                      >
+                        {item.title}
+                      </div>
+                      <div
+                        style={{
+                          fontFamily: "var(--app-font-sans)",
+                          fontSize: "0.9rem",
+                          lineHeight: 1.8,
+                          color: "#6B7280",
+                        }}
+                      >
+                        {item.desc}
+                      </div>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </Reveal>
+
+          {/* Right — founder letter */}
+          <Reveal delay={0.15}>
+            <p
+              style={{
+                fontFamily: "var(--app-font-serif)",
+                fontSize: "clamp(1.05rem, 1.5vw, 1.2rem)",
+                lineHeight: 2,
+                color: "#374151",
+                fontStyle: "italic",
+                marginBottom: "3rem",
+              }}
+            >
+              {`"I founded this agency because I believe that in a world of static, cookie-cutter websites, every business deserves a digital home that breathes, moves, and defies gravity."`}
+            </p>
+            <p
+              style={{
+                fontFamily: "var(--app-font-sans)",
+                fontSize: "0.9rem",
+                lineHeight: 1.9,
+                color: "#6B7280",
+                marginBottom: "3rem",
+              }}
+            >
+              You aren't just buying a website — you are investing in a Digital Asset. A high-performance tool designed to work for you 24/7 while you focus on what you do best.
+            </p>
+
+            {/* Attribution */}
             <div
               style={{
                 fontFamily: "var(--app-font-sans)",
-                fontSize: "0.65rem",
-                letterSpacing: "0.3em",
+                fontSize: "0.75rem",
+                letterSpacing: "0.14em",
                 textTransform: "uppercase",
-                color: "rgba(212,175,55,0.35)",
-                marginBottom: "1.5rem",
+                color: "#9CA3AF",
+                paddingTop: "1.5rem",
+                borderTop: "1px solid rgba(17,24,39,0.08)",
               }}
             >
-              The Crew
+              — Tony N., Lead Architect &nbsp;·&nbsp;{" "}
+              <a href="mailto:theduckiezstore@gmail.com" style={{ color: "#D4AF37", textDecoration: "none" }}>
+                theduckiezstore@gmail.com
+              </a>
             </div>
-            {team.map((member, i) => (
-              <Reveal key={member.name} delay={i * 0.08}>
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    padding: "1rem 0",
-                    borderBottom: "1px solid rgba(212,175,55,0.07)",
-                  }}
-                >
-                  <div
-                    style={{
-                      fontFamily: "var(--app-font-serif)",
-                      fontSize: "1rem",
-                      fontWeight: 600,
-                      color: "#FDFDFD",
-                    }}
-                  >
-                    {member.emoji} {member.name}
-                  </div>
-                  <div
-                    style={{
-                      fontFamily: "var(--app-font-sans)",
-                      fontSize: "0.72rem",
-                      letterSpacing: "0.15em",
-                      textTransform: "uppercase",
-                      color: "rgba(212,175,55,0.45)",
-                    }}
-                  >
-                    {member.role}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </Reveal>
-      </div>
 
-      {/* Stats — open type, no boxes */}
-      <div
-        style={{
-          borderTop: "1px solid rgba(212,175,55,0.1)",
-          paddingTop: "clamp(3rem, 6vw, 5rem)",
-          display: "grid",
-          gridTemplateColumns: "repeat(4, 1fr)",
-          gap: "2rem",
-        }}
-        className="editorial-stats-grid"
-      >
-        <style>{`
-          @media (max-width: 640px) {
-            .editorial-stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
-          }
-        `}</style>
-        {stats.map((stat, i) => (
-          <Reveal key={stat.label} delay={i * 0.1}>
-            <div>
-              <div
-                style={{
-                  fontFamily: "var(--app-font-serif)",
-                  fontSize: "clamp(2.5rem, 5vw, 4.5rem)",
-                  fontWeight: 900,
-                  lineHeight: 1,
-                  color: "#D4AF37",
-                  marginBottom: "0.75rem",
-                }}
-              >
-                {stat.value}
-              </div>
+            {/* Team — editorial rows */}
+            <div style={{ marginTop: "3.5rem" }}>
               <div
                 style={{
                   fontFamily: "var(--app-font-sans)",
-                  fontSize: "0.68rem",
-                  letterSpacing: "0.25em",
+                  fontSize: "0.65rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.3em",
                   textTransform: "uppercase",
-                  color: "rgba(253,253,253,0.35)",
+                  color: "#9CA3AF",
+                  marginBottom: "1.5rem",
                 }}
               >
-                {stat.label}
+                The Crew
               </div>
+              {team.map((member, i) => (
+                <Reveal key={member.name} delay={i * 0.08}>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      padding: "1rem 0",
+                      borderBottom: "1px solid rgba(17,24,39,0.07)",
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontFamily: "var(--app-font-serif)",
+                        fontSize: "1rem",
+                        fontWeight: 600,
+                        color: "#111827",
+                      }}
+                    >
+                      {member.emoji} {member.name}
+                    </div>
+                    <div
+                      style={{
+                        fontFamily: "var(--app-font-sans)",
+                        fontSize: "0.72rem",
+                        letterSpacing: "0.15em",
+                        textTransform: "uppercase",
+                        color: "#9CA3AF",
+                      }}
+                    >
+                      {member.role}
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
             </div>
           </Reveal>
-        ))}
+        </div>
+
+        {/* Stats */}
+        <div
+          style={{
+            borderTop: "1px solid rgba(17,24,39,0.08)",
+            paddingTop: "clamp(3rem, 6vw, 5rem)",
+            display: "grid",
+            gridTemplateColumns: "repeat(4, 1fr)",
+            gap: "2rem",
+          }}
+          className="editorial-stats-grid"
+        >
+          <style>{`
+            @media (max-width: 640px) {
+              .editorial-stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+            }
+          `}</style>
+          {stats.map((stat, i) => (
+            <Reveal key={stat.label} delay={i * 0.1}>
+              <div>
+                <div
+                  style={{
+                    fontFamily: "var(--app-font-serif)",
+                    fontSize: "clamp(2.5rem, 5vw, 4rem)",
+                    fontWeight: 900,
+                    lineHeight: 1,
+                    color: "#D4AF37",
+                    marginBottom: "0.75rem",
+                    letterSpacing: "-0.02em",
+                  }}
+                >
+                  {stat.value}
+                </div>
+                <div
+                  style={{
+                    fontFamily: "var(--app-font-sans)",
+                    fontSize: "0.68rem",
+                    letterSpacing: "0.25em",
+                    textTransform: "uppercase",
+                    color: "#9CA3AF",
+                  }}
+                >
+                  {stat.label}
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+
       </div>
     </section>
   );

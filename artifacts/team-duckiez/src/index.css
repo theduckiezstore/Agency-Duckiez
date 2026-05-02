@@ -7,28 +7,31 @@
 /* ─── Design Tokens ──────────────────────────────────────────── */
 :root {
   /* Brand palette */
-  --color-black:   #0A0A0A;
-  --color-white:   #FDFDFD;
+  --color-black:   #111827;
+  --color-white:   #FFFFFF;
+  --color-page:    #F7F9FC;
   --color-gold:    #D4AF37;
   --color-gold-hi: #E8C84A;
   --color-gold-lo: #A88B20;
+  --color-text:    #111827;
+  --color-muted-t: #6B7280;
 
-  /* Semantic tokens */
-  --background:            0 0% 4%;       /* #0A0A0A */
-  --foreground:            0 0% 99%;      /* #FDFDFD */
-  --border:                0 0% 14%;
-  --input:                 0 0% 12%;
+  /* Semantic tokens — light mode */
+  --background:            220 20% 97%;   /* #F7F9FC */
+  --foreground:            222 47% 11%;   /* #111827 */
+  --border:                220 13% 91%;
+  --input:                 220 13% 93%;
   --ring:                  43 62% 51%;    /* #D4AF37 */
-  --card:                  0 0% 7%;
-  --card-foreground:       0 0% 96%;
+  --card:                  0 0% 100%;
+  --card-foreground:       222 47% 11%;
   --primary:               43 62% 51%;
-  --primary-foreground:    0 0% 4%;
-  --secondary:             0 0% 10%;
-  --secondary-foreground:  0 0% 92%;
-  --muted:                 0 0% 10%;
-  --muted-foreground:      0 0% 50%;
+  --primary-foreground:    222 47% 11%;
+  --secondary:             220 14% 94%;
+  --secondary-foreground:  222 47% 20%;
+  --muted:                 220 14% 94%;
+  --muted-foreground:      220 9% 46%;
   --accent:                43 62% 51%;
-  --accent-foreground:     0 0% 4%;
+  --accent-foreground:     222 47% 11%;
   --destructive:           0 70% 55%;
 
   /* Typography */
@@ -43,11 +46,11 @@
   --container-max: 1200px;
 
   /* Radius */
-  --radius: 0.75rem;
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius: 1rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
 }
 
 @theme inline {
@@ -84,18 +87,18 @@
 
   html {
     scroll-behavior: smooth;
-    background-color: var(--color-black);
-    color: var(--color-white);
+    background-color: var(--color-page);
+    color: var(--color-text);
   }
 
   body {
     @apply font-sans antialiased bg-background text-foreground;
-    background-color: var(--color-black);
-    color: var(--color-white);
+    background-color: var(--color-page);
+    color: var(--color-text);
     overflow-x: hidden;
     font-family: var(--app-font-sans);
     font-size: 1rem;
-    line-height: 1.65;
+    line-height: 1.7;
     letter-spacing: 0.005em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -104,12 +107,11 @@
   /* Playfair Display for ALL headings */
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--app-font-serif);
-    letter-spacing: 0.01em;
-    line-height: 1.1;
-    color: var(--color-white);
+    line-height: 1.15;
+    color: var(--color-text);
   }
-  h1 { font-size: clamp(2.75rem, 6vw, 5rem);   font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; }
-  h2 { font-size: clamp(2rem,   4vw, 3.5rem);   font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+  h1 { font-size: clamp(2.75rem, 6vw, 5rem);   font-weight: 900; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(2rem,   4vw, 3.5rem);   font-weight: 800; letter-spacing: -0.02em; }
   h3 { font-size: clamp(1.4rem, 2.5vw, 2rem);   font-weight: 700; }
   h4 { font-size: clamp(1.15rem, 2vw, 1.5rem);  font-weight: 600; }
   h5 { font-size: 1.125rem; font-weight: 600; }
@@ -118,10 +120,11 @@
   /* Body copy */
   p, li {
     font-family: var(--app-font-sans);
-    line-height: 1.7;
+    line-height: 1.8;
+    color: var(--color-muted-t);
   }
 
-  /* Breathing room — nothing touches screen edges */
+  /* Breathing room */
   section {
     padding-left:  var(--space-base);
     padding-right: var(--space-base);
@@ -147,8 +150,8 @@
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(212,175,55,0.25), 0 0 60px rgba(212,175,55,0.08); }
-  50%       { box-shadow: 0 0 40px rgba(212,175,55,0.45), 0 0 100px rgba(212,175,55,0.15); }
+  0%, 100% { box-shadow: 0 0 20px rgba(212,175,55,0.2), 0 0 60px rgba(212,175,55,0.06); }
+  50%       { box-shadow: 0 0 40px rgba(212,175,55,0.35), 0 0 100px rgba(212,175,55,0.12); }
 }
 
 @keyframes waddle {
@@ -160,25 +163,26 @@
 .float-animation { animation: float 6s ease-in-out infinite, pulse-glow 4s ease-in-out infinite; }
 .duck-waddle     { display: inline-block; animation: waddle 0.6s ease-in-out infinite; }
 
-/* ─── Glassmorphism ──────────────────────────────────────────── */
+/* ─── Glassmorphism — light ──────────────────────────────────── */
 .glass {
-  background: rgba(10, 10, 10, 0.55);
+  background: rgba(255, 255, 255, 0.72);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.9);
 }
 
 .glass-card {
-  background: rgba(10, 10, 10, 0.72);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(17, 24, 39, 0.07);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
   transition: all 0.3s ease;
 }
 
 .glass-card:hover {
-  border-color: rgba(212, 175, 55, 0.36);
-  box-shadow: 0 20px 60px rgba(212, 175, 55, 0.08), 0 0 0 1px rgba(212, 175, 55, 0.16);
+  border-color: rgba(212, 175, 55, 0.3);
+  box-shadow: 0 12px 40px rgba(212, 175, 55, 0.1), 0 0 0 1px rgba(212, 175, 55, 0.12);
 }
 
 /* ─── Gold Gradient Text ─────────────────────────────────────── */
@@ -206,30 +210,77 @@
 
 .perspective-container { perspective: 1000px; }
 
-/* ─── Navigation ─────────────────────────────────────────────── */
+/* ─── Navigation — light glass ───────────────────────────────── */
 .nav-blur {
-  background: rgba(10, 10, 10, 0.88);
+  background: rgba(247, 249, 252, 0.88);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+  border-bottom: 1px solid rgba(17, 24, 39, 0.07);
 }
 
-/* ─── Glow ───────────────────────────────────────────────────── */
-.glow-gold {
-  text-shadow: 0 0 20px rgba(212,175,55,0.4), 0 0 60px rgba(212,175,55,0.15);
-}
-
-/* ─── Tag chip ───────────────────────────────────────────────── */
+/* ─── Tag chip — light ───────────────────────────────────────── */
 .tag-chip {
   background: rgba(212, 175, 55, 0.08);
-  border: 1px solid rgba(212, 175, 55, 0.18);
-  color: #D4AF37;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  color: #A88B20;
   font-size: 0.7rem;
   padding: 2px 10px;
   border-radius: 999px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   font-family: var(--app-font-sans);
+}
+
+/* ─── Buttons ────────────────────────────────────────────────── */
+.cta-btn {
+  background: #111827;
+  color: #FFFFFF;
+  font-family: var(--app-font-sans);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  transition: all 0.22s ease;
+  box-shadow: 0 4px 20px rgba(17, 24, 39, 0.18);
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(17, 24, 39, 0.26);
+  background: #1f2937;
+}
+
+.outline-btn {
+  border: 1.5px solid rgba(17, 24, 39, 0.18);
+  color: #374151;
+  font-family: var(--app-font-sans);
+  font-weight: 500;
+  border-radius: 999px;
+  transition: all 0.22s ease;
+  background: rgba(255,255,255,0.6);
+}
+
+.outline-btn:hover {
+  background: rgba(255,255,255,0.95);
+  border-color: rgba(17, 24, 39, 0.32);
+}
+
+/* ─── Divider ────────────────────────────────────────────────── */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,175,55,0.3), transparent);
+}
+
+.light-divider {
+  height: 1px;
+  background: rgba(17, 24, 39, 0.07);
+}
+
+/* ─── Stats ──────────────────────────────────────────────────── */
+.stat-value {
+  background: linear-gradient(135deg, #D4AF37 0%, #E8C84A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 /* ─── Particle overlay ───────────────────────────────────────── */
@@ -241,72 +292,9 @@
   z-index: 1;
 }
 
-/* ─── Buttons ────────────────────────────────────────────────── */
-.cta-btn {
-  background: linear-gradient(135deg, #D4AF37, #A88B20);
-  color: #0A0A0A;
-  font-family: var(--app-font-sans);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  border-radius: 3px;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.22);
-}
-
-.cta-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 40px rgba(212, 175, 55, 0.38);
-  background: linear-gradient(135deg, #E8C84A, #D4AF37);
-  color: #0A0A0A;
-}
-
-.outline-btn {
-  border: 1px solid rgba(212, 175, 55, 0.45);
-  color: #D4AF37;
-  font-family: var(--app-font-sans);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  border-radius: 3px;
-  transition: all 0.3s ease;
-}
-
-.outline-btn:hover {
-  background: rgba(212, 175, 55, 0.08);
-  border-color: #D4AF37;
-}
-
-/* ─── Divider ────────────────────────────────────────────────── */
-.gold-divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(212,175,55,0.35), transparent);
-}
-
-/* ─── Stats ──────────────────────────────────────────────────── */
-.stat-value {
-  background: linear-gradient(135deg, #D4AF37 0%, #E8C84A 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ─── Noise texture ──────────────────────────────────────────── */
-.noise::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events: none;
-  opacity: 0.04;
-  z-index: 0;
-}
-
 /* ─── Mobile ─────────────────────────────────────────────────── */
 @media (max-width: 768px) {
   :root { --space-base: 1.25rem; }
-
-  .glow-gold    { text-shadow: 0 0 12px rgba(212,175,55,0.3); }
   .float-animation { animation: float 6s ease-in-out infinite; }
-  .cta-btn      { box-shadow: 0 2px 12px rgba(212,175,55,0.18); }
-  .cta-btn:hover { box-shadow: 0 4px 20px rgba(212,175,55,0.28); }
+  .cta-btn:hover { box-shadow: 0 4px 20px rgba(17,24,39,0.22); }
 }

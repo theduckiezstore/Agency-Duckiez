@@ -1,46 +1,69 @@
 export default function Footer() {
   const navLinks = [
-    { label: "Work", href: "/", external: false },
-    { label: "About", href: "/", external: false },
+    { label: "Work",     href: "/",                              external: false },
+    { label: "About",    href: "/",                              external: false },
     { label: "Services", href: "https://teamduckiez.vercel.app/", external: true },
-    { label: "Contact", href: "#contact", external: false },
+    { label: "Contact",  href: "#contact",                       external: false },
   ];
 
   return (
     <footer
-      className="relative py-10 px-6"
       style={{
-        background: "#080C18",
-        borderTop: "1px solid rgba(243,208,102,0.08)",
+        background: "#111827",
+        borderTop: "1px solid rgba(255,255,255,0.05)",
+        padding: "clamp(2.5rem, 5vw, 3.5rem) clamp(1.5rem, 6vw, 4rem)",
       }}
     >
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <div
+        style={{
+          maxWidth: "1200px",
+          margin: "0 auto",
+          display: "flex",
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: "1.5rem",
+        }}
+      >
+        {/* Logo + wordmark */}
         <button
-          onClick={() => window.location.href = "/"}
-          style={{ background: "none", border: "none", padding: 0, cursor: "pointer" }}
-          className="flex items-center gap-3"
+          onClick={() => (window.location.href = "/")}
+          style={{ background: "none", border: "none", padding: 0, cursor: "pointer", display: "flex", alignItems: "center", gap: "0.65rem" }}
         >
           <img
             src="/logo.png"
             alt="Team Duckiez"
-            className="h-7 w-7 object-contain opacity-80"
+            style={{ height: "1.75rem", width: "1.75rem", objectFit: "contain", opacity: 0.85 }}
           />
           <span
-            className="text-sm font-bold tracking-widest uppercase"
-            style={{ color: "rgba(243,208,102,0.5)" }}
+            style={{
+              fontFamily: "var(--app-font-sans)",
+              fontSize: "0.75rem",
+              fontWeight: 800,
+              letterSpacing: "0.18em",
+              textTransform: "uppercase",
+              color: "rgba(255,255,255,0.55)",
+            }}
           >
             Team Duckiez
           </span>
         </button>
 
+        {/* Copyright */}
         <div
-          className="text-xs"
-          style={{ color: "rgba(243,208,102,0.3)", letterSpacing: "0.05em" }}
+          style={{
+            fontFamily: "var(--app-font-sans)",
+            fontSize: "0.72rem",
+            color: "rgba(255,255,255,0.25)",
+            letterSpacing: "0.05em",
+          }}
         >
           © {new Date().getFullYear()} Team Duckiez. All rights reserved.
         </div>
 
-        <div className="flex gap-6">
+        {/* Nav links */}
+        <div style={{ display: "flex", gap: "2rem", flexWrap: "wrap" }}>
           {navLinks.map((item) =>
             item.external ? (
               <a
@@ -48,15 +71,17 @@ export default function Footer() {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs tracking-widest uppercase transition-colors duration-200 cursor-pointer"
-                style={{ color: "rgba(243,208,102,0.4)" }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.color = "#F3D066";
+                style={{
+                  fontFamily: "var(--app-font-sans)",
+                  fontSize: "0.72rem",
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                  color: "rgba(255,255,255,0.35)",
+                  textDecoration: "none",
+                  transition: "color 0.18s",
                 }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.color =
-                    "rgba(243,208,102,0.4)";
-                }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.color = "rgba(255,255,255,0.8)"; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.color = "rgba(255,255,255,0.35)"; }}
               >
                 {item.label}
               </a>
@@ -70,15 +95,20 @@ export default function Footer() {
                     window.location.href = item.href;
                   }
                 }}
-                className="text-xs tracking-widest uppercase transition-colors duration-200 cursor-pointer"
-                style={{ color: "rgba(243,208,102,0.4)", background: "none", border: "none", padding: 0 }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLButtonElement).style.color = "#F3D066";
+                style={{
+                  fontFamily: "var(--app-font-sans)",
+                  fontSize: "0.72rem",
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                  color: "rgba(255,255,255,0.35)",
+                  background: "none",
+                  border: "none",
+                  padding: 0,
+                  cursor: "pointer",
+                  transition: "color 0.18s",
                 }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLButtonElement).style.color =
-                    "rgba(243,208,102,0.4)";
-                }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.color = "rgba(255,255,255,0.8)"; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.color = "rgba(255,255,255,0.35)"; }}
               >
                 {item.label}
               </button>

@@ -46,7 +46,7 @@ function ServiceRow({ service, index }: { service: typeof services[0]; index: nu
       transition={{ duration: 0.85, ease, delay: index * 0.08 }}
     >
       {/* Separator */}
-      <div style={{ height: "1px", background: "rgba(212,175,55,0.1)" }} />
+      <div style={{ height: "1px", background: "rgba(17,24,39,0.07)" }} />
 
       {/* Row */}
       <div
@@ -72,7 +72,7 @@ function ServiceRow({ service, index }: { service: typeof services[0]; index: nu
             fontFamily: "var(--app-font-serif)",
             fontSize: "clamp(0.8rem, 1.2vw, 1rem)",
             fontWeight: 700,
-            color: "rgba(212,175,55,0.35)",
+            color: "rgba(212,175,55,0.55)",
             paddingTop: "0.4rem",
             letterSpacing: "0.06em",
           }}
@@ -88,10 +88,9 @@ function ServiceRow({ service, index }: { service: typeof services[0]; index: nu
               fontSize: "clamp(1.6rem, 3vw, 2.8rem)",
               fontWeight: 800,
               lineHeight: 1.1,
-              letterSpacing: "-0.01em",
-              color: "#FDFDFD",
+              letterSpacing: "-0.02em",
+              color: "#111827",
               marginBottom: "1rem",
-              textTransform: "uppercase",
             }}
           >
             {service.title}
@@ -100,9 +99,10 @@ function ServiceRow({ service, index }: { service: typeof services[0]; index: nu
             style={{
               fontFamily: "var(--app-font-sans)",
               fontSize: "0.9rem",
-              lineHeight: 1.8,
-              color: "rgba(253,253,253,0.45)",
+              lineHeight: 1.85,
+              color: "#6B7280",
               maxWidth: "44ch",
+              margin: 0,
             }}
           >
             {service.description}
@@ -128,7 +128,7 @@ function ServiceRow({ service, index }: { service: typeof services[0]; index: nu
                 fontSize: "0.65rem",
                 letterSpacing: "0.18em",
                 textTransform: "uppercase",
-                color: "rgba(212,175,55,0.5)",
+                color: "#9CA3AF",
               }}
             >
               {f}
@@ -148,7 +148,7 @@ export default function ServicesSection() {
     <section
       id="services"
       style={{
-        background: "#0D0D0D",
+        background: "#F7F9FC",
         padding: "clamp(5rem, 12vw, 10rem) clamp(1.5rem, 6vw, 6rem)",
       }}
     >
@@ -165,6 +165,8 @@ export default function ServicesSection() {
           marginBottom: "clamp(3rem, 6vw, 5rem)",
           flexWrap: "wrap",
           gap: "1.5rem",
+          maxWidth: "1200px",
+          margin: "0 auto clamp(3rem, 6vw, 5rem)",
         }}
       >
         <div>
@@ -172,9 +174,10 @@ export default function ServicesSection() {
             style={{
               fontFamily: "var(--app-font-sans)",
               fontSize: "0.68rem",
-              letterSpacing: "0.38em",
+              fontWeight: 600,
+              letterSpacing: "0.3em",
               textTransform: "uppercase",
-              color: "rgba(212,175,55,0.55)",
+              color: "#D4AF37",
               marginBottom: "1.25rem",
             }}
           >
@@ -183,12 +186,12 @@ export default function ServicesSection() {
           <h2
             style={{
               fontFamily: "var(--app-font-serif)",
-              fontSize: "clamp(2.8rem, 6vw, 6rem)",
+              fontSize: "clamp(2.8rem, 6vw, 5.5rem)",
               fontWeight: 900,
-              lineHeight: 1.0,
-              textTransform: "uppercase",
-              letterSpacing: "-0.01em",
-              color: "#FDFDFD",
+              lineHeight: 1.05,
+              letterSpacing: "-0.03em",
+              color: "#111827",
+              margin: 0,
             }}
           >
             Our{" "}
@@ -199,9 +202,10 @@ export default function ServicesSection() {
           style={{
             fontFamily: "var(--app-font-sans)",
             fontSize: "0.9rem",
-            lineHeight: 1.8,
-            color: "rgba(253,253,253,0.38)",
+            lineHeight: 1.85,
+            color: "#9CA3AF",
             maxWidth: "34ch",
+            margin: 0,
           }}
         >
           Whatever creative vision you have in mind, we have the skill and passion to bring it to life.
@@ -209,12 +213,11 @@ export default function ServicesSection() {
       </motion.div>
 
       {/* Service rows */}
-      <div>
+      <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
         {services.map((svc, i) => (
           <ServiceRow key={svc.num} service={svc} index={i} />
         ))}
-        {/* Final separator */}
-        <div style={{ height: "1px", background: "rgba(212,175,55,0.1)" }} />
+        <div style={{ height: "1px", background: "rgba(17,24,39,0.07)" }} />
       </div>
     </section>
   );
