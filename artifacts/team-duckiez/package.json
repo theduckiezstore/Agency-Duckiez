@@ -83,6 +83,7 @@
     "@splinetool/runtime": "^1.12.88",
     "dompurify": "^3.3.3",
     "gsap": "^3.14.2",
+    "react-intersection-observer": "^10.0.3",
     "react-parallax-tilt": "^1.7.320",
     "three": "^0.183.2"
   }

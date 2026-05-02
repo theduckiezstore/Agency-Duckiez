@@ -51,6 +51,9 @@ export default defineConfig({
         ]
       : []),
   ],
+  optimizeDeps: {
+    include: ["react-intersection-observer", "@splinetool/react-spline"],
+  },
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "src"),

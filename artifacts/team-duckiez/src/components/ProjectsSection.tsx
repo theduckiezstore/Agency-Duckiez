@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ProjectCard, { Project } from "./ProjectCard";
+import SplineBackground from "./SplineBackground";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -115,14 +116,8 @@ export default function ProjectsSection() {
       className="relative py-32 px-6"
       style={{ background: "#0A0F1E" }}
     >
-      {/* Background accent */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse 80% 60% at 20% 40%, rgba(243,208,102,0.03) 0%, transparent 60%)",
-        }}
-      />
+      {/* Spline 3D background — lazy-loads when within 300px of viewport */}
+      <SplineBackground />
       <div className="max-w-7xl mx-auto relative z-10">
         <div ref={headingRef} className="text-center mb-20">
           <div
