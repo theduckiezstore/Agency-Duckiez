@@ -1,22 +1,46 @@
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useState } from "react";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 
 const stats = [
   { value: "50+", label: "Projects Delivered" },
-  { value: "4+", label: "Years of Craft" },
-  { value: "10M+", label: "Viewers Reached" },
-  { value: "∞", label: "Passion Poured" },
+  { value: "4+",  label: "Years of Craft" },
+  { value: "10M+",label: "Viewers Reached" },
+  { value: "∞",   label: "Passion Poured" },
 ];
 
 const team = [
-  { name: "The Director", role: "Creative Lead", emoji: "🦆" },
-  { name: "The Animator", role: "Motion & Film", emoji: "🎬" },
-  { name: "The Dev Duck", role: "Game & Web", emoji: "💻" },
-  { name: "The Composer", role: "Sound & Score", emoji: "🎵" },
+  { name: "The Director",  role: "Creative Lead",  emoji: "🦆" },
+  { name: "The Animator",  role: "Motion & Film",   emoji: "🎬" },
+  { name: "The Dev Duck",  role: "Game & Web",      emoji: "💻" },
+  { name: "The Composer",  role: "Sound & Score",   emoji: "🎵" },
 ];
+
+const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+function Reveal({
+  children,
+  delay = 0,
+  className = "",
+}: {
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-80px" });
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 36 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.9, ease, delay }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 function HoverWord({ word, emoji }: { word: string; emoji: string }) {
   const [hovered, setHovered] = useState(false);
@@ -44,164 +68,261 @@ function HoverWord({ word, emoji }: { word: string; emoji: string }) {
   );
 }
 
-function AnimatedText({
-  text,
-  emoji,
-  className,
-  style,
-}: {
-  text: string;
-  emoji: string;
-  className?: string;
-  style?: React.CSSProperties;
-}) {
-  return (
-    <span className={className} style={style}>
-      {text.split(" ").map((word, i, arr) => (
-        <span key={i}>
-          <HoverWord word={word} emoji={emoji} />
-          {i < arr.length - 1 ? " " : ""}
-        </span>
-      ))}
-    </span>
-  );
-}
-
 export default function AboutSection() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-  const statsRef = useRef<HTMLDivElement>(null);
-  const teamRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!contentRef.current) return;
-    gsap.fromTo(
-      contentRef.current.children,
-      { x: -80, opacity: 0 },
-      {
-        x: 0, opacity: 1, duration: 1, ease: "power3.out", stagger: 0.15,
-        scrollTrigger: { trigger: contentRef.current, start: "top 80%", toggleActions: "play none none reverse" },
-      }
-    );
-    if (statsRef.current) {
-      gsap.fromTo(
-        statsRef.current.children,
-        { y: 60, opacity: 0, scale: 0.8 },
-        {
-          y: 0, opacity: 1, scale: 1, duration: 0.8, ease: "back.out(1.4)", stagger: 0.1,
-          scrollTrigger: { trigger: statsRef.current, start: "top 80%", toggleActions: "play none none reverse" },
-        }
-      );
-    }
-    if (teamRef.current) {
-      gsap.fromTo(
-        teamRef.current.children,
-        { y: 60, opacity: 0 },
-        {
-          y: 0, opacity: 1, duration: 0.8, ease: "power3.out", stagger: 0.12,
-          scrollTrigger: { trigger: teamRef.current, start: "top 80%", toggleActions: "play none none reverse" },
-        }
-      );
-    }
-  }, []);
-
   return (
     <section
       id="about"
-      ref={sectionRef}
-      className="relative py-32 px-6"
-      style={{ background: "linear-gradient(180deg, #0A0F1E 0%, #080C18 100%)" }}
+      className="relative"
+      style={{ background: "#0A0A0A", padding: "clamp(5rem, 12vw, 10rem) clamp(1.5rem, 6vw, 6rem)" }}
     >
       <style>{`
         @keyframes floatUp {
-          0% { opacity: 0; transform: translateX(-50%) translateY(4px) scale(0.6); }
-          60% { opacity: 1; transform: translateX(-50%) translateY(-8px) scale(1.1); }
+          0%   { opacity: 0; transform: translateX(-50%) translateY(4px) scale(0.6); }
+          60%  { opacity: 1; transform: translateX(-50%) translateY(-8px) scale(1.1); }
           100% { opacity: 1; transform: translateX(-50%) translateY(-10px) scale(1); }
         }
       `}</style>
 
-      <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 70% 50% at 80% 50%, rgba(243,208,102,0.04) 0%, transparent 60%)" }} />
+      {/* Section label */}
+      <Reveal>
+        <div
+          style={{
+            fontFamily: "var(--app-font-sans)",
+            fontSize: "0.68rem",
+            letterSpacing: "0.38em",
+            textTransform: "uppercase",
+            color: "rgba(212,175,55,0.55)",
+            marginBottom: "clamp(2rem, 5vw, 4rem)",
+          }}
+        >
+          ✦ Our Story
+        </div>
+      </Reveal>
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center mb-24">
-          {/* Text — Welcome Letter */}
-          <div ref={contentRef}>
-            <div className="text-xs font-bold tracking-[0.4em] uppercase mb-4" style={{ color: "rgba(243,208,102,0.6)" }}>
-              ✦ Our Story
-            </div>
-            <h2 className="font-black leading-none mb-8" style={{ fontSize: "clamp(2rem, 4vw, 3.5rem)" }}>
-              <span className="gold-text">Built to</span>
-              <br />
-              <span style={{ color: "#fff" }}>Defy Gravity</span>
-            </h2>
+      {/* Asymmetric grid: headline left, manifesto right */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          columnGap: "clamp(3rem, 7vw, 8rem)",
+          alignItems: "start",
+          marginBottom: "clamp(4rem, 10vw, 8rem)",
+        }}
+        className="editorial-about-grid"
+      >
+        <style>{`
+          @media (max-width: 768px) {
+            .editorial-about-grid { grid-template-columns: 1fr !important; }
+          }
+        `}</style>
 
-            <div
-              className="glass-card rounded-xl p-6 mb-6 italic"
-              style={{ color: "rgba(243,208,102,0.7)", fontSize: "0.9rem", lineHeight: "1.9", borderLeft: "3px solid rgba(243,208,102,0.3)" }}
-            >
-              <p className="mb-4">
-                <AnimatedText
-                  text="I founded this agency because I believe that in a world of static, cookie-cutter websites, every business deserves a digital home that breathes, moves, and defies gravity."
-                  emoji="🦆"
-                  style={{ color: "rgba(243,208,102,0.75)" }}
-                />
-              </p>
-              <p>
-                <AnimatedText
-                  text="You aren't just buying a website — you are investing in a Digital Asset. A high-performance tool designed to work for you 24/7 while you focus on what you do best."
-                  emoji="✨"
-                  style={{ color: "rgba(243,208,102,0.65)" }}
-                />
-              </p>
-            </div>
+        {/* Left — massive heading */}
+        <Reveal>
+          <h2
+            style={{
+              fontFamily: "var(--app-font-serif)",
+              fontSize: "clamp(3rem, 6vw, 6rem)",
+              fontWeight: 900,
+              lineHeight: 1.0,
+              textTransform: "uppercase",
+              letterSpacing: "-0.01em",
+              color: "#FDFDFD",
+              marginBottom: "2.5rem",
+            }}
+          >
+            <span style={{ color: "#D4AF37" }}>Built</span>
+            <br />to Defy
+            <br />Gravity.
+          </h2>
 
-            <div className="space-y-3 text-sm" style={{ color: "rgba(243,208,102,0.55)" }}>
-              {[
-                { icon: "🔐", title: "Total Sovereignty", desc: "You own your code, your domain, and your data. We are your architects — this is your fortress." },
-                { icon: "⚡", title: "Zero-Friction Promise", desc: "Price changes, new products, location shifts — handled instantly. Your site will never be outdated." },
-                { icon: "🏆", title: "Elite Engineering", desc: "From cinematic 3D visuals to lightning-fast edge deployment, senior-level rigor on every pixel." },
-              ].map((item) => (
-                <div key={item.title} className="flex items-start gap-3">
-                  <span className="text-lg shrink-0">{item.icon}</span>
+          {/* Pillars — open list, no boxes */}
+          <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
+            {[
+              { icon: "🔐", title: "Total Sovereignty", desc: "You own your code, your domain, and your data. We are your architects — this is your fortress." },
+              { icon: "⚡", title: "Zero-Friction Promise", desc: "Price changes, new products, location shifts — handled instantly. Your site will never be outdated." },
+              { icon: "🏆", title: "Elite Engineering", desc: "From cinematic 3D visuals to lightning-fast edge deployment, senior-level rigor on every pixel." },
+            ].map((item, i) => (
+              <Reveal key={item.title} delay={i * 0.1}>
+                <div style={{ display: "flex", gap: "1.25rem", alignItems: "flex-start" }}>
+                  <div
+                    style={{
+                      width: "1px",
+                      background: "rgba(212,175,55,0.3)",
+                      alignSelf: "stretch",
+                      flexShrink: 0,
+                    }}
+                  />
                   <div>
-                    <span style={{ color: "#F3D066", fontWeight: 600 }}>{item.title}: </span>
-                    {item.desc}
+                    <div
+                      style={{
+                        fontFamily: "var(--app-font-sans)",
+                        fontWeight: 700,
+                        fontSize: "0.8rem",
+                        letterSpacing: "0.12em",
+                        textTransform: "uppercase",
+                        color: "#D4AF37",
+                        marginBottom: "0.4rem",
+                      }}
+                    >
+                      {item.title}
+                    </div>
+                    <div
+                      style={{
+                        fontFamily: "var(--app-font-sans)",
+                        fontSize: "0.9rem",
+                        lineHeight: 1.75,
+                        color: "rgba(253,253,253,0.5)",
+                      }}
+                    >
+                      {item.desc}
+                    </div>
                   </div>
                 </div>
-              ))}
-            </div>
-
-            <div className="mt-6 pt-5" style={{ borderTop: "1px solid rgba(243,208,102,0.1)", color: "rgba(243,208,102,0.5)", fontSize: "0.8rem", fontStyle: "italic" }}>
-              — Tony N., Lead Architect · <span style={{ color: "#F3D066" }}>theduckiezstore@gmail.com</span>
-            </div>
-          </div>
-
-          {/* Team grid */}
-          <div ref={teamRef} className="grid grid-cols-2 gap-4">
-            {team.map((member) => (
-              <div key={member.name} className="glass-card rounded-xl p-6 text-center">
-                <div className="text-4xl mb-3">{member.emoji}</div>
-                <div className="font-bold text-sm mb-1" style={{ color: "#F3D066" }}>{member.name}</div>
-                <div className="text-xs tracking-wider uppercase" style={{ color: "rgba(243,208,102,0.45)" }}>{member.role}</div>
-              </div>
+              </Reveal>
             ))}
           </div>
-        </div>
+        </Reveal>
 
-        {/* Stats */}
-        <div className="gold-divider mb-16" />
-        <div ref={statsRef} className="grid grid-cols-2 md:grid-cols-4 gap-8">
-          {stats.map((stat) => (
-            <div key={stat.label} className="text-center">
-              <div className="font-black mb-2 stat-value" style={{ fontSize: "clamp(2rem, 4vw, 3.5rem)" }}>
+        {/* Right — founder letter */}
+        <Reveal delay={0.15}>
+          <p
+            style={{
+              fontFamily: "var(--app-font-serif)",
+              fontSize: "clamp(1.05rem, 1.5vw, 1.25rem)",
+              lineHeight: 2,
+              color: "rgba(212,175,55,0.7)",
+              fontStyle: "italic",
+              marginBottom: "3rem",
+            }}
+          >
+            {`"I founded this agency because I believe that in a world of static, cookie-cutter websites, every business deserves a digital home that breathes, moves, and defies gravity."`}
+          </p>
+          <p
+            style={{
+              fontFamily: "var(--app-font-sans)",
+              fontSize: "0.9rem",
+              lineHeight: 1.9,
+              color: "rgba(253,253,253,0.45)",
+              marginBottom: "3rem",
+            }}
+          >
+            You aren't just buying a website — you are investing in a Digital Asset. A high-performance tool designed to work for you 24/7 while you focus on what you do best.
+          </p>
+
+          {/* Attribution */}
+          <div
+            style={{
+              fontFamily: "var(--app-font-sans)",
+              fontSize: "0.75rem",
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+              color: "rgba(212,175,55,0.4)",
+              paddingTop: "1.5rem",
+              borderTop: "1px solid rgba(212,175,55,0.1)",
+            }}
+          >
+            — Tony N., Lead Architect &nbsp;·&nbsp;{" "}
+            <span style={{ color: "#D4AF37" }}>theduckiezstore@gmail.com</span>
+          </div>
+
+          {/* Team — editorial rows, no boxes */}
+          <div style={{ marginTop: "3.5rem" }}>
+            <div
+              style={{
+                fontFamily: "var(--app-font-sans)",
+                fontSize: "0.65rem",
+                letterSpacing: "0.3em",
+                textTransform: "uppercase",
+                color: "rgba(212,175,55,0.35)",
+                marginBottom: "1.5rem",
+              }}
+            >
+              The Crew
+            </div>
+            {team.map((member, i) => (
+              <Reveal key={member.name} delay={i * 0.08}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    padding: "1rem 0",
+                    borderBottom: "1px solid rgba(212,175,55,0.07)",
+                  }}
+                >
+                  <div
+                    style={{
+                      fontFamily: "var(--app-font-serif)",
+                      fontSize: "1rem",
+                      fontWeight: 600,
+                      color: "#FDFDFD",
+                    }}
+                  >
+                    {member.emoji} {member.name}
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: "var(--app-font-sans)",
+                      fontSize: "0.72rem",
+                      letterSpacing: "0.15em",
+                      textTransform: "uppercase",
+                      color: "rgba(212,175,55,0.45)",
+                    }}
+                  >
+                    {member.role}
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </Reveal>
+      </div>
+
+      {/* Stats — open type, no boxes */}
+      <div
+        style={{
+          borderTop: "1px solid rgba(212,175,55,0.1)",
+          paddingTop: "clamp(3rem, 6vw, 5rem)",
+          display: "grid",
+          gridTemplateColumns: "repeat(4, 1fr)",
+          gap: "2rem",
+        }}
+        className="editorial-stats-grid"
+      >
+        <style>{`
+          @media (max-width: 640px) {
+            .editorial-stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+          }
+        `}</style>
+        {stats.map((stat, i) => (
+          <Reveal key={stat.label} delay={i * 0.1}>
+            <div>
+              <div
+                style={{
+                  fontFamily: "var(--app-font-serif)",
+                  fontSize: "clamp(2.5rem, 5vw, 4.5rem)",
+                  fontWeight: 900,
+                  lineHeight: 1,
+                  color: "#D4AF37",
+                  marginBottom: "0.75rem",
+                }}
+              >
                 {stat.value}
               </div>
-              <div className="text-xs tracking-widest uppercase" style={{ color: "rgba(243,208,102,0.5)" }}>
+              <div
+                style={{
+                  fontFamily: "var(--app-font-sans)",
+                  fontSize: "0.68rem",
+                  letterSpacing: "0.25em",
+                  textTransform: "uppercase",
+                  color: "rgba(253,253,253,0.35)",
+                }}
+              >
                 {stat.label}
               </div>
             </div>
-          ))}
-        </div>
+          </Reveal>
+        ))}
       </div>
     </section>
   );

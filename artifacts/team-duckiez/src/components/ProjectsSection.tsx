@@ -1,154 +1,182 @@
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import ProjectCard, { Project } from "./ProjectCard";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import SplineBackground from "./SplineBackground";
 
-gsap.registerPlugin(ScrollTrigger);
-
-const projects: Project[] = [
-  {
-    title: "Duck-Knight",
-    description:
-      "An epic animated short film featuring a heroic duck knight on a quest through a dark fantasy world. Cinematic storytelling with hand-crafted frame-by-frame animation.",
-    tags: ["Animation", "Short Film", "Fantasy"],
-    year: "2024",
-    color: "#F3D066",
-    emoji: "🦆",
-  },
-  {
-    title: "Duckiez Arena",
-    description:
-      "A fast-paced multiplayer game where ducks battle across dynamic arenas. Built with custom physics and responsive controls for ultra-smooth gameplay.",
-    tags: ["Game Dev", "Multiplayer", "Unity"],
-    year: "2024",
-    color: "#F3D066",
-    emoji: "⚔️",
-  },
-  {
-    title: "Quack Quest",
-    description:
-      "A platform adventure game with richly detailed pixel art environments and a compelling narrative about a young duck's journey of self-discovery.",
-    tags: ["Platformer", "Pixel Art", "Narrative"],
-    year: "2023",
-    color: "#F3D066",
-    emoji: "🎮",
-  },
-  {
-    title: "Feather & Flame",
-    description:
-      "An animated web series exploring elemental worlds through the eyes of elemental ducks. Lush visuals, original score, and intricate world-building.",
-    tags: ["Web Series", "Animation", "Lore"],
-    year: "2023",
-    color: "#F3D066",
-    emoji: "🔥",
-  },
-  {
-    title: "Midnight Pond",
-    description:
-      "A cinematic ambient experience — an interactive music video where the viewer explores a mysterious glowing pond at midnight using spatial audio.",
-    tags: ["Interactive", "Music", "WebGL"],
-    year: "2023",
-    color: "#F3D066",
-    emoji: "🌙",
-  },
-  {
-    title: "Golden Plumage",
-    description:
-      "Brand identity & motion design system for Team Duckiez. Includes logo animation, brand book, color palette, and reusable motion primitives.",
-    tags: ["Branding", "Motion Design", "Identity"],
-    year: "2022",
-    color: "#F3D066",
-    emoji: "✨",
-  },
+const projects = [
+  { num: "01", title: "Duck-Knight",      tags: ["Animation", "Short Film", "Fantasy"],     year: "2024" },
+  { num: "02", title: "Duckiez Arena",    tags: ["Game Dev", "Multiplayer", "Unity"],        year: "2024" },
+  { num: "03", title: "Quack Quest",      tags: ["Platformer", "Pixel Art", "Narrative"],    year: "2023" },
+  { num: "04", title: "Feather & Flame",  tags: ["Web Series", "Animation", "Lore"],         year: "2023" },
+  { num: "05", title: "Midnight Pond",    tags: ["Interactive", "Music", "WebGL"],           year: "2023" },
+  { num: "06", title: "Golden Plumage",   tags: ["Branding", "Motion Design", "Identity"],   year: "2022" },
 ];
 
+const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+function ProjectRow({ project, index }: { project: typeof projects[0]; index: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-50px" });
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 24 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.8, ease, delay: index * 0.07 }}
+    >
+      <div style={{ height: "1px", background: "rgba(212,175,55,0.1)" }} />
+      <div
+        className="proj-row"
+        style={{
+          display: "grid",
+          gridTemplateColumns: "4rem 1fr auto auto",
+          columnGap: "clamp(1.5rem, 3vw, 4rem)",
+          alignItems: "center",
+          padding: "clamp(1.4rem, 2.5vw, 2.2rem) 0",
+          cursor: "default",
+        }}
+        onMouseEnter={(e) => {
+          const title = e.currentTarget.querySelector(".proj-title") as HTMLElement;
+          if (title) title.style.color = "#D4AF37";
+        }}
+        onMouseLeave={(e) => {
+          const title = e.currentTarget.querySelector(".proj-title") as HTMLElement;
+          if (title) title.style.color = "#FDFDFD";
+        }}
+      >
+        <style>{`
+          @media (max-width: 640px) {
+            .proj-row { grid-template-columns: 2.5rem 1fr auto !important; }
+            .proj-tags { display: none !important; }
+          }
+        `}</style>
+
+        {/* Number */}
+        <span
+          style={{
+            fontFamily: "var(--app-font-serif)",
+            fontSize: "0.75rem",
+            fontWeight: 700,
+            color: "rgba(212,175,55,0.3)",
+            letterSpacing: "0.08em",
+          }}
+        >
+          {project.num}
+        </span>
+
+        {/* Title */}
+        <h3
+          className="proj-title"
+          style={{
+            fontFamily: "var(--app-font-serif)",
+            fontSize: "clamp(1.3rem, 2.5vw, 2.2rem)",
+            fontWeight: 800,
+            lineHeight: 1.1,
+            color: "#FDFDFD",
+            textTransform: "uppercase",
+            letterSpacing: "-0.01em",
+            transition: "color 0.3s ease",
+          }}
+        >
+          {project.title}
+        </h3>
+
+        {/* Tags */}
+        <div
+          className="proj-tags"
+          style={{ display: "flex", gap: "1.5rem", alignItems: "center" }}
+        >
+          {project.tags.map((tag) => (
+            <span
+              key={tag}
+              style={{
+                fontFamily: "var(--app-font-sans)",
+                fontSize: "0.62rem",
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                color: "rgba(212,175,55,0.4)",
+              }}
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        {/* Year */}
+        <span
+          style={{
+            fontFamily: "var(--app-font-sans)",
+            fontSize: "0.72rem",
+            letterSpacing: "0.12em",
+            color: "rgba(253,253,253,0.22)",
+          }}
+        >
+          {project.year}
+        </span>
+      </div>
+    </motion.div>
+  );
+}
+
 export default function ProjectsSection() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const headingRef = useRef<HTMLDivElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!headingRef.current || !gridRef.current) return;
-
-    gsap.fromTo(
-      headingRef.current,
-      { y: 80, opacity: 0, rotateX: 10 },
-      {
-        y: 0,
-        opacity: 1,
-        rotateX: 0,
-        duration: 1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: headingRef.current,
-          start: "top 85%",
-          toggleActions: "play none none reverse",
-        },
-      }
-    );
-
-    const cards = gridRef.current.querySelectorAll(".card-item");
-    gsap.fromTo(
-      cards,
-      { y: 100, opacity: 0, rotateX: 15, scale: 0.93 },
-      {
-        y: 0,
-        opacity: 1,
-        rotateX: 0,
-        scale: 1,
-        duration: 0.85,
-        ease: "power3.out",
-        stagger: 0.12,
-        scrollTrigger: {
-          trigger: gridRef.current,
-          start: "top 80%",
-          toggleActions: "play none none reverse",
-        },
-      }
-    );
-  }, []);
+  const headRef = useRef<HTMLDivElement>(null);
+  const headInView = useInView(headRef, { once: true, margin: "-60px" });
 
   return (
     <section
       id="projects"
-      ref={sectionRef}
-      className="relative py-32 px-6"
-      style={{ background: "#0A0F1E" }}
+      style={{
+        position: "relative",
+        background: "#0A0A0A",
+        padding: "clamp(5rem, 12vw, 10rem) clamp(1.5rem, 6vw, 6rem)",
+        overflow: "hidden",
+      }}
     >
-      {/* Spline 3D background — lazy-loads when within 300px of viewport */}
+      {/* Spline 3D background — loads when within 400 px */}
       <SplineBackground />
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div ref={headingRef} className="text-center mb-20">
+
+      <div style={{ position: "relative", zIndex: 10 }}>
+        {/* Header */}
+        <motion.div
+          ref={headRef}
+          initial={{ opacity: 0, y: 40 }}
+          animate={headInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.9, ease }}
+          style={{ marginBottom: "clamp(3rem, 6vw, 5rem)" }}
+        >
           <div
-            className="text-xs font-bold tracking-[0.4em] uppercase mb-4"
-            style={{ color: "rgba(243,208,102,0.6)" }}
+            style={{
+              fontFamily: "var(--app-font-sans)",
+              fontSize: "0.68rem",
+              letterSpacing: "0.38em",
+              textTransform: "uppercase",
+              color: "rgba(212,175,55,0.55)",
+              marginBottom: "1.25rem",
+            }}
           >
             ✦ Portfolio
           </div>
           <h2
-            className="font-black leading-none mb-5"
-            style={{ fontSize: "clamp(2rem, 5vw, 4rem)" }}
+            style={{
+              fontFamily: "var(--app-font-serif)",
+              fontSize: "clamp(2.8rem, 6vw, 6rem)",
+              fontWeight: 900,
+              lineHeight: 1.0,
+              textTransform: "uppercase",
+              letterSpacing: "-0.01em",
+            }}
           >
-            <span className="gold-text">Selected</span>
-            <span style={{ color: "#fff" }}> Work</span>
+            <span style={{ color: "#D4AF37" }}>Selected</span>{" "}
+            <span style={{ color: "#FDFDFD" }}>Work</span>
           </h2>
-          <p
-            className="max-w-lg mx-auto text-base"
-            style={{ color: "rgba(243,208,102,0.5)" }}
-          >From cinematic short films to interactive websites — every project is a new universe waiting to be explored.</p>
-        </div>
+        </motion.div>
 
-        <div
-          ref={gridRef}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-          style={{ perspective: "1000px" }}
-        >
-          {projects.map((project, i) => (
-            <div key={project.title} className="card-item">
-              <ProjectCard project={project} index={i} />
-            </div>
+        {/* Project rows */}
+        <div>
+          {projects.map((p, i) => (
+            <ProjectRow key={p.num} project={p} index={i} />
           ))}
+          <div style={{ height: "1px", background: "rgba(212,175,55,0.1)" }} />
         </div>
       </div>
     </section>

@@ -1,0 +1,31 @@
+The "Interactive Deck" Prompt
+"Act as a Senior Motion Designer. I need to build an 'Interactive Card Stack' section that functions exactly like a premium editorial reveal (inspired by the reference images I've provided/described).
+
+1. The Interaction:
+Create a 'Card Stack' component using framer-motion. The section must contain 3-4 cards that start in a 'stacked' or 'offset' position.
+
+2. The Physics:
+Use framer-motion 'spring' physics for the animation (e.g., transition={{ type: 'spring', stiffness: 300, damping: 30 }}). When the user scrolls into this section (Intersection Observer), the cards should 'fan out' or stagger their entrance with a slight delay between each card. This must feel 'weighty' and tactile, not robotic.
+
+3. Visual Styling:
+
+Remove all box shadows and standard borders.
+
+Use a subtle background-color difference (a slightly lighter or darker shade of the page background) to distinguish the cards from the parent.
+
+The typography on the cards must be clean, high-contrast, and editorial (massive, bold, minimal).
+
+Use CSS transform: rotate() to give them a slight, natural-looking offset/tilt, as if they were physically laying on a desk.
+
+4. Mobile Strategy:
+Ensure this stacks vertically on mobile, but keep the staggered reveal animation. Do not hide the functionality, just adapt the layout.
+
+5. Performance:
+Ensure this component is performance-optimized using framer-motion's useScroll or inView hooks, so the heavy animations don't trigger until the user is actually looking at the section."
+
+Why this will succeed:
+"Spring Physics": This is the "secret sauce" of the Patek/Porsche vibe. Cheap websites use "linear" or "ease" transitions. Luxury sites use "spring" physics, which makes the elements move like physical objects in the real world.
+
+"Natural Tilt": By asking for transform: rotate(), you break the "perfect grid" look. Perfection feels like a template; slight, intentional imperfection feels like art.
+
+"Staggered Entrance": Telling the AI to stagger the entrance (e.g., Card 1 enters at 0ms, Card 2 at 150ms, Card 3 at 300ms) creates the "deck" effect where they slide out from behind each other.

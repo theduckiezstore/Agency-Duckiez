@@ -1,0 +1,28 @@
+The reason your site feels "stupid" is that the AI was applying "marketing" styles to an "editorial" problem. Marketing sites use boxes, shadows, and standard grids. Editorial sites (like `pieterkoopt.nl`) use **math, whitespace, and negative space.**
+
+You need to stop asking the AI to "make it look luxury" and start asking it to **"rebuild the layout grid."**
+
+Copy and paste this prompt into Replit. This is a technical, architecture-focused instruction set.
+
+### The "Editorial Grid" Prompt
+
+> "Act as a Senior Frontend Architect. We are abandoning the current template-based design. We are pivoting to an 'Editorial Design' system inspired by `https://www.pieterkoopt.nl/`. 
+>
+> Your task is to refactor the entire look and feel:
+>
+> 1. **Analyze the Grid:** The reference site uses an asymmetric, broken-grid layout. Stop using centered containers. Rewrite my main layout to use a CSS Grid system that allows for elements to span across multiple columns and 'break' the standard container width. 
+> 2. **Fluid Typography:** Stop using static font sizes. Implement a fluid typography scale using `clamp()` (e.g., `clamp(2rem, 5vw, 8rem)`). The headers must be massive, high-contrast, and utilize tight letter-spacing. Use one bold, high-impact serif or geometric sans-serif font.
+> 3. **The 'Box' Ban:** Remove all card-based components, border-shadows, and background-fills. The separation between sections should be created by **whitespace (negative space)** and font-size changes, not by borders or box containers.
+> 4. **Motion Architecture:** Install `framer-motion`. Implement scroll-triggered reveal animations. Elements should fade and slide in slightly only as the user scrolls into them. The motion must be slow and 'weighty' (`cubic-bezier(0.22, 1, 0.36, 1)`).
+> 5. **Clean the House:** Delete the existing CSS file entirely and rewrite it. We want a 'less is more' approach. If a component doesn't serve the editorial flow, remove it. Focus on 'Whitespace as an element'—treat empty space as a premium design asset."
+
+---
+
+### Why this is the "Fix"
+* **"Asymmetric, broken-grid"**: This is the secret. Amateur sites keep everything in a neat, centered column. Professional editorial sites break the rules. By forcing the AI to "break the standard container," you force it to create a unique layout.
+* **"The 'Box' Ban"**: This is the most important part. Amateur sites put everything in "boxes." Expensive, editorial sites use *open space*. By banning boxes, you force the AI to rely on **typography and alignment** to create order.
+* **"Fluid Typography"**: `clamp()` ensures your fonts look good on a phone and on a 4K monitor. Default fonts look "stupid" because they are too small and don't scale. `clamp` makes them look intentional.
+
+**Crucial advice for your next interaction with Replit:**
+If the AI generates code and it still feels "template-y," do not accept it. Tell it:
+> *"This still looks like a template with boxes. Remove all containers. Use a CSS Grid layout with a column-gap of at least 4rem. Make the H1 headers span across the grid rather than being contained in the center. The design should feel 'loose' and 'magazine-like'."* **One final check:** If you are using Tailwind, ensure you have the `typography` plugin installed (`@tailwindcss/typography`), as it handles the "magazine" look for text blocks much better than standard CSS. Ask Replit: *"Ensure the Tailwind Typography plugin is configured and applied to all prose sections."*

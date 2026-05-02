@@ -1,152 +1,176 @@
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
 import { Link } from "wouter";
 import ProjectInitializationPortal from "./ProjectInitializationPortal";
 
-gsap.registerPlugin(ScrollTrigger);
+const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+const contacts = [
+  { label: "Email",     value: "theduckiezstore@gmail.com", href: "mailto:theduckiezstore@gmail.com?subject=Project Inquiry: Team Duckiez Service" },
+  { label: "Instagram", value: "@toniez.ng",                href: "https://www.instagram.com/toniez.ng" },
+  { label: "Phone",     value: "+1 (945) 334-9791",         href: "tel:+19453349791" },
+];
 
 export default function ContactSection() {
   const [portalOpen, setPortalOpen] = useState(false);
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    gsap.fromTo(
-      contentRef.current,
-      { y: 80, opacity: 0, scale: 0.96 },
-      {
-        y: 0,
-        opacity: 1,
-        scale: 1,
-        duration: 1.1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 75%",
-          toggleActions: "play none none reverse",
-        },
-      }
-    );
-  }, []);
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
     <>
       <ProjectInitializationPortal isOpen={portalOpen} onClose={() => setPortalOpen(false)} />
       <section
         id="contact"
-        ref={sectionRef}
-        className="relative py-36 px-6 overflow-hidden"
-        style={{ background: "linear-gradient(180deg, #080C18 0%, #0A0F1E 100%)" }}
+        style={{
+          background: "#0D0D0D",
+          padding: "clamp(5rem, 12vw, 10rem) clamp(1.5rem, 6vw, 6rem)",
+        }}
       >
-        {/* Background glow */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse 80% 60% at 50% 50%, rgba(243,208,102,0.06) 0%, transparent 70%)",
-          }}
-        />
-
-        {/* Decorative rings */}
-        <div
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
-          style={{ width: "600px", height: "600px", border: "1px solid rgba(243,208,102,0.05)", borderRadius: "50%" }}
-        />
-        <div
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
-          style={{ width: "900px", height: "900px", border: "1px solid rgba(243,208,102,0.03)", borderRadius: "50%" }}
-        />
-
-        <div className="max-w-3xl mx-auto relative z-10 text-center" ref={contentRef}>
+        <motion.div
+          ref={ref}
+          initial={{ opacity: 0, y: 50 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 1, ease }}
+        >
+          {/* Label */}
           <div
-            className="text-xs font-bold tracking-[0.4em] uppercase mb-4"
-            style={{ color: "rgba(243,208,102,0.6)" }}
+            style={{
+              fontFamily: "var(--app-font-sans)",
+              fontSize: "0.68rem",
+              letterSpacing: "0.38em",
+              textTransform: "uppercase",
+              color: "rgba(212,175,55,0.55)",
+              marginBottom: "clamp(1.5rem, 3vw, 2.5rem)",
+            }}
           >
             ✦ Let's Collaborate
           </div>
-          <h2
-            className="font-black leading-none mb-6"
-            style={{ fontSize: "clamp(2.2rem, 6vw, 5rem)" }}
-          >
-            <span className="gold-text">Ready to</span>
-            <br />
-            <span style={{ color: "#fff" }}>Make Magic?</span>
-          </h2>
-          <p
-            className="max-w-xl mx-auto text-base leading-relaxed mb-12"
-            style={{ color: "rgba(243,208,102,0.5)" }}
-          >
-            Have a project in mind? Whether it's a landing page, a local business suite, or a
-            cinematic 3D experience — we'd love to hear from you.
-          </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center flex-wrap mb-6">
-            <button
-              onClick={() => setPortalOpen(true)}
-              className="cta-btn px-10 py-4 text-sm"
-              style={{ border: "none", cursor: "pointer" }}
+          {/* Massive headline */}
+          <h2
+            style={{
+              fontFamily: "var(--app-font-serif)",
+              fontSize: "clamp(3.5rem, 9vw, 9rem)",
+              fontWeight: 900,
+              lineHeight: 0.95,
+              textTransform: "uppercase",
+              letterSpacing: "-0.02em",
+              marginBottom: "clamp(3rem, 6vw, 5rem)",
+            }}
+          >
+            <span style={{ color: "#D4AF37" }}>Ready</span>
+            <br />
+            <span style={{ color: "#FDFDFD" }}>to Make</span>
+            <br />
+            <span style={{ color: "rgba(253,253,253,0.25)" }}>Magic?</span>
+          </h2>
+
+          {/* Asymmetric row: copy left, CTAs right */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              columnGap: "clamp(3rem, 6vw, 8rem)",
+              alignItems: "end",
+              marginBottom: "clamp(4rem, 8vw, 7rem)",
+            }}
+            className="contact-grid"
+          >
+            <style>{`
+              @media (max-width: 640px) {
+                .contact-grid { grid-template-columns: 1fr !important; gap: 2.5rem !important; }
+              }
+            `}</style>
+
+            <p
+              style={{
+                fontFamily: "var(--app-font-sans)",
+                fontSize: "1rem",
+                lineHeight: 1.85,
+                color: "rgba(253,253,253,0.42)",
+                maxWidth: "44ch",
+              }}
             >
-              Start a Project
-            </button>
-            <a
-              href="https://teamduckiez.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="outline-btn px-10 py-4 text-sm"
-            >
-              Visit Portfolio
-            </a>
-            <Link href="/pricing" className="outline-btn px-10 py-4 text-sm">
-              View Pricing
-            </Link>
+              Have a project in mind? Whether it's a landing page, a local business suite, or a cinematic 3D experience — we'd love to hear from you.
+            </p>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: "1rem", alignItems: "flex-start" }}>
+              <button
+                onClick={() => setPortalOpen(true)}
+                className="cta-btn"
+                style={{ border: "none", cursor: "pointer", padding: "1rem 2.5rem", fontSize: "0.8rem" }}
+              >
+                Start a Project
+              </button>
+              <div style={{ display: "flex", gap: "1rem" }}>
+                <a
+                  href="https://teamduckiez.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="outline-btn"
+                  style={{ padding: "0.8rem 1.5rem", fontSize: "0.78rem" }}
+                >
+                  Visit Portfolio
+                </a>
+                <Link
+                  href="/pricing"
+                  className="outline-btn"
+                  style={{ padding: "0.8rem 1.5rem", fontSize: "0.78rem" }}
+                >
+                  View Pricing
+                </Link>
+              </div>
+            </div>
           </div>
 
-          <div className="gold-divider mt-10 mb-10" />
-
-          <div className="flex flex-wrap justify-center gap-8">
-            {[
-              {
-                label: "Email",
-                value: "theduckiezstore@gmail.com",
-                href: "mailto:theduckiezstore@gmail.com?subject=Project Inquiry: Team Duckiez Service",
-              },
-              {
-                label: "Instagram",
-                value: "@toniez.ng",
-                href: "https://www.instagram.com/toniez.ng",
-              },
-              {
-                label: "Phone",
-                value: "+1 (945) 334-9791",
-                href: "tel:+19453349791",
-              },
-            ].map((contact) => (
-              <a
-                key={contact.label}
-                href={contact.href}
-                target={contact.href.startsWith("http") ? "_blank" : undefined}
-                rel={contact.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="text-center group"
+          {/* Contact list — editorial open rows */}
+          <div style={{ borderTop: "1px solid rgba(212,175,55,0.1)" }}>
+            {contacts.map((c, i) => (
+              <motion.a
+                key={c.label}
+                href={c.href}
+                target={c.href.startsWith("http") ? "_blank" : undefined}
+                rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                initial={{ opacity: 0, y: 18 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.7, ease, delay: 0.2 + i * 0.1 }}
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  padding: "1.5rem 0",
+                  borderBottom: "1px solid rgba(212,175,55,0.07)",
+                  textDecoration: "none",
+                  cursor: "pointer",
+                }}
+                whileHover={{ x: 6 }}
               >
-                <div
-                  className="text-xs tracking-widest uppercase mb-1"
-                  style={{ color: "rgba(243,208,102,0.4)" }}
+                <span
+                  style={{
+                    fontFamily: "var(--app-font-sans)",
+                    fontSize: "0.65rem",
+                    letterSpacing: "0.3em",
+                    textTransform: "uppercase",
+                    color: "rgba(212,175,55,0.35)",
+                  }}
                 >
-                  {contact.label}
-                </div>
-                <div
-                  className="text-sm font-medium transition-colors duration-200"
-                  style={{ color: "#F3D066" }}
-                  onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.color = "#fff"; }}
-                  onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.color = "#F3D066"; }}
+                  {c.label}
+                </span>
+                <span
+                  style={{
+                    fontFamily: "var(--app-font-serif)",
+                    fontSize: "clamp(0.9rem, 1.5vw, 1.15rem)",
+                    fontWeight: 500,
+                    color: "#D4AF37",
+                    letterSpacing: "0.01em",
+                  }}
                 >
-                  {contact.value}
-                </div>
-              </a>
+                  {c.value}
+                </span>
+              </motion.a>
             ))}
           </div>
-        </div>
+        </motion.div>
       </section>
     </>
   );

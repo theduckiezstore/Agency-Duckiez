@@ -52,7 +52,7 @@ export default defineConfig({
       : []),
   ],
   optimizeDeps: {
-    include: ["react-intersection-observer", "@splinetool/react-spline"],
+    include: ["react-intersection-observer", "@splinetool/react-spline", "framer-motion"],
   },
   resolve: {
     alias: {
