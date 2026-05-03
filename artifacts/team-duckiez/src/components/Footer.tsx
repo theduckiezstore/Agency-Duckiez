@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "wouter";
 
 const NAV_COLS = [
   {
@@ -297,7 +298,7 @@ export default function Footer() {
                   }
                   if ((link as any).route) {
                     return (
-                      <a
+                      <Link
                         key={link.label}
                         href={link.href}
                         style={LINK_STYLE}
@@ -305,7 +306,7 @@ export default function Footer() {
                         onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = "#374151"; }}
                       >
                         {labelEl}
-                      </a>
+                      </Link>
                     );
                   }
                   return (
