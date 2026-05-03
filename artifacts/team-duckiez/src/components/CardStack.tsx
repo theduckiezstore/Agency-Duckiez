@@ -1,5 +1,10 @@
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { useRef, useState } from "react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useMotionValueEvent,
+} from "framer-motion";
 
 const cards = [
   {
@@ -8,9 +13,6 @@ const cards = [
     sub: "Total Sovereignty",
     body: "Your codebase, your domain, your data. We hand you the keys on day one. No lock-in. No monthly hostage fees.",
     accent: "#D4AF37",
-    rotate: -4,
-    x: -18,
-    y: 12,
   },
   {
     num: "02",
@@ -18,9 +20,6 @@ const cards = [
     sub: "Zero-Friction Promise",
     body: "Price changes, new products, location shifts — handled instantly. Your site will never fall behind your business.",
     accent: "#FDFDFD",
-    rotate: -1.5,
-    x: -6,
-    y: 4,
   },
   {
     num: "03",
@@ -28,9 +27,6 @@ const cards = [
     sub: "Elite Architecture",
     body: "Cinematic WebGL scenes, physics-based motion, and edge-deployed infrastructure. Senior-level rigor on every pixel.",
     accent: "#D4AF37",
-    rotate: 2,
-    x: 6,
-    y: -4,
   },
   {
     num: "04",
@@ -38,205 +34,309 @@ const cards = [
     sub: "Premium Partnership",
     body: "We don't disappear after launch. Ongoing orchestration, performance monitoring, and creative support — indefinitely.",
     accent: "#FDFDFD",
-    rotate: 5,
-    x: 18,
-    y: -10,
   },
 ];
 
 export default function CardStack() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+  /* ── scroll-driven card reveal ──────────────────────────────── */
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [activeCard, setActiveCard] = useState(0);
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"],
+  });
+
+  /* Track which card is centred so the progress list can update */
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    setActiveCard(Math.min(Math.floor(v * cards.length), cards.length - 1));
+  });
+
+  /* Cards track moves up: card 0 visible at 0%, card N-1 at 100% */
+  const y = useTransform(
+    scrollYProgress,
+    [0, 1],
+    ["0vh", `${-(cards.length - 1) * 100}vh`]
+  );
 
   return (
+    /*
+     * Outer container is (cards.length × 100vh) tall — this is the
+     * "scroll runway." Everything inside is sticky so the section
+     * stays pinned while the runway scrolls underneath it.
+     */
     <section
-      style={{
-        background: "#080808",
-        padding: "clamp(6rem, 14vw, 12rem) clamp(1.5rem, 6vw, 6rem)",
-        overflow: "hidden",
-      }}
+      ref={containerRef}
+      style={{ height: `${cards.length * 100}vh`, background: "#080808" }}
     >
-      {/* Section label */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={inView ? { opacity: 1 } : {}}
-        transition={{ duration: 1, delay: 0.1 }}
-        style={{
-          fontFamily: "var(--app-font-sans)",
-          fontSize: "0.68rem",
-          letterSpacing: "0.38em",
-          textTransform: "uppercase",
-          color: "rgba(212,175,55,0.5)",
-          marginBottom: "clamp(4rem, 8vw, 7rem)",
-        }}
-      >
-        ✦ Why Duckiez
-      </motion.div>
-
-      {/* Stack container */}
+      {/* ── Sticky viewport — 100 vh tall, always in view ── */}
       <div
-        ref={ref}
         style={{
-          position: "relative",
+          position: "sticky",
+          top: 0,
+          height: "100vh",
+          overflow: "hidden",
           display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          minHeight: "520px",
         }}
-        className="card-stack-wrapper"
+        className="card-sticky-inner"
       >
         <style>{`
-          @media (max-width: 768px) {
-            .card-stack-wrapper {
-              flex-direction: column !important;
-              min-height: unset !important;
-              gap: 1.5rem !important;
-              align-items: stretch !important;
+          /* Mobile: disable sticky scroll, stack cards normally */
+          @media (max-width: 767px) {
+            section[data-cardstack] {
+              height: auto !important;
             }
-            .stack-card {
+            .card-sticky-inner {
               position: relative !important;
+              height: auto !important;
+              flex-direction: column !important;
+            }
+            .card-left-panel {
+              padding: 3rem 1.5rem 2rem !important;
+              border-right: none !important;
+              border-bottom: 1px solid rgba(212,175,55,0.08) !important;
+            }
+            .card-right-panel {
+              height: auto !important;
+              overflow: visible !important;
+            }
+            .card-track {
               transform: none !important;
-              width: 100% !important;
-              max-width: 100% !important;
+            }
+            .card-slot {
+              height: auto !important;
+              padding: 1.5rem !important;
             }
           }
         `}</style>
 
-        {cards.map((card, i) => (
-          <motion.div
-            key={card.num}
-            className="stack-card"
-            initial={{
-              opacity: 0,
-              scale: 0.88,
-              rotate: 0,
-              x: 0,
-              y: 60,
-            }}
-            animate={
-              inView
-                ? {
-                    opacity: 1,
-                    scale: 1,
-                    rotate: card.rotate,
-                    x: card.x,
-                    y: card.y,
-                  }
-                : {}
-            }
-            transition={{
-              type: "spring",
-              stiffness: 280,
-              damping: 28,
-              delay: i * 0.13,
-            }}
-            whileHover={{
-              scale: 1.04,
-              rotate: 0,
-              x: 0,
-              y: -8,
-              zIndex: 50,
-              transition: { type: "spring", stiffness: 400, damping: 22 },
-            }}
+        {/* ════════════════════════════════════════════════════
+            LEFT PANEL — static text + progress indicator
+        ════════════════════════════════════════════════════ */}
+        <div
+          className="card-left-panel"
+          style={{
+            flex: "0 0 clamp(260px, 38%, 460px)",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            padding: "0 clamp(2rem, 5vw, 5rem)",
+            borderRight: "1px solid rgba(212,175,55,0.06)",
+          }}
+        >
+          {/* Eyebrow */}
+          <div
             style={{
-              position: "absolute",
-              width: "clamp(240px, 28vw, 340px)",
-              background: i % 2 === 0 ? "#111111" : "#0f0f0f",
-              border: "1px solid rgba(212,175,55,0.08)",
-              padding: "clamp(2rem, 3vw, 2.8rem)",
-              cursor: "default",
-              zIndex: i,
-              transformOrigin: "bottom center",
+              fontFamily: "var(--app-font-sans)",
+              fontSize: "0.65rem",
+              letterSpacing: "0.38em",
+              textTransform: "uppercase",
+              color: "rgba(212,175,55,0.5)",
+              marginBottom: "2rem",
             }}
           >
-            {/* Number */}
-            <div
-              style={{
-                fontFamily: "var(--app-font-sans)",
-                fontSize: "0.65rem",
-                letterSpacing: "0.25em",
-                color: "rgba(212,175,55,0.3)",
-                marginBottom: "1.75rem",
-              }}
-            >
-              {card.num}
-            </div>
+            ✦ Why Duckiez
+          </div>
 
-            {/* Headline */}
-            <h3
-              style={{
-                fontFamily: "var(--app-font-serif)",
-                fontSize: "clamp(2rem, 3.5vw, 3rem)",
-                fontWeight: 900,
-                lineHeight: 1.0,
-                letterSpacing: "-0.02em",
-                textTransform: "uppercase",
-                color: card.accent,
-                whiteSpace: "pre-line",
-                marginBottom: "1.25rem",
-              }}
-            >
-              {card.headline}
-            </h3>
+          {/* Heading */}
+          <h2
+            style={{
+              fontFamily: "var(--app-font-serif)",
+              fontSize: "clamp(2.2rem, 4.5vw, 4rem)",
+              fontWeight: 900,
+              lineHeight: 1.05,
+              letterSpacing: "-0.025em",
+              color: "#FDFDFD",
+              marginBottom: "1.25rem",
+            }}
+          >
+            Every Promise
+            <br />
+            <em style={{ color: "#D4AF37", fontStyle: "italic" }}>
+              Is A Contract.
+            </em>
+          </h2>
 
-            {/* Sub-label */}
-            <div
-              style={{
-                fontFamily: "var(--app-font-sans)",
-                fontSize: "0.62rem",
-                letterSpacing: "0.22em",
-                textTransform: "uppercase",
-                color: "rgba(212,175,55,0.38)",
-                marginBottom: "1.25rem",
-              }}
-            >
-              {card.sub}
-            </div>
+          <p
+            style={{
+              fontFamily: "var(--app-font-sans)",
+              fontSize: "0.88rem",
+              lineHeight: 1.85,
+              color: "rgba(253,253,253,0.35)",
+              maxWidth: "34ch",
+              marginBottom: "3rem",
+            }}
+          >
+            Four commitments we make to every client. Scroll to read each one.
+          </p>
 
-            {/* Body */}
-            <p
-              style={{
-                fontFamily: "var(--app-font-sans)",
-                fontSize: "0.85rem",
-                lineHeight: 1.8,
-                color: "rgba(253,253,253,0.38)",
-              }}
-            >
-              {card.body}
-            </p>
+          {/* ── Progress list ── */}
+          <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+            {cards.map((card, i) => (
+              <div
+                key={i}
+                style={{ display: "flex", alignItems: "center", gap: "0.85rem" }}
+              >
+                {/* Animated dash */}
+                <motion.div
+                  animate={{
+                    width: activeCard === i ? "2rem" : "0.45rem",
+                    background:
+                      activeCard === i
+                        ? "#D4AF37"
+                        : "rgba(212,175,55,0.2)",
+                  }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  style={{ height: "2px", borderRadius: "999px", flexShrink: 0 }}
+                />
+                {/* Label */}
+                <motion.span
+                  animate={{
+                    color:
+                      activeCard === i
+                        ? "rgba(253,253,253,0.85)"
+                        : "rgba(253,253,253,0.2)",
+                  }}
+                  transition={{ duration: 0.35 }}
+                  style={{
+                    fontFamily: "var(--app-font-sans)",
+                    fontSize: "0.65rem",
+                    letterSpacing: "0.18em",
+                    textTransform: "uppercase",
+                  }}
+                >
+                  {card.sub}
+                </motion.span>
+              </div>
+            ))}
+          </div>
+        </div>
 
-            {/* Gold accent line at bottom */}
-            <div
-              style={{
-                position: "absolute",
-                bottom: 0,
-                left: 0,
-                right: 0,
-                height: "1px",
-                background: `linear-gradient(90deg, transparent, ${card.accent === "#D4AF37" ? "rgba(212,175,55,0.3)" : "rgba(253,253,253,0.08)"}, transparent)`,
-              }}
-            />
+        {/* ════════════════════════════════════════════════════
+            RIGHT PANEL — clipping window + moving card track
+        ════════════════════════════════════════════════════ */}
+        <div
+          className="card-right-panel"
+          style={{
+            flex: 1,
+            height: "100vh",
+            overflow: "hidden",   /* clips the moving track */
+            position: "relative",
+          }}
+        >
+          {/* The track moves upward on scroll — each slot is 100vh */}
+          <motion.div
+            className="card-track"
+            style={{ y }}
+          >
+            {cards.map((card, i) => (
+              <div
+                key={i}
+                className="card-slot"
+                style={{
+                  height: "100vh",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  padding: "2rem clamp(2rem, 6vw, 5rem)",
+                }}
+              >
+                {/* ── Card face ── */}
+                <motion.div
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-20%" }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                  style={{
+                    width: "100%",
+                    maxWidth: "460px",
+                    background: i % 2 === 0 ? "#111111" : "#141414",
+                    border: "1px solid rgba(212,175,55,0.09)",
+                    borderRadius: "6px",
+                    padding: "clamp(2.5rem, 4vw, 3.5rem)",
+                    position: "relative",
+                    boxShadow: "0 32px 80px rgba(0,0,0,0.55)",
+                  }}
+                >
+                  {/* Number */}
+                  <div
+                    style={{
+                      fontFamily: "var(--app-font-sans)",
+                      fontSize: "0.62rem",
+                      letterSpacing: "0.25em",
+                      color: "rgba(212,175,55,0.3)",
+                      marginBottom: "1.75rem",
+                    }}
+                  >
+                    {card.num}
+                  </div>
+
+                  {/* Headline */}
+                  <h3
+                    style={{
+                      fontFamily: "var(--app-font-serif)",
+                      fontSize: "clamp(2.4rem, 5vw, 3.75rem)",
+                      fontWeight: 900,
+                      lineHeight: 1.0,
+                      letterSpacing: "-0.02em",
+                      textTransform: "uppercase",
+                      color: card.accent,
+                      whiteSpace: "pre-line",
+                      marginBottom: "1.25rem",
+                    }}
+                  >
+                    {card.headline}
+                  </h3>
+
+                  {/* Sub-label */}
+                  <div
+                    style={{
+                      fontFamily: "var(--app-font-sans)",
+                      fontSize: "0.6rem",
+                      letterSpacing: "0.24em",
+                      textTransform: "uppercase",
+                      color: "rgba(212,175,55,0.38)",
+                      marginBottom: "1.25rem",
+                    }}
+                  >
+                    {card.sub}
+                  </div>
+
+                  {/* Body */}
+                  <p
+                    style={{
+                      fontFamily: "var(--app-font-sans)",
+                      fontSize: "0.88rem",
+                      lineHeight: 1.85,
+                      color: "rgba(253,253,253,0.42)",
+                      margin: 0,
+                    }}
+                  >
+                    {card.body}
+                  </p>
+
+                  {/* Bottom accent line */}
+                  <div
+                    style={{
+                      position: "absolute",
+                      bottom: 0,
+                      left: 0,
+                      right: 0,
+                      height: "1px",
+                      borderRadius: "0 0 6px 6px",
+                      background: `linear-gradient(90deg, transparent, ${
+                        card.accent === "#D4AF37"
+                          ? "rgba(212,175,55,0.25)"
+                          : "rgba(253,253,253,0.06)"
+                      }, transparent)`,
+                    }}
+                  />
+                </motion.div>
+              </div>
+            ))}
           </motion.div>
-        ))}
+        </div>
       </div>
-
-      {/* Caption below stack — editorial note */}
-      <motion.p
-        initial={{ opacity: 0, y: 20 }}
-        animate={inView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.9, delay: cards.length * 0.13 + 0.3, ease: [0.22, 1, 0.36, 1] }}
-        style={{
-          fontFamily: "var(--app-font-sans)",
-          fontSize: "0.78rem",
-          letterSpacing: "0.06em",
-          color: "rgba(253,253,253,0.2)",
-          textAlign: "center",
-          marginTop: "clamp(4rem, 8vw, 7rem)",
-          fontStyle: "italic",
-        }}
-      >
-        Hover each card. Every commitment is a contract.
-      </motion.p>
     </section>
   );
 }
