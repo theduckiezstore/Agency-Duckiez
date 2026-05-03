@@ -38,26 +38,32 @@ const cards = [
   },
 ];
 
-const N = cards.length;
-/*
-  Scroll runway breakdown (6 total segments of 100vh each):
-    Segments 0–3 → each card flies in and lands on the pile
-    Segments 4–5 → the whole deck fans out like playing cards
-*/
-const TOTAL_SEGS = N + 2;
-const FAN_START  = N / TOTAL_SEGS; // ~0.667
+const N = cards.length; // 4
 
-/* Natural landing tilt for each card (small, like being tossed onto a table) */
+/*
+  Scroll runway layout:
+    Each card uses 2 scroll segments (100vh each):
+      segment A: card slides from bottom → halfway up
+      segment B: card finishes from halfway → final resting position
+    After all 4 cards: 2 more segments for the fan spread
+    Total: (4 × 2) + 2 = 10 segments × 100vh = 1000vh
+*/
+const SEGS_PER_CARD = 2;
+const FAN_SEGS      = 2;
+const TOTAL_SEGS    = N * SEGS_PER_CARD + FAN_SEGS; // 10
+const FAN_START     = (N * SEGS_PER_CARD) / TOTAL_SEGS; // 0.8
+
+/* Natural landing tilt for each card — slight, like tossed on a table */
 const LAND_ROT = [-3.5, 2.2, -1.8, 2.8];
 /* Final fan rotation spread */
 const FAN_ROT  = [-28, -9, 10, 26];
 /* Final fan horizontal spread (px) */
 const FAN_X    = [-155, -52, 52, 155];
 /* Slight vertical arc in fan (px) */
-const FAN_Y    = [18, -6, -6, 18];
+const FAN_Y_PX = [18, -6, -6, 18];
 
 /* ─────────────────────────────────────────────────────────────
-   Individual card — owns its own motion values via hooks
+   Individual card — two-step entry then waits for fan
 ───────────────────────────────────────────────────────────── */
 function CardItem({
   card,
@@ -68,46 +74,64 @@ function CardItem({
   index: number;
   scrollYProgress: MotionValue<number>;
 }) {
-  const enterStart = index / TOTAL_SEGS;
-  const enterEnd   = (index + 1) / TOTAL_SEGS;
+  /*
+    Card i scroll ranges:
+      enterStart = (i * 2)     / 10   →  0, 0.2, 0.4, 0.6
+      enterMid   = (i * 2 + 1) / 10   →  0.1, 0.3, 0.5, 0.7
+      enterEnd   = (i * 2 + 2) / 10   →  0.2, 0.4, 0.6, 0.8
+  */
+  const enterStart = (index * SEGS_PER_CARD) / TOTAL_SEGS;
+  const enterMid   = (index * SEGS_PER_CARD + 1) / TOTAL_SEGS;
+  const enterEnd   = (index * SEGS_PER_CARD + SEGS_PER_CARD) / TOTAL_SEGS;
 
-  /* Slide up from below on entry, settle at 0, then arc into fan */
+  /*
+    Y:
+      Before entry → 105vh below (off screen)
+      After 1st scroll → 28vh below center (lower half of panel, visible)
+      After 2nd scroll → 0 (settled at center)
+      Fan phase → slight arc per card
+  */
   const y = useTransform(
     scrollYProgress,
-    [Math.max(0, enterStart - 0.01), enterEnd, FAN_START, 1],
-    ["115vh",                           "0px",    "0px",   `${FAN_Y[index]}px`]
+    [enterStart, enterMid, enterEnd, FAN_START, 1],
+    ["105vh",    "28vh",   "0px",    "0px",     `${FAN_Y_PX[index]}px`]
   );
 
-  /* Rotate: spin in slightly → land tilt → fan rotation */
+  /*
+    Rotate: slight CCW spin on entry → land tilt → fan
+  */
   const rotate = useTransform(
     scrollYProgress,
-    [enterStart, enterEnd, FAN_START, 1],
-    [8,          LAND_ROT[index], LAND_ROT[index], FAN_ROT[index]]
+    [enterStart, enterMid, enterEnd, FAN_START, 1],
+    [5,          2,        LAND_ROT[index], LAND_ROT[index], FAN_ROT[index]]
   );
 
-  /* Horizontal spread — only during fan phase */
+  /* Horizontal: only moves during fan phase */
   const x = useTransform(
     scrollYProgress,
     [FAN_START, 1],
     [0, FAN_X[index]]
   );
 
-  /* Scale: comes in slightly small, expands to full */
+  /* Scale: tiny on entry, expands to full by enterEnd */
   const scale = useTransform(
     scrollYProgress,
     [enterStart, enterEnd],
-    [0.84, 1]
+    [0.86, 1]
   );
 
-  /* Invisible until card's entry segment begins */
+  /*
+    Opacity: SNAP to 1 exactly at enterStart — no ghost before that.
+    A near-zero range makes it effectively instant.
+  */
   const opacity = useTransform(
     scrollYProgress,
-    [enterStart, enterStart + 0.015],
+    [Math.max(0, enterStart - 0.001), enterStart + 0.001],
     [0, 1]
   );
 
   return (
-    /* Full-bleed centering layer so x/y transforms radiate from centre */
+    /* Centering layer — transforms radiate from the panel centre */
     <div
       style={{
         position: "absolute",
@@ -115,7 +139,7 @@ function CardItem({
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        zIndex: index,
+        zIndex: index,        /* later cards sit on top */
         pointerEvents: "none",
       }}
     >
@@ -194,7 +218,7 @@ function CardItem({
           {card.body}
         </p>
 
-        {/* Bottom gold accent line */}
+        {/* Bottom accent line */}
         <div
           style={{
             position: "absolute",
@@ -227,9 +251,10 @@ export default function CardStack() {
     offset: ["start start", "end end"],
   });
 
-  /* Drive the left-panel progress indicator */
+  /* Active card = which pair of segments we're currently in */
   useMotionValueEvent(scrollYProgress, "change", (v) => {
-    setActiveCard(Math.min(Math.floor(v * TOTAL_SEGS), N - 1));
+    const idx = Math.floor(v * TOTAL_SEGS / SEGS_PER_CARD);
+    setActiveCard(Math.min(idx, N - 1));
   });
 
   return (
@@ -250,7 +275,6 @@ export default function CardStack() {
         }}
       >
         <style>{`
-          /* ── Mobile: disable sticky, stack cards vertically ── */
           @media (max-width: 767px) {
             [data-cardstack] { height: auto !important; }
             .card-sticky-inner {
@@ -263,23 +287,13 @@ export default function CardStack() {
               border-right: none !important;
               border-bottom: 1px solid rgba(212,175,55,0.08) !important;
             }
-            .card-mobile-list {
-              display: flex !important;
-              flex-direction: column !important;
-              gap: 1.5rem !important;
-              padding: 2rem 1.5rem 3rem !important;
-            }
             .card-right-panel { display: none !important; }
+            .card-mobile-list { display: flex !important; }
           }
         `}</style>
 
-        {/* ══════════════════════════════════════════════════════
-            BACKGROUND — ocean / boats image + dark scrim
-        ══════════════════════════════════════════════════════ */}
-        <div
-          aria-hidden="true"
-          style={{ position: "absolute", inset: 0, zIndex: 0 }}
-        >
+        {/* ── Background: ocean/boats image + dark scrim ── */}
+        <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: 0 }}>
           <img
             src="/cardstack-bg.jpg"
             alt=""
@@ -290,7 +304,6 @@ export default function CardStack() {
               objectPosition: "center 30%",
             }}
           />
-          {/* Dark overlay — keeps dark luxury feel + text legible */}
           <div
             style={{
               position: "absolute",
@@ -301,9 +314,7 @@ export default function CardStack() {
           />
         </div>
 
-        {/* ══════════════════════════════════════════════════════
-            LEFT PANEL — static heading + progress indicator
-        ══════════════════════════════════════════════════════ */}
+        {/* ── Left panel ── */}
         <div
           className="card-left-panel"
           style={{
@@ -317,7 +328,6 @@ export default function CardStack() {
             zIndex: 10,
           }}
         >
-          {/* Eyebrow */}
           <div
             style={{
               fontFamily: "var(--app-font-sans)",
@@ -331,7 +341,6 @@ export default function CardStack() {
             ✦ Why Duckiez
           </div>
 
-          {/* Heading */}
           <h2
             style={{
               fontFamily: "var(--app-font-serif)",
@@ -363,19 +372,14 @@ export default function CardStack() {
             Four commitments we make to every client. Scroll to read each one.
           </p>
 
-          {/* Progress list */}
+          {/* Progress indicator */}
           <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
             {cards.map((card, i) => (
-              <div
-                key={i}
-                style={{ display: "flex", alignItems: "center", gap: "0.85rem" }}
-              >
+              <div key={i} style={{ display: "flex", alignItems: "center", gap: "0.85rem" }}>
                 <motion.div
                   animate={{
                     width:      activeCard === i ? "2rem" : "0.45rem",
-                    background: activeCard === i
-                      ? "#D4AF37"
-                      : "rgba(212,175,55,0.2)",
+                    background: activeCard === i ? "#D4AF37" : "rgba(212,175,55,0.2)",
                   }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   style={{ height: "2px", borderRadius: "999px", flexShrink: 0 }}
@@ -401,9 +405,7 @@ export default function CardStack() {
           </div>
         </div>
 
-        {/* ══════════════════════════════════════════════════════
-            RIGHT PANEL — stacking + fan arena (desktop)
-        ══════════════════════════════════════════════════════ */}
+        {/* ── Right panel: stacking + fan arena (desktop) ── */}
         <div
           className="card-right-panel"
           style={{
@@ -424,10 +426,18 @@ export default function CardStack() {
           ))}
         </div>
 
-        {/* ══════════════════════════════════════════════════════
-            MOBILE — simple vertical card list (no sticky scroll)
-        ══════════════════════════════════════════════════════ */}
-        <div className="card-mobile-list" style={{ display: "none" }}>
+        {/* ── Mobile: simple vertical list ── */}
+        <div
+          className="card-mobile-list"
+          style={{
+            display: "none",
+            flexDirection: "column",
+            gap: "1.5rem",
+            padding: "2rem 1.5rem 3rem",
+            position: "relative",
+            zIndex: 10,
+          }}
+        >
           {cards.map((card, i) => (
             <div
               key={i}
