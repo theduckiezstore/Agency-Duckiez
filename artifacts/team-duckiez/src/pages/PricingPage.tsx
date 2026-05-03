@@ -597,7 +597,7 @@ export default function PricingPage() {
             gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 340px), 1fr))",
             gap: "2rem",
             paddingBottom: "clamp(4rem, 8vw, 6rem)",
-            alignItems: "start",
+            alignItems: "stretch",
           }}
         >
           {tiers.map((tier, i) => (
