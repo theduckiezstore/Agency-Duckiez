@@ -113,7 +113,7 @@ export default function HeroSection() {
           overflow: "hidden",
           minHeight: "calc(100vh - 64px)",
           marginTop: "64px",
-          background: "#8BB8D4",
+          background: HERO_BG,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
@@ -144,17 +144,7 @@ export default function HeroSection() {
             zIndex: 0,
           }}
         >
-          <img
-            src="/hero-bg.jpg"
-            alt=""
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              objectPosition: "center 30%",
-              display: "block",
-            }}
-          />
+          {/* ← paste your <video> element here */}
         </div>
 
         {/* ══════════════════════════════════════════════════════════
@@ -203,12 +193,8 @@ export default function HeroSection() {
             zIndex: 2,
             pointerEvents: "none",
             background: [
-              /* Strong white glow at text centre — keeps headline legible */
-              "radial-gradient(ellipse 70% 60% at 50% 46%, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.18) 55%, transparent 80%)",
-              /* Bottom fade to page background */
-              "linear-gradient(to bottom, rgba(255,255,255,0.08) 0%, rgba(247,249,252,0.72) 88%, #F7F9FC 100%)",
-              /* Top fade — navbar transition */
-              "linear-gradient(to bottom, rgba(255,255,255,0.30) 0%, transparent 18%)",
+              "radial-gradient(ellipse 65% 55% at 50% 48%, rgba(255,255,255,0.18) 0%, transparent 70%)",
+              "linear-gradient(to bottom, transparent 55%, rgba(247,249,252,0.55) 100%)",
             ].join(", "),
           }}
         />
