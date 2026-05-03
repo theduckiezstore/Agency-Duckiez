@@ -66,10 +66,28 @@ export default function Footer() {
       }}
     >
       {/* ════════════════════════════════════════════════════════
-          BACKGROUND — floral image rotated -90° (CCW)
-          A large square div is centred & rotated so the
-          portrait image fills the landscape footer perfectly.
+          BACKGROUND — flying boy landscape
+          Desktop/laptop: full image, cover, centered.
+          Mobile: objectPosition zooms to the boy (upper-left).
       ════════════════════════════════════════════════════════ */}
+      <style>{`
+        .footer-bg-img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          /* Desktop: show full panoramic landscape */
+          object-position: center center;
+        }
+        @media (max-width: 640px) {
+          .footer-bg-img {
+            /* Mobile: zoom onto the flying boy (upper-left of image) */
+            object-position: 28% 22%;
+          }
+        }
+      `}</style>
+
       <div
         aria-hidden="true"
         style={{
@@ -79,35 +97,18 @@ export default function Footer() {
           overflow: "hidden",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            top: "50%",
-            left: "50%",
-            /* Large square so rotating -90° still covers the footer */
-            width: "200vmax",
-            height: "200vmax",
-            transform: "translate(-50%, -50%) rotate(-90deg)",
-          }}
-        >
-          <img
-            src="/floral-footer.jpg"
-            alt=""
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              objectPosition: "center top",
-            }}
-          />
-        </div>
+        <img
+          src="/footer-bg.jpg"
+          alt=""
+          className="footer-bg-img"
+        />
 
-        {/* Light airy overlay — keeps the Finsyc feel */}
+        {/* Light overlay — keeps text legible over the vivid landscape */}
         <div
           style={{
             position: "absolute",
             inset: 0,
-            background: "rgba(255,255,255,0.58)",
+            background: "rgba(255,255,255,0.52)",
           }}
         />
       </div>
