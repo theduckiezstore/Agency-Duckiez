@@ -1,0 +1,45 @@
+The "Editorial Overhaul" Prompt for Replit:
+"Act as a Senior Editorial Web Designer. We are refactoring the current page layout to move away from the 'SaaS Template' look and adopt the 'Editorial Luxury' aesthetic found in high-end design portfolios like Pieter Koopt.
+
+1. The Layout Architecture (Kill the Boxes):
+
+Remove all border, shadow, and bg-gray-100 styling from your content containers.
+
+If you need to group content, use whitespace (margin/padding) to separate sections, not borders or background boxes.
+
+Implement an asymmetrical layout. Do not center everything. Let some elements (like images or headlines) break the grid or hang in the negative space.
+
+2. Typographic Scale (The Editorial Hierarchy):
+
+Your current site has too little contrast in text size.
+
+Apply an aggressive type scale: Make your H1 headlines massive and elegant (Serif font). Make your body text small, light, and spaced out (tracking-wide, leading-loose).
+
+The goal is to make the text feel like a high-end magazine, not a technical manual.
+
+3. Color & 'Quiet Luxury' Palette:
+
+Abandon true black (#000000) and pure white (#FFFFFF). These look like cheap templates.
+
+Move to a muted, sophisticated palette: Use a 'warm stone' or 'off-white' background (#F4F4F2), and a deep 'charcoal' or 'soft olive' for text (#2D2D2D).
+
+4. The Layout Fix (Specific for the 2nd page):
+
+Flow: The page should read like a story, not a list of features.
+
+Images: Make your images large, edge-to-edge, or floating without frames.
+
+Motion: If you are using animations, set them to duration: 1.2, ease: [0.22, 1, 0.36, 1]. The motion should be slow and heavy, not 'snappy' or 'robotic'.
+
+5. Clean Up the Mobile View:
+
+Ensure that the 'Editorial' feel isn't lost on mobile. Keep the font size large even on mobile, and focus on vertical, single-column storytelling."
+
+Why this will fix the "Unprofessional" look:
+The "Box" Trap: Most Replit/Tailwind sites default to "cards" (boxes with borders). This is the #1 way to spot a cheap site. By removing the borders and background fills, you force the site to rely on Whitespace—which is the hallmark of luxury design.
+
+The "Editorial" Read: When you increase the difference between your H1 (huge) and your body text (small/spaced), the reader's eye moves exactly where you want it. Standard sites make everything the same size, which makes the eye wander aimlessly.
+
+Color Psychology: The "Tech" color palette (Black/White/Neon Blue) signals "Utility." The "Editorial" palette (Warm Stone/Charcoal) signals "Artistry and Value." This change alone will make the site feel like it costs 10x more to build.
+
+Pro Tip: If the site still feels "empty" after this change, do not add more boxes. Add one high-quality image and let it have massive whitespace around it. Editorial design is about "restraint," not "filling the space."
