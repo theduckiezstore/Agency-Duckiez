@@ -4,6 +4,7 @@ import {
   useScroll,
   useTransform,
   useMotionValueEvent,
+  type MotionValue,
 } from "framer-motion";
 
 const cards = [
@@ -37,8 +38,187 @@ const cards = [
   },
 ];
 
+const N = cards.length;
+/*
+  Scroll runway breakdown (6 total segments of 100vh each):
+    Segments 0–3 → each card flies in and lands on the pile
+    Segments 4–5 → the whole deck fans out like playing cards
+*/
+const TOTAL_SEGS = N + 2;
+const FAN_START  = N / TOTAL_SEGS; // ~0.667
+
+/* Natural landing tilt for each card (small, like being tossed onto a table) */
+const LAND_ROT = [-3.5, 2.2, -1.8, 2.8];
+/* Final fan rotation spread */
+const FAN_ROT  = [-28, -9, 10, 26];
+/* Final fan horizontal spread (px) */
+const FAN_X    = [-155, -52, 52, 155];
+/* Slight vertical arc in fan (px) */
+const FAN_Y    = [18, -6, -6, 18];
+
+/* ─────────────────────────────────────────────────────────────
+   Individual card — owns its own motion values via hooks
+───────────────────────────────────────────────────────────── */
+function CardItem({
+  card,
+  index,
+  scrollYProgress,
+}: {
+  card: (typeof cards)[0];
+  index: number;
+  scrollYProgress: MotionValue<number>;
+}) {
+  const enterStart = index / TOTAL_SEGS;
+  const enterEnd   = (index + 1) / TOTAL_SEGS;
+
+  /* Slide up from below on entry, settle at 0, then arc into fan */
+  const y = useTransform(
+    scrollYProgress,
+    [Math.max(0, enterStart - 0.01), enterEnd, FAN_START, 1],
+    ["115vh",                           "0px",    "0px",   `${FAN_Y[index]}px`]
+  );
+
+  /* Rotate: spin in slightly → land tilt → fan rotation */
+  const rotate = useTransform(
+    scrollYProgress,
+    [enterStart, enterEnd, FAN_START, 1],
+    [8,          LAND_ROT[index], LAND_ROT[index], FAN_ROT[index]]
+  );
+
+  /* Horizontal spread — only during fan phase */
+  const x = useTransform(
+    scrollYProgress,
+    [FAN_START, 1],
+    [0, FAN_X[index]]
+  );
+
+  /* Scale: comes in slightly small, expands to full */
+  const scale = useTransform(
+    scrollYProgress,
+    [enterStart, enterEnd],
+    [0.84, 1]
+  );
+
+  /* Invisible until card's entry segment begins */
+  const opacity = useTransform(
+    scrollYProgress,
+    [enterStart, enterStart + 0.015],
+    [0, 1]
+  );
+
+  return (
+    /* Full-bleed centering layer so x/y transforms radiate from centre */
+    <div
+      style={{
+        position: "absolute",
+        inset: 0,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        zIndex: index,
+        pointerEvents: "none",
+      }}
+    >
+      <motion.div
+        style={{
+          x,
+          y,
+          rotate,
+          scale,
+          opacity,
+          pointerEvents: "auto",
+          width: "min(440px, 82vw)",
+          background: index % 2 === 0 ? "#111111" : "#131313",
+          border: "1px solid rgba(212,175,55,0.10)",
+          borderRadius: "10px",
+          padding: "clamp(2.5rem, 4vw, 3.5rem)",
+          position: "relative",
+          boxShadow: "0 40px 100px rgba(0,0,0,0.75), 0 8px 24px rgba(0,0,0,0.4)",
+          flexShrink: 0,
+        }}
+      >
+        {/* Number */}
+        <div
+          style={{
+            fontFamily: "var(--app-font-sans)",
+            fontSize: "0.62rem",
+            letterSpacing: "0.25em",
+            color: "rgba(212,175,55,0.32)",
+            marginBottom: "1.75rem",
+          }}
+        >
+          {card.num}
+        </div>
+
+        {/* Headline */}
+        <h3
+          style={{
+            fontFamily: "var(--app-font-serif)",
+            fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)",
+            fontWeight: 900,
+            lineHeight: 1.0,
+            letterSpacing: "-0.02em",
+            textTransform: "uppercase",
+            color: card.accent,
+            whiteSpace: "pre-line",
+            marginBottom: "1.25rem",
+          }}
+        >
+          {card.headline}
+        </h3>
+
+        {/* Sub-label */}
+        <div
+          style={{
+            fontFamily: "var(--app-font-sans)",
+            fontSize: "0.6rem",
+            letterSpacing: "0.24em",
+            textTransform: "uppercase",
+            color: "rgba(212,175,55,0.40)",
+            marginBottom: "1.25rem",
+          }}
+        >
+          {card.sub}
+        </div>
+
+        {/* Body */}
+        <p
+          style={{
+            fontFamily: "var(--app-font-sans)",
+            fontSize: "0.88rem",
+            lineHeight: 1.85,
+            color: "rgba(253,253,253,0.45)",
+            margin: 0,
+          }}
+        >
+          {card.body}
+        </p>
+
+        {/* Bottom gold accent line */}
+        <div
+          style={{
+            position: "absolute",
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: "1px",
+            borderRadius: "0 0 10px 10px",
+            background: `linear-gradient(90deg, transparent, ${
+              card.accent === "#D4AF37"
+                ? "rgba(212,175,55,0.28)"
+                : "rgba(253,253,253,0.07)"
+            }, transparent)`,
+          }}
+        />
+      </motion.div>
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Main export
+───────────────────────────────────────────────────────────── */
 export default function CardStack() {
-  /* ── scroll-driven card reveal ──────────────────────────────── */
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeCard, setActiveCard] = useState(0);
 
@@ -47,30 +227,20 @@ export default function CardStack() {
     offset: ["start start", "end end"],
   });
 
-  /* Track which card is centred so the progress list can update */
+  /* Drive the left-panel progress indicator */
   useMotionValueEvent(scrollYProgress, "change", (v) => {
-    setActiveCard(Math.min(Math.floor(v * cards.length), cards.length - 1));
+    setActiveCard(Math.min(Math.floor(v * TOTAL_SEGS), N - 1));
   });
 
-  /* Cards track moves up: card 0 visible at 0%, card N-1 at 100% */
-  const y = useTransform(
-    scrollYProgress,
-    [0, 1],
-    ["0vh", `${-(cards.length - 1) * 100}vh`]
-  );
-
   return (
-    /*
-     * Outer container is (cards.length × 100vh) tall — this is the
-     * "scroll runway." Everything inside is sticky so the section
-     * stays pinned while the runway scrolls underneath it.
-     */
     <section
       ref={containerRef}
-      style={{ height: `${cards.length * 100}vh`, background: "#080808" }}
+      data-cardstack
+      style={{ height: `${TOTAL_SEGS * 100}vh` }}
     >
-      {/* ── Sticky viewport — 100 vh tall, always in view ── */}
+      {/* ── Sticky viewport — pinned for the full scroll runway ── */}
       <div
+        className="card-sticky-inner"
         style={{
           position: "sticky",
           top: 0,
@@ -78,14 +248,11 @@ export default function CardStack() {
           overflow: "hidden",
           display: "flex",
         }}
-        className="card-sticky-inner"
       >
         <style>{`
-          /* Mobile: disable sticky scroll, stack cards normally */
+          /* ── Mobile: disable sticky, stack cards vertically ── */
           @media (max-width: 767px) {
-            section[data-cardstack] {
-              height: auto !important;
-            }
+            [data-cardstack] { height: auto !important; }
             .card-sticky-inner {
               position: relative !important;
               height: auto !important;
@@ -96,23 +263,47 @@ export default function CardStack() {
               border-right: none !important;
               border-bottom: 1px solid rgba(212,175,55,0.08) !important;
             }
-            .card-right-panel {
-              height: auto !important;
-              overflow: visible !important;
+            .card-mobile-list {
+              display: flex !important;
+              flex-direction: column !important;
+              gap: 1.5rem !important;
+              padding: 2rem 1.5rem 3rem !important;
             }
-            .card-track {
-              transform: none !important;
-            }
-            .card-slot {
-              height: auto !important;
-              padding: 1.5rem !important;
-            }
+            .card-right-panel { display: none !important; }
           }
         `}</style>
 
-        {/* ════════════════════════════════════════════════════
-            LEFT PANEL — static text + progress indicator
-        ════════════════════════════════════════════════════ */}
+        {/* ══════════════════════════════════════════════════════
+            BACKGROUND — ocean / boats image + dark scrim
+        ══════════════════════════════════════════════════════ */}
+        <div
+          aria-hidden="true"
+          style={{ position: "absolute", inset: 0, zIndex: 0 }}
+        >
+          <img
+            src="/cardstack-bg.jpg"
+            alt=""
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "center 30%",
+            }}
+          />
+          {/* Dark overlay — keeps dark luxury feel + text legible */}
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background:
+                "linear-gradient(135deg, rgba(6,6,6,0.85) 0%, rgba(8,8,8,0.70) 50%, rgba(4,4,4,0.80) 100%)",
+            }}
+          />
+        </div>
+
+        {/* ══════════════════════════════════════════════════════
+            LEFT PANEL — static heading + progress indicator
+        ══════════════════════════════════════════════════════ */}
         <div
           className="card-left-panel"
           style={{
@@ -122,6 +313,8 @@ export default function CardStack() {
             justifyContent: "center",
             padding: "0 clamp(2rem, 5vw, 5rem)",
             borderRight: "1px solid rgba(212,175,55,0.06)",
+            position: "relative",
+            zIndex: 10,
           }}
         >
           {/* Eyebrow */}
@@ -170,32 +363,28 @@ export default function CardStack() {
             Four commitments we make to every client. Scroll to read each one.
           </p>
 
-          {/* ── Progress list ── */}
+          {/* Progress list */}
           <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
             {cards.map((card, i) => (
               <div
                 key={i}
                 style={{ display: "flex", alignItems: "center", gap: "0.85rem" }}
               >
-                {/* Animated dash */}
                 <motion.div
                   animate={{
-                    width: activeCard === i ? "2rem" : "0.45rem",
-                    background:
-                      activeCard === i
-                        ? "#D4AF37"
-                        : "rgba(212,175,55,0.2)",
+                    width:      activeCard === i ? "2rem" : "0.45rem",
+                    background: activeCard === i
+                      ? "#D4AF37"
+                      : "rgba(212,175,55,0.2)",
                   }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   style={{ height: "2px", borderRadius: "999px", flexShrink: 0 }}
                 />
-                {/* Label */}
                 <motion.span
                   animate={{
-                    color:
-                      activeCard === i
-                        ? "rgba(253,253,253,0.85)"
-                        : "rgba(253,253,253,0.2)",
+                    color: activeCard === i
+                      ? "rgba(253,253,253,0.85)"
+                      : "rgba(253,253,253,0.22)",
                   }}
                   transition={{ duration: 0.35 }}
                   style={{
@@ -212,129 +401,50 @@ export default function CardStack() {
           </div>
         </div>
 
-        {/* ════════════════════════════════════════════════════
-            RIGHT PANEL — clipping window + moving card track
-        ════════════════════════════════════════════════════ */}
+        {/* ══════════════════════════════════════════════════════
+            RIGHT PANEL — stacking + fan arena (desktop)
+        ══════════════════════════════════════════════════════ */}
         <div
           className="card-right-panel"
           style={{
             flex: 1,
             height: "100vh",
-            overflow: "hidden",   /* clips the moving track */
             position: "relative",
+            overflow: "hidden",
+            zIndex: 10,
           }}
         >
-          {/* The track moves upward on scroll — each slot is 100vh */}
-          <motion.div
-            className="card-track"
-            style={{ y }}
-          >
-            {cards.map((card, i) => (
-              <div
-                key={i}
-                className="card-slot"
-                style={{
-                  height: "100vh",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  padding: "2rem clamp(2rem, 6vw, 5rem)",
-                }}
-              >
-                {/* ── Card face ── */}
-                <motion.div
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-20%" }}
-                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                  style={{
-                    width: "100%",
-                    maxWidth: "460px",
-                    background: i % 2 === 0 ? "#111111" : "#141414",
-                    border: "1px solid rgba(212,175,55,0.09)",
-                    borderRadius: "6px",
-                    padding: "clamp(2.5rem, 4vw, 3.5rem)",
-                    position: "relative",
-                    boxShadow: "0 32px 80px rgba(0,0,0,0.55)",
-                  }}
-                >
-                  {/* Number */}
-                  <div
-                    style={{
-                      fontFamily: "var(--app-font-sans)",
-                      fontSize: "0.62rem",
-                      letterSpacing: "0.25em",
-                      color: "rgba(212,175,55,0.3)",
-                      marginBottom: "1.75rem",
-                    }}
-                  >
-                    {card.num}
-                  </div>
+          {cards.map((card, i) => (
+            <CardItem
+              key={i}
+              card={card}
+              index={i}
+              scrollYProgress={scrollYProgress}
+            />
+          ))}
+        </div>
 
-                  {/* Headline */}
-                  <h3
-                    style={{
-                      fontFamily: "var(--app-font-serif)",
-                      fontSize: "clamp(2.4rem, 5vw, 3.75rem)",
-                      fontWeight: 900,
-                      lineHeight: 1.0,
-                      letterSpacing: "-0.02em",
-                      textTransform: "uppercase",
-                      color: card.accent,
-                      whiteSpace: "pre-line",
-                      marginBottom: "1.25rem",
-                    }}
-                  >
-                    {card.headline}
-                  </h3>
-
-                  {/* Sub-label */}
-                  <div
-                    style={{
-                      fontFamily: "var(--app-font-sans)",
-                      fontSize: "0.6rem",
-                      letterSpacing: "0.24em",
-                      textTransform: "uppercase",
-                      color: "rgba(212,175,55,0.38)",
-                      marginBottom: "1.25rem",
-                    }}
-                  >
-                    {card.sub}
-                  </div>
-
-                  {/* Body */}
-                  <p
-                    style={{
-                      fontFamily: "var(--app-font-sans)",
-                      fontSize: "0.88rem",
-                      lineHeight: 1.85,
-                      color: "rgba(253,253,253,0.42)",
-                      margin: 0,
-                    }}
-                  >
-                    {card.body}
-                  </p>
-
-                  {/* Bottom accent line */}
-                  <div
-                    style={{
-                      position: "absolute",
-                      bottom: 0,
-                      left: 0,
-                      right: 0,
-                      height: "1px",
-                      borderRadius: "0 0 6px 6px",
-                      background: `linear-gradient(90deg, transparent, ${
-                        card.accent === "#D4AF37"
-                          ? "rgba(212,175,55,0.25)"
-                          : "rgba(253,253,253,0.06)"
-                      }, transparent)`,
-                    }}
-                  />
-                </motion.div>
-              </div>
-            ))}
-          </motion.div>
+        {/* ══════════════════════════════════════════════════════
+            MOBILE — simple vertical card list (no sticky scroll)
+        ══════════════════════════════════════════════════════ */}
+        <div className="card-mobile-list" style={{ display: "none" }}>
+          {cards.map((card, i) => (
+            <div
+              key={i}
+              style={{
+                background: i % 2 === 0 ? "#111111" : "#131313",
+                border: "1px solid rgba(212,175,55,0.10)",
+                borderRadius: "10px",
+                padding: "2rem",
+                position: "relative",
+              }}
+            >
+              <div style={{ fontFamily: "var(--app-font-sans)", fontSize: "0.62rem", letterSpacing: "0.25em", color: "rgba(212,175,55,0.32)", marginBottom: "1.25rem" }}>{card.num}</div>
+              <h3 style={{ fontFamily: "var(--app-font-serif)", fontSize: "2rem", fontWeight: 900, lineHeight: 1.0, textTransform: "uppercase", color: card.accent, whiteSpace: "pre-line", marginBottom: "1rem" }}>{card.headline}</h3>
+              <div style={{ fontFamily: "var(--app-font-sans)", fontSize: "0.6rem", letterSpacing: "0.24em", textTransform: "uppercase", color: "rgba(212,175,55,0.4)", marginBottom: "1rem" }}>{card.sub}</div>
+              <p style={{ fontFamily: "var(--app-font-sans)", fontSize: "0.88rem", lineHeight: 1.85, color: "rgba(253,253,253,0.45)", margin: 0 }}>{card.body}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
