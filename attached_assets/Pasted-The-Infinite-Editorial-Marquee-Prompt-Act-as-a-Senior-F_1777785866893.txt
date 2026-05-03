@@ -1,0 +1,45 @@
+The "Infinite Editorial Marquee" Prompt
+"Act as a Senior Frontend Engineer. I need to implement a 'Partners/Proof' marquee section that is smooth, professional, and visually consistent.
+
+1. Image Normalization (The 'Uniform' Look):
+
+Create a wrapper class for all logos.
+
+Apply h-12 (or h-16 for slightly larger) and w-auto.
+
+Crucially, use object-fit: contain and aspect-ratio: 16/9 (or 3/2) to ensure all images, regardless of their source file, look identical in height and weight.
+
+Add a slight grayscale filter to the logos to make them look uniform and sophisticated; set opacity-70 and transition to opacity-100 on hover.
+
+2. The Infinite Marquee Animation:
+
+Use Framer Motion to build an infinite horizontal scroll (marquee).
+
+Set the speed to be slow, constant, and linear (ease: 'linear'). It should look like a calm, steady stream.
+
+Ensure the track loops perfectly without a 'jump' or 'glitch' at the break point.
+
+3. The 'Texas-Based' Element:
+
+At the very start of the marquee (or fixed at the start of the track), add a 'Texas-Based' badge.
+
+Design: A pill-shaped, thin-stroke container (border: 1px solid) containing a minimalist SVG Longhorn icon and the text 'Texas Based' in a clean, small sans-serif font.
+
+This should look like a 'Founding Member' or 'Certified' badge to establish local trust.
+
+4. Technical Requirements:
+
+The logos must have at least 4rem of gap (margin) between them to avoid clutter.
+
+The marquee container must have overflow-hidden so it creates a clean edge.
+
+Add a subtle linear-gradient fade on the far left and right edges of the marquee container so the logos fade in/out smoothly rather than cutting off abruptly."
+
+Why this is the "Best" way to do it:
+object-fit: contain: This is the secret to making different-sized logos look like a unified set. It forces the image to fit inside the box you define, maintaining its original ratio without cropping the important parts.
+
+grayscale & opacity: Professional sites often grayscale partner logos. It prevents the "rainbow effect" of clashing brand colors from ruining your site's color palette (the "Quiet Luxury" look).
+
+Gradient Fades: Adding a mask-image or linear-gradient fade at the edges is what separates a "cheap" marquee from a "premium" one. It makes the logos appear and disappear into the background rather than hitting an invisible wall.
+
+Pro-Tip: If the Longhorn icon looks too "clipart-y," tell Replit: "Use a high-quality, minimal SVG icon for the Longhorn; it should be a simple line-art style to match the editorial aesthetic."
