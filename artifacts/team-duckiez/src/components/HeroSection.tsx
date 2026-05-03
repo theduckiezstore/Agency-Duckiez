@@ -126,14 +126,8 @@ export default function HeroSection() {
         }}
       >
         {/* ══════════════════════════════════════════════════════════
-            LAYER 0 — VIDEO SLOT  (z-index: 0)
-            ─────────────────────────────────────────────────────────
-            Drop a <video> tag inside this div whenever you're ready.
-            The Spline robot (Layer 1) will sit on top of it.
-            Example:
-              <video autoPlay muted loop playsInline
-                style={{ width:"100%", height:"100%", objectFit:"cover" }}
-                src="/hero-bg.mp4" />
+            LAYER 0 — VIDEO BACKGROUND  (z-index: 0)
+            Wildflower macro shot — loops silently beneath Spline.
         ══════════════════════════════════════════════════════════ */}
         <div
           id="hero-video-slot"
@@ -144,7 +138,20 @@ export default function HeroSection() {
             zIndex: 0,
           }}
         >
-          {/* ← paste your <video> element here */}
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "center center",
+            }}
+          >
+            <source src="/hero-bg.mp4" type="video/mp4" />
+          </video>
         </div>
 
         {/* ══════════════════════════════════════════════════════════
